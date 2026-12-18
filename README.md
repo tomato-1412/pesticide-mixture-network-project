@@ -1,44 +1,42 @@
-# Pesticide mixture network project: reproducible submission staging
+# Pesticide mixture network project
 
-The course requires a GitHub repository with `data/`, `experiment/`, `skill/`, and `report/`. The final report must be written **in English by Solar Pro4** using the skill and committed data/experiment files; it is not yet present.
+This repository documents a course project on two literature-derived pyrethroid mixtures: deltamethrin + permethrin and deltamethrin + lambda-cyhalothrin. The class ingredient spreadsheet lists the chemicals separately. It does not identify either pair as a product formulation.
 
-For the handoff to Solar Pro4, see `SOLAR_PRO4_실행안내.md`. This repository is private; give the model access or provide the downloaded ZIP.
+The direct comparison is from Symington et al. (2011), DOI [10.1016/j.pestbp.2010.11.009](https://doi.org/10.1016/j.pestbp.2010.11.009). Three of the four examined endpoints were called additive by the authors, with no significant departure from the expected sum detected. Deltamethrin + lambda-cyhalothrin glutamate release was less-than-additive, p<0.05. A nonsignificant difference is not proof of additivity or equivalence. Human mixture outcomes are not established here.
 
-OpenCode's project skill is `.opencode/skills/pesticide-mixture-report/SKILL.md`. When asked to create or regenerate the report, the skill directs the agent through the full workflow without a separate instruction file.
+## Repository map
 
-## Reproduce the current figure and selection summary
+| Directory | Role |
+|---|---|
+| `data/source/` | Original classroom spreadsheet and provenance notes. |
+| `data/database/` | Reviewed database workbooks. `raw/` holds unmodified API JSON responses and retrieval metadata. |
+| `data/literature/` | Reviewed literature evidence workbook. It is a curated extract, not a publisher raw file. |
+| `experiment/input/` | Manually prepared analysis inputs: the candidate audit and four Symington endpoint rows. |
+| `experiment/scripts/` | Repeatable identifier join, chart generation, and optional API snapshot refresh. |
+| `experiment/output/` | Generated crosswalk, candidate summary, figure, and evidence review notes. |
+| `skill/` and `.opencode/skills/pesticide-mixture-report/` | Identical, self-contained report-writing skill for the project and OpenCode. |
+| `report/` | PDF and its generator. |
+
+The raw API snapshots were retrieved after the reviewed workbooks were made. They document the underlying records for the focus ingredients and two ChEMBL activities; they are not claimed to be the complete original source for every workbook cell. See [data/README.md](data/README.md) for the exact inventory and source limits.
+
+## Reproduce
+
+From the repository root, with Python installed:
 
 ```bash
 python -m pip install -r requirements.txt
-python experiment/혼합실험_결과그림_생성.py
-python experiment/성분_PubChem_ChEMBL_연결검증.py
+python experiment/scripts/verify_chemical_identifiers.py
+python experiment/scripts/build_mixture_evidence.py
+python report/generate_report.py
 ```
 
-The figure script reads `data/Symington_두조합_측정값.csv` and `data/9개_후보조합_선정근거.csv`, then recreates the matplotlib figure and candidate selection table in `experiment/output/`. Inputs are committed extracts; the source paper for the four endpoint values is Symington et al., 2011, doi:10.1016/j.pestbp.2010.11.009, Tables 1–2. The original paper PDFs are not included; DOI and local handoff inventory identify them.
+The scripts read committed inputs and write the crosswalk, candidate summary, comparison figure, and PDF. `fetch_database_snapshots.py` is an optional network refresh; report generation itself uses local files. The report PDF is [report/pesticide_mixture_network_report.pdf](report/pesticide_mixture_network_report.pdf).
 
-`성분_PubChem_ChEMBL_연결검증.py` joins the three focus ingredients in class case rows to PubChem and ChEMBL identity extracts by exact InChIKey. It does not assert target binding or mixture mechanism. The two focus pairs are literature-derived research pairings; they do **not** co-occur as pairs in the class case rows.
+## Evidence boundaries
 
-`experiment/output/상승작용_후보_원자료대조.md` checks the paper's super-additive pairs against exact ingredient names in the supplied class list. The reviewed super-additive pairs are not exact eligible matches; isomer-specific names are not replaced by generic cypermethrin.
+- The database crosswalk establishes chemical identity using CAS, PubChem CID, and exact InChIKey matches. It does not establish a target, pathway, or mixture mechanism.
+- The ChEMBL ADRA2A and CNR1 activities concern permethrin alone in human-target assays. They are screening records, not human mixture outcomes.
+- The Symington study directly tested both focus pairs in rat-brain synaptosomes, with different ratios by endpoint. The reported outcomes do not demonstrate super-additivity for either focus pair.
+- Cao et al. (2011) studied sodium influx in mouse cortical neurons. Ben Slimene et al. (2026) studied rat offspring after maternal co-exposure. These support distinct questions and are not pooled into a single interaction score.
 
-`experiment/output/보고서_근거연결_점검표.md` tells the report-writing model which cross-DB identity links and mixture outcomes are verified, and which proposed target/pathway edges remain unverified.
-
-The main claim is limited to rat-brain synaptosomes at specified mixture ratios. Three author-classified additive endpoints showed no detected departure from the expected sum; this is not proof of equivalence. Deltamethrin+lambda-cyhalothrin glutamate release was less-than-additive at p<0.05. The selected focus pairs do not establish synergism.
-
-## Repository layout
-
-- `data/`: bounded chemical and assay extracts, endpoint CSV, candidate audit, source metadata.
-- `experiment/`: repeatable analysis code, selection table, figures.
-- `skill/`: Solar Pro4 writing instructions.
-- `report/`: reserved for the Solar Pro4-produced English DOCX/PDF (maximum 20 pages).
-
-### Excel files in `data/`
-
-| File | Contents |
-|---|---|
-| `수업_살충제_원자료.xlsx` | Original classroom ingredient and product-case table |
-| `살충제_성분_CAS_PubChem_식별.xlsx` | Ingredient identity checks and PubChem identifiers |
-| `살충제_9개조합_상호작용근거.xlsx` | Nine candidate pairs and direct-mixture evidence audit |
-| `사람_생물활성_노출_DB_검토.xlsx` | Human bioactivity and exposure database screening |
-| `ChEMBL_성분별_생물활성.xlsx` | Additional single-ingredient ChEMBL activity extract |
-
-Do not infer unverified causal links or human mixture outcomes from these extracts. See `채점기준_준비현황.md` for gaps against the assignment.
+See [experiment/output/report_evidence_map.md](experiment/output/report_evidence_map.md) and [assignment_criteria_status.md](assignment_criteria_status.md) for the verified links and remaining gaps.
