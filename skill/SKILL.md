@@ -40,6 +40,14 @@ Describe the selection rationale as **comparability and direct mixture evidence*
 
 Cover: question, scope, and study design. Methods: DB extracts, identifier joins, target/pathway relevance, candidate selection, additive-response comparison, and reproducibility. Results: source-level cross-DB connections, candidate comparison, and primary binary-mixture outcomes with appropriate uncertainty. Discussion: plausible mechanisms, which links are inferred, human relevance limits, and the gap between predicted synergy and observed results. References: primary papers and exact DB URLs.
 
+## Report presentation and prose
+
+- Give the report a specific title. Separate the title page, table of contents, main sections, figure/table captions, and references with clear heading levels. Keep the table of contents concise and consistent with the final headings.
+- Use tables and figures wherever they make a comparison, selection step, evidence link, or uncertainty easier to read. Place each visual near the text that interprets it. Do not duplicate every number from a table in prose.
+- Remove background explanations and extra commentary that do not help answer the research question, explain a method, interpret a result, or state a material limitation.
+- Write short English sentences. Make one claim per sentence when possible. Prefer periods to strings of conjunctions such as “and,” “furthermore,” or “moreover.” Keep paragraphs short. Preserve necessary scientific qualifiers and citations.
+- Do not lengthen the report to fill the 20-page limit. Favor a compact report that retains the evidence needed to verify its conclusions.
+
 The grading document requests matplotlib figures. Use the analysis code and committed inputs in `experiment/` to render figures; retain figure scripts and source data. Keep error bars and units explicit. Never draw an unverified causal arrow. If the repository lacks a required dataset or executable step, say what is missing and stop short of claiming reproducibility.
 
 Edit this skill or the figure code to improve the Solar Pro4 report's style and brevity; do not manually rewrite the generated report to bypass the assignment workflow. Do not publish, upload, or submit without user authorization.
