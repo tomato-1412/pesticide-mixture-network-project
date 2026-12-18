@@ -1,4 +1,4 @@
-"""Generate the English final report PDF for the pesticide mixture network project."""
+"""Regenerate the earlier Symington-centered PDF; expanded candidates are not included."""
 from pathlib import Path
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm

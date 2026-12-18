@@ -38,6 +38,8 @@ assert len(candidates) == 9
 assert sum(r["focus_pair"] == "yes" for r in candidates) == 2
 assert all(r["raw_pair_case_ids"] == "none" for r in candidates if r["focus_pair"] == "yes")
 with (OUT / "candidate_pair_screening_summary.md").open("w", encoding="utf-8") as f:
+    f.write("# Historical Symington-centered candidate screen\n\n")
+    f.write("The `Focus?` column records the scope of the earlier PDF. It is not the researcher's final pair selection. For the expanded comparison, use `neural_candidate_evidence_summary.md`.\n\n")
     f.write("| Candidate pair | Focus? | Original case IDs for exact pair | Evidence and selection reason | Source |\n|---|---|---|---|---|\n")
     for r in candidates:
         f.write(f'| {r["pair"]} | {r["focus_pair"]} | {r["raw_pair_case_ids"]} | {r["reason"]} | {r["source"]} |\n')

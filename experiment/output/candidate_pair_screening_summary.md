@@ -1,3 +1,7 @@
+# Historical Symington-centered candidate screen
+
+The `Focus?` column records the scope of the earlier PDF. It is not the researcher's final pair selection. For the expanded comparison, use `neural_candidate_evidence_summary.md`.
+
 | Candidate pair | Focus? | Original case IDs for exact pair | Evidence and selection reason | Source |
 |---|---|---|---|---|
 | Prallethrin + d-Phenothrin | no | C-009;C-062;C-063;C-064;C-066 | Additive fly mortality mixture result; different from mammalian neural endpoints; d-phenothrin plus tetramethrin was synergistic in the same study | Yoon 2026 doi:10.1002/ps.70998 |
