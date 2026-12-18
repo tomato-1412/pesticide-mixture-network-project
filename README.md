@@ -2,6 +2,8 @@
 
 The course requires a GitHub repository with `data/`, `experiment/`, `skill/`, and `report/`. The final report must be written **in English by Solar Pro4** using the skill and committed data/experiment files; it is not yet present.
 
+For the handoff to Solar Pro4, see `SOLAR_PRO4_실행안내.md`. This repository is private; give the model access or provide the downloaded ZIP.
+
 ## Reproduce the current figure and selection summary
 
 ```bash
