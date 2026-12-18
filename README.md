@@ -14,7 +14,7 @@ The direct comparison is from Symington et al. (2011), DOI [10.1016/j.pestbp.201
 | `experiment/input/` | Manually prepared analysis inputs: the candidate audit and four Symington endpoint rows. |
 | `experiment/scripts/` | Repeatable identifier join, chart generation, and optional API snapshot refresh. |
 | `experiment/output/` | Generated crosswalk, candidate summary, figure, and evidence review notes. |
-| `skill/` and `.opencode/skills/pesticide-mixture-report/` | Identical, self-contained report-writing skill for the project and OpenCode. |
+| `skill/` | Report-writing skill at `skill/pesticide-mixture-report/SKILL.md`. Root `opencode.json` registers this directory with OpenCode. |
 | `report/` | PDF and its generator. |
 
 The raw API snapshots were retrieved after the reviewed workbooks were made. They document selected chemical, assay, and rat Cacna1b records; they are not claimed to be the complete original source for every workbook cell. See [data/README.md](data/README.md) for the exact inventory and source limits.
