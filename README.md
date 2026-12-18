@@ -15,7 +15,7 @@ The direct comparison is from Symington et al. (2011), DOI [10.1016/j.pestbp.201
 | `experiment/scripts/` | Repeatable identifier join, chart generation, and optional API snapshot refresh. |
 | `experiment/output/` | Generated crosswalk, candidate summary, figure, and evidence review notes. |
 | `skill/` | Report-writing skill at `skill/pesticide-mixture-report/SKILL.md`. Root `opencode.json` registers this directory with OpenCode. |
-| `report/` | PDF and its generator. |
+| `report/` | PDF, its generator, and the updated overall evaluation review. |
 
 The raw API snapshots were retrieved after the reviewed workbooks were made. They document selected chemical, assay, and rat Cacna1b records; they are not claimed to be the complete original source for every workbook cell. See [data/README.md](data/README.md) for the exact inventory and source limits.
 
@@ -31,6 +31,8 @@ python report/generate_report.py
 ```
 
 The scripts read committed inputs and write the crosswalk, candidate summary, comparison figure, and PDF. `fetch_database_snapshots.py` is an optional network refresh; report generation itself uses local files. The report PDF is [report/pesticide_mixture_network_report.pdf](report/pesticide_mixture_network_report.pdf).
+
+The [overall evaluation review](report/overall_evaluation_review.hwpx) assesses the current evidence and remaining work, including neural and psychiatric candidate pairs investigated after the PDF was generated. It is a review document; the PDF has not yet been revised to cover those candidates.
 
 ## Evidence boundaries
 
