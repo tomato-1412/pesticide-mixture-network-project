@@ -29,7 +29,7 @@ for ax, row in zip(axes.flat, rows):
             bbox={"facecolor":"white","alpha":0.9,"edgecolor":"#dae1ea","boxstyle":"round,pad=0.4"})
 fig.suptitle("Binary pyrethroid mixtures in rat-brain synaptosomes\nSymington et al. 2011, Tables 1–2", fontsize=15, weight="bold")
 fig.savefig(OUT / "symington_expected_vs_observed.png", dpi=220)
-fig.savefig(OUT / "symington_expected_vs_observed.pdf")
+fig.savefig(OUT / "symington_expected_vs_observed.pdf", metadata={"CreationDate": None, "ModDate": None})
 plt.close(fig)
 
 with (DATA / "candidate_selection.csv").open(encoding="utf-8-sig", newline="") as f:
