@@ -6,15 +6,15 @@ The course requires a GitHub repository with `data/`, `experiment/`, `skill/`, a
 
 ```bash
 python -m pip install -r requirements.txt
-python experiment/analyze.py
-python experiment/build_focus_db_links.py
+python experiment/혼합실험_결과그림_생성.py
+python experiment/성분_PubChem_ChEMBL_연결검증.py
 ```
 
-The script reads `data/symington_2011_endpoints.csv` and `data/candidate_selection.csv`, then recreates the matplotlib figure and candidate selection table in `experiment/output/`. Inputs are committed extracts; the source paper for the four endpoint values is Symington et al., 2011, doi:10.1016/j.pestbp.2010.11.009, Tables 1–2. The original paper PDFs are not included; DOI and local handoff inventory identify them.
+The figure script reads `data/Symington_두조합_측정값.csv` and `data/9개_후보조합_선정근거.csv`, then recreates the matplotlib figure and candidate selection table in `experiment/output/`. Inputs are committed extracts; the source paper for the four endpoint values is Symington et al., 2011, doi:10.1016/j.pestbp.2010.11.009, Tables 1–2. The original paper PDFs are not included; DOI and local handoff inventory identify them.
 
-`build_focus_db_links.py` joins the three focus ingredients in class case rows to PubChem and ChEMBL identity extracts by exact InChIKey. It does not assert target binding or mixture mechanism. The two focus pairs are literature-derived research pairings; they do **not** co-occur as pairs in the class case rows.
+`성분_PubChem_ChEMBL_연결검증.py` joins the three focus ingredients in class case rows to PubChem and ChEMBL identity extracts by exact InChIKey. It does not assert target binding or mixture mechanism. The two focus pairs are literature-derived research pairings; they do **not** co-occur as pairs in the class case rows.
 
-`experiment/output/synergy_candidate_audit.md` checks the paper's super-additive pairs against exact ingredient names in the supplied class list. The reviewed super-additive pairs are not exact eligible matches; isomer-specific names are not replaced by generic cypermethrin.
+`experiment/output/상승작용_후보_원자료대조.md` checks the paper's super-additive pairs against exact ingredient names in the supplied class list. The reviewed super-additive pairs are not exact eligible matches; isomer-specific names are not replaced by generic cypermethrin.
 
 The main claim is limited to rat-brain synaptosomes at specified mixture ratios. Three author-classified additive endpoints showed no detected departure from the expected sum; this is not proof of equivalence. Deltamethrin+lambda-cyhalothrin glutamate release was less-than-additive at p<0.05. The selected focus pairs do not establish synergism.
 
@@ -35,4 +35,4 @@ The main claim is limited to rat-brain synaptosomes at specified mixture ratios.
 | `사람_생물활성_노출_DB_검토.xlsx` | Human bioactivity and exposure database screening |
 | `ChEMBL_성분별_생물활성.xlsx` | Additional single-ingredient ChEMBL activity extract |
 
-Do not infer unverified causal links or human mixture outcomes from these extracts. See `채점기준_점검_20261218.md` for gaps against the assignment.
+Do not infer unverified causal links or human mixture outcomes from these extracts. See `채점기준_준비현황.md` for gaps against the assignment.

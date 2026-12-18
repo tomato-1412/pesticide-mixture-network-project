@@ -21,7 +21,7 @@ chembl_sheet = load_workbook(DATA / "사람_생물활성_노출_DB_검토.xlsx",
 chembl = {r[0].value: r for r in list(chembl_sheet)[1:] if r[0].value in FOCUS}
 
 cols = ["ingredient", "class_case_ids", "class_CAS", "PubChem_CID", "PubChem_InChIKey", "ChEMBL_ID", "ChEMBL_InChIKey", "identity_match", "PubChem_URL", "ChEMBL_URL", "evidence_scope"]
-with (OUT / "focus_cross_db_identity_links.csv").open("w", encoding="utf-8-sig", newline="") as f:
+with (OUT / "성분_DB_식별자_연결표.csv").open("w", encoding="utf-8-sig", newline="") as f:
     writer = csv.DictWriter(f, fieldnames=cols)
     writer.writeheader()
     for name in sorted(FOCUS):

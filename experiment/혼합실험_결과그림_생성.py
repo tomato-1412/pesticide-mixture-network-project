@@ -10,7 +10,7 @@ DATA = ROOT / "data"
 OUT = ROOT / "experiment" / "output"
 OUT.mkdir(exist_ok=True)
 
-with (DATA / "symington_2011_endpoints.csv").open(encoding="utf-8-sig", newline="") as f:
+with (DATA / "Symington_두조합_측정값.csv").open(encoding="utf-8-sig", newline="") as f:
     rows = list(csv.DictReader(f))
 assert len(rows) == 4
 
@@ -28,16 +28,16 @@ for ax, row in zip(axes.flat, rows):
             transform=ax.transAxes, va="top", fontsize=8.7,
             bbox={"facecolor":"white","alpha":0.9,"edgecolor":"#dae1ea","boxstyle":"round,pad=0.4"})
 fig.suptitle("Binary pyrethroid mixtures in rat-brain synaptosomes\nSymington et al. 2011, Tables 1–2", fontsize=15, weight="bold")
-fig.savefig(OUT / "symington_expected_vs_observed.png", dpi=220)
-fig.savefig(OUT / "symington_expected_vs_observed.pdf", metadata={"CreationDate": None, "ModDate": None})
+fig.savefig(OUT / "두조합_예측값과_관측값_비교.png", dpi=220)
+fig.savefig(OUT / "두조합_예측값과_관측값_비교.pdf", metadata={"CreationDate": None, "ModDate": None})
 plt.close(fig)
 
-with (DATA / "candidate_selection.csv").open(encoding="utf-8-sig", newline="") as f:
+with (DATA / "9개_후보조합_선정근거.csv").open(encoding="utf-8-sig", newline="") as f:
     candidates = list(csv.DictReader(f))
 assert len(candidates) == 9
 assert sum(r["focus_pair"] == "yes" for r in candidates) == 2
 assert all(r["raw_pair_case_ids"] == "none" for r in candidates if r["focus_pair"] == "yes")
-with (OUT / "selection_summary.md").open("w", encoding="utf-8") as f:
+with (OUT / "9개_후보조합_선정결과.md").open("w", encoding="utf-8") as f:
     f.write("| Candidate pair | Focus? | Original case IDs for exact pair | Evidence and selection reason | Source |\n|---|---|---|---|---|\n")
     for r in candidates:
         f.write(f'| {r["pair"]} | {r["focus_pair"]} | {r["raw_pair_case_ids"]} | {r["reason"]} | {r["source"]} |\n')
