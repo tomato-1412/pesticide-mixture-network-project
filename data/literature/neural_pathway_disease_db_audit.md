@@ -50,6 +50,7 @@ PubChem PUG REST 이름 조회 6건, 사람 단백질 UniProtKB reviewed 기록 
 - [Ming et al. 2025](https://doi.org/10.1038/s42003-025-09037-0)은 **Permethrin 단독**으로 생쥐 해마 Na⁺ 전류, 흥분성 시냅스 전류, 글루탐산 신호, 발작 감수성 변화를 보고했다. 제브라피시 `scn8aa` 기능 저하 실험도 있다. 이는 Deltamethrin+Permethrin 또는 Fipronil 혼합 실험이 아니다.
 - 이 논문에서 NaV1.6 선택적 차단제로 기술한 **SYM2206은 AMPA 수용체 길항제이기도 하다**. 별도 [전기생리 연구](https://pubmed.ncbi.nlm.nih.gov/18687344/)는 SYM2206이 NaV1.6 전류도 막는다고 보고한다. 따라서 약물 구조실험의 결과를 단일 표적의 증명으로 읽지 않는다. [ICA-121431](https://pmc.ncbi.nlm.nih.gov/articles/PMC3718154/)도 NaV1.1/1.3에 훨씬 민감하며 NaV1.6 선택적 억제제가 아니다. 논문의 발작·전기생리 관찰 자체와 특정 아형 인과 해석을 분리한다.
 - [OECD AOP 442](https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/06/adverse-outcome-pathway-on-binding-to-voltage-gate-sodium-channels-during-development-leading-to-cognitive-impairment_13a21ee2/3acd09e8-en.pdf)은 발달기 NaV 표적에서 인지 저하까지의 가설을 구조화한다. **초기 사건의 근거와 뒤쪽 사건 간 인과는 강도가 다르다**는 자체 평가를 따랐다.
+- Hirano 2023의 [OpenAlex 기록](https://api.openalex.org/works/https://doi.org/10.1016/j.tox.2023.153687)은 공개 원문 PDF를 ScienceDirect에 연결한다. 2026-12-18 직접 PDF 요청은 HTTP 403이었다. [Elsevier Content API 메타데이터](https://api.elsevier.com/content/article/pii/S0300483X23002743?httpAccept=text/xml)는 공개 저작물임을 확인했지만 표·본문을 반환하지 않았다. 따라서 정확한 조합지수·세포주·표본 수는 계속 **미확인**으로 둔다.
 
 ## 현재의 판단
 
