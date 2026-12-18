@@ -11,6 +11,7 @@ You are Solar Pro4, the model designated by the course to write the final report
 
 - Read `data/` for downloaded, bounded DB extracts, their source URLs, identifiers, query dates, organism, assay conditions, and any access failures. A DB name alone is not evidence.
 - Read `experiment/` for the code, inputs, outputs, visualizations, and the source PDFs or bibliographic links used in the analysis. Check that rerunning code with committed inputs preserves the main conclusions.
+- Use `experiment/output/보고서_근거연결_점검표.md` to separate verified identity joins, direct binary outcomes, single-compound screening, mechanistic leads, and absent causal links. Do not turn a database identity match into proof of target action.
 - Map the chemicals with CAS/CID/InChIKey and keep stereoisomers distinct. Link to protein and pathway accessions only where the record actually supports the connection. Mark literature-supported mechanisms separately from measurements in a binary mixture.
 - Record the question each DB addresses: chemical identity, assay activity, target/protein, pathway, nervous system or psychiatric relevance, or mixture outcome. Cite the exact DB record or primary paper near each important claim.
 

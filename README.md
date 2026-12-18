@@ -16,6 +16,8 @@ The figure script reads `data/Symington_두조합_측정값.csv` and `data/9개_
 
 `experiment/output/상승작용_후보_원자료대조.md` checks the paper's super-additive pairs against exact ingredient names in the supplied class list. The reviewed super-additive pairs are not exact eligible matches; isomer-specific names are not replaced by generic cypermethrin.
 
+`experiment/output/보고서_근거연결_점검표.md` tells the report-writing model which cross-DB identity links and mixture outcomes are verified, and which proposed target/pathway edges remain unverified.
+
 The main claim is limited to rat-brain synaptosomes at specified mixture ratios. Three author-classified additive endpoints showed no detected departure from the expected sum; this is not proof of equivalence. Deltamethrin+lambda-cyhalothrin glutamate release was less-than-additive at p<0.05. The selected focus pairs do not establish synergism.
 
 ## Repository layout
