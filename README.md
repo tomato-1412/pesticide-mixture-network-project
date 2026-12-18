@@ -4,7 +4,7 @@ The course requires a GitHub repository with `data/`, `experiment/`, `skill/`, a
 
 For the handoff to Solar Pro4, see `SOLAR_PRO4_실행안내.md`. This repository is private; give the model access or provide the downloaded ZIP.
 
-For OpenCode, open the repository and use the `pesticide-mixture-report` skill in `.opencode/skills/`. The one-line prompt is in `OPENCODE_사용법.md`.
+OpenCode's project skill is `.opencode/skills/pesticide-mixture-report/SKILL.md`. When asked to create or regenerate the report, the skill directs the agent through the full workflow without a separate instruction file.
 
 ## Reproduce the current figure and selection summary
 
