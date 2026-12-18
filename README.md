@@ -40,3 +40,7 @@ The scripts read committed inputs and write the crosswalk, candidate summary, co
 - Cao et al. (2011) studied sodium influx in mouse cortical neurons. Ben Slimene et al. (2026) studied rat offspring after maternal co-exposure. These support distinct questions and are not pooled into a single interaction score.
 
 See [experiment/output/report_evidence_map.md](experiment/output/report_evidence_map.md), [experiment/output/additional_evidence_scan.md](experiment/output/additional_evidence_scan.md), and [assignment_criteria_status.md](assignment_criteria_status.md) for verified links, new leads, and remaining gaps.
+
+## New candidate research checkpoint
+
+The [Pyrethrins + PBO primary-evidence audit](data/literature/pyrethrins_pbo_evidence_audit.md) is a new, provisional investigation of an exact ingredient pair in the class spreadsheet. Its four directly extracted endpoint rows and formula check are in `experiment/input/pyrethrins_pbo_primary_endpoints.csv` and `experiment/scripts/check_pyrethrins_pbo_factors.py`. The current report and report skill still describe the earlier two-pair analysis. No final pair change or report rewrite has been made from this checkpoint.
