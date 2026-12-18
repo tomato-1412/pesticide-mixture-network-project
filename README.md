@@ -17,7 +17,7 @@ The direct comparison is from Symington et al. (2011), DOI [10.1016/j.pestbp.201
 | `skill/` and `.opencode/skills/pesticide-mixture-report/` | Identical, self-contained report-writing skill for the project and OpenCode. |
 | `report/` | PDF and its generator. |
 
-The raw API snapshots were retrieved after the reviewed workbooks were made. They document the underlying records for the focus ingredients and two ChEMBL activities; they are not claimed to be the complete original source for every workbook cell. See [data/README.md](data/README.md) for the exact inventory and source limits.
+The raw API snapshots were retrieved after the reviewed workbooks were made. They document selected chemical, assay, and rat Cacna1b records; they are not claimed to be the complete original source for every workbook cell. See [data/README.md](data/README.md) for the exact inventory and source limits.
 
 ## Reproduce
 
@@ -39,4 +39,4 @@ The scripts read committed inputs and write the crosswalk, candidate summary, co
 - The Symington study directly tested both focus pairs in rat-brain synaptosomes, with different ratios by endpoint. The reported outcomes do not demonstrate super-additivity for either focus pair.
 - Cao et al. (2011) studied sodium influx in mouse cortical neurons. Ben Slimene et al. (2026) studied rat offspring after maternal co-exposure. These support distinct questions and are not pooled into a single interaction score.
 
-See [experiment/output/report_evidence_map.md](experiment/output/report_evidence_map.md) and [assignment_criteria_status.md](assignment_criteria_status.md) for the verified links and remaining gaps.
+See [experiment/output/report_evidence_map.md](experiment/output/report_evidence_map.md), [experiment/output/additional_evidence_scan.md](experiment/output/additional_evidence_scan.md), and [assignment_criteria_status.md](assignment_criteria_status.md) for verified links, new leads, and remaining gaps.

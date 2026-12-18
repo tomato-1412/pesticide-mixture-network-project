@@ -18,6 +18,7 @@ records = {
        for identifier in ("25220486", "25181956")},
     **{f"pubchem_compound_{cid}.json": f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/{cid}/property/IUPACName,InChIKey,MolecularFormula/JSON"
        for cid in (40585, 40326, 6440557)},
+    "uniprot_protein_Q02294.json": "https://rest.uniprot.org/uniprotkb/Q02294?format=json",
 }
 
 manifest = []
