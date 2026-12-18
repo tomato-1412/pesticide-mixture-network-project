@@ -1,37 +1,79 @@
-"""Join supplied case rows to bounded PubChem and ChEMBL identity extracts."""
-from pathlib import Path
+"""Verify chemical identities across all 25 normalized pesticides, synergists, and drug comparators.
+
+Reads English CSVs exported by export_legacy_workbooks.py plus the curated
+PubChem/ChEMBL crosswalk; no Korean Excel sheet names required.
+"""
+from __future__ import annotations
+
 import csv
-from openpyxl import load_workbook
+from collections import defaultdict
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA, OUT = ROOT / "data", ROOT / "experiment" / "output"
-OUT.mkdir(exist_ok=True)
-FOCUS = {"Deltamethrin", "Permethrin", "Lambda-cyhalothrin"}
+DB = ROOT / "data" / "database"
+OUT = ROOT / "experiment" / "output"
+OUT.mkdir(parents=True, exist_ok=True)
 
-raw = load_workbook(DATA / "source" / "class_pesticide_ingredients.xlsx", read_only=True).active
-cases = {n: [] for n in FOCUS}
-for row in list(raw)[1:]:
-    for idx in (1, 4):
-        if row[idx].value in FOCUS:
-            cases[row[idx].value].append(str(row[0].value))
 
-identity_sheet = load_workbook(DATA / "database" / "ingredient_identity_pubchem.xlsx", read_only=True)["성분 식별 감사"]
-identity = {r[0].value: r for r in list(identity_sheet)[1:] if r[0].value in FOCUS}
-chembl_sheet = load_workbook(DATA / "database" / "human_bioactivity_exposure_review.xlsx", read_only=True)["ChEMBL 식별 감사"]
-chembl = {r[0].value: r for r in list(chembl_sheet)[1:] if r[0].value in FOCUS}
+def main() -> None:
+    inv_path = DB / "class_inventory_normalized.csv"
+    cross_path = DB / "expanded_chemical_crosswalk.csv"
 
-cols = ["ingredient", "class_case_ids", "class_CAS", "PubChem_CID", "PubChem_InChIKey", "ChEMBL_ID", "ChEMBL_InChIKey", "identity_match", "PubChem_URL", "ChEMBL_URL", "evidence_scope"]
-with (OUT / "chemical_identifier_crosswalk.csv").open("w", encoding="utf-8-sig", newline="") as f:
-    writer = csv.DictWriter(f, fieldnames=cols)
-    writer.writeheader()
-    for name in sorted(FOCUS):
-        a, b = identity[name], chembl[name]
-        cas, cid, pubkey = str(a[1].value), str(a[2].value), str(a[3].value)
-        chembl_id, chembl_key = str(b[1].value), str(b[3].value)
-        assert pubkey == chembl_key and str(b[5].value) == "예", name
-        writer.writerow(dict(ingredient=name, class_case_ids=";".join(cases[name]), class_CAS=cas,
-            PubChem_CID=cid, PubChem_InChIKey=pubkey, ChEMBL_ID=chembl_id,
-            ChEMBL_InChIKey=chembl_key, identity_match="yes; exact InChIKey",
-            PubChem_URL=f"https://pubchem.ncbi.nlm.nih.gov/compound/{cid}", ChEMBL_URL=str(b[7].value),
-            evidence_scope="chemical identity only; no binary target or pathway mediation established"))
-print("Verified 3 class ingredient → PubChem → ChEMBL identity links by exact InChIKey.")
+    case_map: dict[str, list[str]] = defaultdict(list)
+    pair_map: dict[str, int] = defaultdict(int)
+    with inv_path.open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            cid = row["case_id"]
+            for col in ("ingredient_1_norm", "ingredient_2_norm"):
+                name = row[col].strip()
+                if name and cid not in case_map[name]:
+                    case_map[name].append(cid)
+            if row["normalized_pair"]:
+                pair_map[row["normalized_pair"]] += 1
+
+    rows_out = []
+    exact_count = 0
+    with cross_path.open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            name = row["canonical_name"]
+            cases = case_map.get(name, [])
+            if row["identity_match_level"] == "exact_inchikey":
+                exact_count += 1
+            rows_out.append({
+                "canonical_name": name,
+                "category": row["category"],
+                "class_case_count": len(cases),
+                "class_case_ids_sample": ";".join(cases[:5]) + ("..." if len(cases) > 5 else ""),
+                "class_cas": row["class_cas"],
+                "pubchem_cid": row["pubchem_cid"],
+                "pubchem_inchikey": row["pubchem_inchikey"],
+                "chembl_id": row["chembl_id"],
+                "identity_match_level": row["identity_match_level"],
+                "stereochemistry_or_scope_note": row["stereochemistry_or_scope_note"],
+                "pubchem_url": row["pubchem_url"],
+                "chembl_url": row["chembl_url"],
+            })
+
+    assert len(rows_out) == 25, f"Expected 25 chemicals, found {len(rows_out)}"
+    out_path = OUT / "chemical_identifier_crosswalk.csv"
+    with out_path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows_out[0].keys()))
+        w.writeheader()
+        w.writerows(rows_out)
+
+    # Also write normalized pair summary
+    pair_out = OUT / "class_pair_inventory_summary.csv"
+    with pair_out.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["normalized_pair", "case_count"])
+        w.writeheader()
+        for pair, count in sorted(pair_map.items(), key=lambda x: (-x[1], x[0])):
+            w.writerow({"normalized_pair": pair, "case_count": count})
+
+    print(
+        f"Verified {len(rows_out)} chemicals ({exact_count} exact PubChem-ChEMBL InChIKey matches) "
+        f"and {len(pair_map)} normalized class product pairs."
+    )
+
+
+if __name__ == "__main__":
+    main()

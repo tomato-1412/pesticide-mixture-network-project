@@ -1,8 +1,8 @@
-# Historical Symington-centered candidate screen
+# Historical nine-pair screening table
 
-The `Focus?` column records the scope of the earlier PDF. It is not the researcher's final pair selection. For the expanded comparison, use `neural_candidate_evidence_summary.md`.
+Preserved for traceability. For the final expanded multi-axis evidence comparison, see `neural_candidate_evidence_summary.md`.
 
-| Candidate pair | Focus? | Original case IDs for exact pair | Evidence and selection reason | Source |
+| Candidate pair | Historical focus? | Original case IDs | Screening note | Source |
 |---|---|---|---|---|
 | Prallethrin + d-Phenothrin | no | C-009;C-062;C-063;C-064;C-066 | Additive fly mortality mixture result; different from mammalian neural endpoints; d-phenothrin plus tetramethrin was synergistic in the same study | Yoon 2026 doi:10.1002/ps.70998 |
 | Cyphenothrin + Imiprothrin | no | C-008;C-034;C-036 | Patent fly-bait data lack sufficient formulation and statistical controls to classify interaction | WO2010040852A2 |

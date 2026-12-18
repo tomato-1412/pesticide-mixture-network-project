@@ -20,8 +20,8 @@
 
 ## 출처와 재현 위치
 
-1. Cao et al. (2011), *Environmental Health Perspectives* 119:1239–1246, DOI [10.1289/ehp.1003394](https://doi.org/10.1289/ehp.1003394). 로컬 원문 `C:/Users/DS/Downloads/ehp.1003394.pdf`, PDF 5–7쪽의 Fig. 4와 본문. 11성분 상가 검정과 이원 조합 억제를 저자도 명확히 구분한다.
-2. Ben Slimene et al. (2026), *Neurotoxicology* 114:103468, DOI [10.1016/j.neuro.2026.103468](https://doi.org/10.1016/j.neuro.2026.103468). 로컬 원문 `C:/Users/DS/Downloads/1-s2.0-S0161813X26000896-main.pdf`, PDF 1, 4, 14, 16, 18, 21–22쪽. 강제수영 결과는 PDF 18쪽 §3.2.5, marble burying은 14–16쪽 §3.2.2.
+1. Cao et al. (2011), *Environmental Health Perspectives* 119:1239–1246, DOI [10.1289/ehp.1003394](https://doi.org/10.1289/ehp.1003394). PDF 5–7쪽의 Fig. 4와 본문 (외부 원문은 리포지토리에 미포함; DOI로 접근). 11성분 상가 검정과 이원 조합 억제를 저자도 명확히 구분한다.
+2. Ben Slimene et al. (2026), *Neurotoxicology* 114:103468, DOI [10.1016/j.neuro.2026.103468](https://doi.org/10.1016/j.neuro.2026.103468). PDF 1, 4, 14, 16, 18, 21–22쪽 (외부 원문은 리포지토리에 미포함; DOI로 접근). 강제수영 결과는 PDF 18쪽 §3.2.5, marble burying은 14–16쪽 §3.2.2.
 3. Richardson et al. (2015), *FASEB Journal*, DOI [10.1096/fj.14-260901](https://doi.org/10.1096/fj.14-260901), [공개 원문 PDF](https://www.talkingaboutthescience.com/studies/Richardson2015.pdf). PDF 9쪽의 본문과 23쪽 Fig. 4 각주. 이 논문의 인간 ADHD 자료는 별도 관찰분석이며 이원 화학물질 상호작용 검증이 아니다.
 4. Hirano et al. (2023), *Toxicology* 500:153687, DOI [10.1016/j.tox.2023.153687](https://doi.org/10.1016/j.tox.2023.153687), [PubMed 초록](https://pubmed.ncbi.nlm.nih.gov/38040083/). 초록만 확인했다.
 

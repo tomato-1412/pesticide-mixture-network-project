@@ -1,50 +1,42 @@
-# Pesticide mixture network project
+# Pesticide Mixture Network Project
 
-This repository compares pesticide mixtures by measured neural, behavioral, and drug-response endpoints. The researcher has not selected a final pair. The supplied classroom spreadsheet is an ingredient source, not evidence that ingredients listed in separate products were co-formulated. Literature candidates outside the spreadsheet are also considered, with their origin marked.
+Integrated multi-database analysis of pesticide mixture neurotoxicity, CYP450/CES metabolic bottlenecks, psychiatric drug overlap, and inter-individual susceptibility. All tables, networks, figures, and the final English PDF report regenerate **fully offline** from committed CSV/JSON snapshots.
 
-**Current evidence checkpoint:** [study-level candidate comparison](experiment/output/neural_candidate_evidence_summary.md), [primary-study scan](data/literature/neural_psychiatric_pair_scan.md), and [target/pathway/disease audit](data/literature/neural_pathway_disease_db_audit.md). Deltamethrin + Permethrin has a directly observed suppression of a sodium-influx response in mouse neurons. Deltamethrin or Permethrin + Fipronil has a reported CI<1 cell-viability result, currently verified only in an abstract. Fenvalerate + Haloperidol has an abstract-level catalepsy result. These are different endpoints and evidence strengths. None establishes a human psychiatric disease outcome.
+**Final Report:** [report/pesticide_mixture_network_report.pdf](report/pesticide_mixture_network_report.pdf) — dynamically built by [report/generate_report.py](report/generate_report.py) under [skill/pesticide-mixture-report/SKILL.md](skill/pesticide-mixture-report/SKILL.md).
 
-The committed PDF is an **earlier Symington-focused report**, retained as a traceable artifact. It has not been revised to incorporate the later candidate search. Its two pairs are not the final project selection.
+## Final two-axis scope
+
+1. **Axis A — Dual-target neurotoxicity synergy (`Deltamethrin` / `Permethrin` + `Fipronil`):** Combines NaV pyrethroids with a potent human GABA-A receptor antagonist (fipronil; ChEMBL IC50 2.3–33 nM). Hirano et al. (2023) report shared mitochondrial/proteasome/autophagy KEs and `CI < 1` in mouse Neuro-2a cells (*abstract-verified pending subscription full text*).
+2. **Axis B — Exact class-product metabolic inhibition (`Pyrethrins` + `PBO`, C-082–C-090):** PBO inhibits human CYP3A4 (ChEMBL potency 501.2 nM; IC50 3,000 nM), producing 5.1-fold 24-h mosquito mortality synergism vs 1-h knockdown antagonism (Norris & Bloomquist 2021; printed `-115` vs recalculated `-68.3` flagged), plus potentiated rat synaptosome ATPase inhibition (Kakko 2000).
+3. **Comparative neuro-psychiatric & drug-interaction context:** Same-class pyrethroid pairs (`Deltamethrin + Permethrin`, `Deltamethrin + Lambda-cyhalothrin`; Symington 2011, Cao 2011, Ben Slimene 2026), `Fenvalerate + Haloperidol` (Mandhane & Chopde 1997), and cross-class ChEMBL/UniProt/Reactome overlap across 4 antipsychotics (`Haloperidol`, `Chlorpromazine`, `Risperidone`, `Clozapine`) and 3 narcotics/stimulants (`Cocaine`, `Methamphetamine`, `Morphine`).
 
 ## Repository map
 
 | Directory | Role |
 |---|---|
-| `data/source/` | Original classroom spreadsheet and provenance notes. |
-| `data/database/` | Reviewed database workbooks. `raw/` holds unmodified API JSON responses and retrieval metadata. |
-| `data/literature/` | Curated literature reviews and one licensed open-access original paper. Other primary PDFs are cited but not committed. |
-| `experiment/input/` | Manually prepared study-level candidate table, earlier pair screening, and four Symington endpoint rows. |
-| `experiment/scripts/` | Repeatable identifier joins, evidence summaries, chart generation, and optional API snapshot refresh. |
-| `experiment/output/` | Generated candidate comparison, earlier synaptosome figure, crosswalk, and evidence notes. |
-| `skill/` | Report-writing skill at `skill/pesticide-mixture-report/SKILL.md`. Root `opencode.json` registers this directory with OpenCode. |
-| `report/` | Earlier PDF and its generator. The PDF predates the expanded candidate comparison. |
+| `data/source/` | Original classroom spreadsheet (`class_pesticide_ingredients.xlsx`, 111 cases) and provenance notes. |
+| `data/database/` | Normalized English CSV crosswalks (`expanded_chemical_crosswalk.csv`, `chembl_cross_class_bioactivity.csv`, `chembl_human_activities_reviewed.csv`, `expanded_target_pathway_panel.csv`, `individual_susceptibility_factors.csv`, `hedges_2019_hepatic_clearance.csv`, `nhanes_2007_2008_pyrethroids.csv`, `human_exposure_studies.csv`, `class_inventory_normalized.csv`), raw API JSON snapshots, and archived reviewed workbooks. |
+| `data/literature/` | Curated literature audits and open-access PDF (`norris_bloomquist_2021_original.pdf`). |
+| `experiment/input/` | Study-level mixture records (`neural_candidate_evidence.csv`, 10 rows), `symington_pair_endpoints.csv`, `pyrethrins_pbo_primary_endpoints.csv`, and historical `candidate_pair_screening.csv`. |
+| `experiment/scripts/` | Complete offline pipeline (`run_all.py`) generating crosswalks, network edges, summary metrics, and 6 matplotlib figures, plus optional API refresh scripts. |
+| `experiment/output/` | Generated CSV/JSON/MD outputs and 6 publication-quality matplotlib figures (Figs. 1–6). |
+| `skill/` | Solar Pro4 / OpenCode report-writing skill at `skill/pesticide-mixture-report/SKILL.md`. |
+| `report/` | Data-driven ReportLab generator (`generate_report.py`) and final English PDF (`pesticide_mixture_network_report.pdf`). |
 
-The raw API snapshots were retrieved after the reviewed workbooks were made. They document selected chemical, assay, and rat Cacna1b records; they are not claimed to be the complete original source for every workbook cell. See [data/README.md](data/README.md) for the exact inventory and source limits.
-
-## Reproduce
-
-From the repository root, with Python installed:
+## Reproduce everything offline
 
 ```bash
 python -m pip install -r requirements.txt
-python experiment/scripts/build_neural_candidate_review.py
-python experiment/scripts/verify_chemical_identifiers.py
-python experiment/scripts/build_mixture_evidence.py
+python experiment/scripts/run_all.py
 ```
 
-These commands regenerate the candidate evidence table, chemical crosswalk, and earlier Symington figure and screening summary from committed inputs. `fetch_neural_target_crosswalk.py` and `fetch_database_snapshots.py` are optional network refreshes. The current [PDF](report/pesticide_mixture_network_report.pdf) can be regenerated with `python report/generate_report.py`, but that generator still covers the **earlier scope**. The report-writing [skill](skill/pesticide-mixture-report/SKILL.md) must update the generator and inspect the PDF when a new report is requested.
+`run_all.py` runs export → identity verification → candidate review → Symington & PBO figures → arithmetic audit → NetworkX graph & Figs. 3–6 → final PDF generation with automatic `multiBuild()` TOC page numbers.
 
-## Evidence boundaries
+## Key evidence boundaries
 
-- The database crosswalk establishes chemical identity using CAS, PubChem CID, and exact InChIKey matches. It does not establish a target, pathway, or mixture mechanism.
-- The ChEMBL ADRA2A and CNR1 activities concern permethrin alone in human-target assays. They are screening records, not human mixture outcomes.
-- Symington directly tested both earlier comparison pairs in rat-brain synaptosomes. Three endpoint results were author-classified additive without a detected departure from the expected sum. One Deltamethrin + Lambda-cyhalothrin glutamate endpoint was less-than-additive at p<0.05. Nonsignificance does not prove additivity or equivalence.
-- Cao et al. (2011) studied sodium influx in mouse cortical neurons. Ben Slimene et al. (2026) studied rat offspring after maternal co-exposure. These support distinct questions and are not pooled into a single interaction score.
-- Hirano et al. (2023) reports CI<1 for two Fipronil combinations in its abstract. Exact CI values, dose matrix, cell line, and n remain unverified without the full text. Mandhane and Chopde (1997) reports attenuation of Haloperidol-induced catalepsy in an abstract. It is not evidence of altered antipsychotic efficacy.
-- UniProt/Reactome/OECD records explain protein function, pathway membership, and genetic disease context. They do not establish that any mixture caused a human disease.
+- No verified study in this repository directly measures a human-participant binary pesticide mixture causing a psychiatric disorder.
+- Chemical identity joins (InChIKey), single-chemical ChEMBL assays, database annotations, and genetic disease variants are explicitly distinguished from direct binary-mixture experiments.
+- Non-significant departure from an expected additive sum (Symington 2011) is **not** proof of additivity or safety.
+- Abstract-only mixture results (`Hirano 2023`, `Mandhane & Chopde 1997`, `Kakko 2000`) keep unverified full-text statistics blank.
 
-See [experiment/output/report_evidence_map.md](experiment/output/report_evidence_map.md) for the earlier PDF's links, [experiment/output/additional_evidence_scan.md](experiment/output/additional_evidence_scan.md) for other leads, and [assignment_criteria_status.md](assignment_criteria_status.md) for remaining work.
-
-## New candidate research checkpoint
-
-The [Pyrethrins + PBO audit](data/literature/pyrethrins_pbo_evidence_audit.md) checks an exact class product pair in mosquito endpoints. Its transcribed results and formula check are in `experiment/input/pyrethrins_pbo_primary_endpoints.csv` and `experiment/scripts/check_pyrethrins_pbo_factors.py`. Mosquito mortality and knockdown cannot be substituted for mammalian neural or psychiatric endpoints.
+See [assignment_criteria_status.md](assignment_criteria_status.md) and [data/README.md](data/README.md) for detailed inventory and evaluation alignment.

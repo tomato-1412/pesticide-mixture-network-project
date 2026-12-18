@@ -5,7 +5,6 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "experiment/input/neural_candidate_evidence.csv"
 OUTPUT = ROOT / "experiment/output/neural_candidate_evidence_summary.md"
@@ -34,11 +33,12 @@ def main() -> None:
         assert row["source_url"].startswith("https://")
 
     lines = [
-        "# Neural and psychiatric mixture candidate evidence",
+        "# Neural, metabolic, and psychiatric mixture candidate evidence",
         "",
-        "Reviewed 2026-12-18. This is a study-level comparison, not a final pair selection.",
-        "A mixture group differs from a single group, an expected-addition test, and a chemical A×B interaction test are distinct claims.",
-        "Human-derived cells are not human participants. Disease relevance is biological context unless directly measured.",
+        "Reviewed 2026-12-18 (offline checkpoint). Study-level comparison supporting the project's two-axis focus:",
+        "1) Dual-target neurotoxicity synergy (`Deltamethrin/Permethrin + Fipronil`, abstract-level pending full text)",
+        "2) Exact class-product metabolic inhibition & endpoint divergence (`Pyrethrins + PBO`, C-082-C-090)",
+        "3) Comparative neuro-behavioral and antipsychotic drug-response context (`Deltamethrin + Permethrin`, `Fenvalerate + Haloperidol`).",
         "",
         "| Pair | Study and source level | A/B/AB groups | Model and endpoint | Dose or ratio; n | Direct result | Interaction assessment | Exact class product pair? | Human participants? |",
         "|---|---|---|---|---|---|---|---|---|",
@@ -57,11 +57,12 @@ def main() -> None:
     lines.extend([
         "", "## Evidence boundaries", "",
         "- Cao's p=0.459 tests an 11-pyrethroid mixture. It is not a binary Deltamethrin + Permethrin additivity p-value.",
-        "- Ben Slimene's sex×treatment interaction is not a chemical A×B interaction. Its forced-swim result does not establish a stronger mixture effect.",
-        "- Hirano's CI<1 is reported in the abstract. Cell line, dose matrix, CI values, confidence limits, and n remain unverified without full text.",
-        "- Haloperidol-induced catalepsy is an adverse motor-response model. It does not measure antipsychotic efficacy or schizophrenia symptoms.",
-        "- A human gene-disease association does not establish that a pesticide mixture causes that disease.",
-        "", "The structured input is `experiment/input/neural_candidate_evidence.csv`. Detailed primary-source checks are in `data/literature/neural_psychiatric_pair_scan.md` and `data/literature/neural_pathway_disease_db_audit.md`.",
+        "- Ben Slimene's sex-by-treatment interaction is not a chemical A-by-B interaction. Forced-swim groups did not differ significantly.",
+        "- Hirano 2023 reports CI<1 in mouse neuroblastoma Neuro-2a cells (abstract/open metadata). Exact CI values, dose matrix, and n remain unverified pending subscription full text.",
+        "- Norris & Bloomquist 2021 prints co-toxicity factor -115 for 10 ug PBO 1-h knockdown, inconsistent with its own table means (recalculated -68.3).",
+        "- Haloperidol-induced catalepsy is an adverse motor-response model, not a clinical schizophrenia efficacy measure.",
+        "- Human gene-disease associations and single-chemical ChEMBL records provide mechanistic context, not proof of human mixture outcomes.",
+        "", "Structured input: `experiment/input/neural_candidate_evidence.csv`.",
         "",
     ])
     OUTPUT.write_text("\n".join(lines), encoding="utf-8")

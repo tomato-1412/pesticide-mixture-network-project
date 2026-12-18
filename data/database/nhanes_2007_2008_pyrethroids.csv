@@ -1,0 +1,5 @@
+category,count,pct_of_paired,metabolite_note,source_url
+Both detected (cis-DBCA & trans-DCCA),7,0.27,Deltamethrin-linked (cis-DBCA) + shared pyrethroid metabolite (trans-DCCA),https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/UPHOPM_E.xpt
+cis-DBCA only,31,1.21,"URDCB3LC=0, URDTCCLC=1 (trans-DCCA < LOD)",https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/UPHOPM_E.xpt
+trans-DCCA only,403,15.67,"URDTCCLC=0 (shared by permethrin, cypermethrin, cyfluthrin)",https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/UPHOPM_E.xpt
+Neither detected (< LOD),2130,82.85,Below detection limit does not prove zero exposure,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/UPHOPM_E.xpt

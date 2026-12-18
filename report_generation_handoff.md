@@ -1,5 +1,12 @@
 # Report generation handoff
 
-In OpenCode, open this repository and invoke `@pesticide-mixture-report`. The root `opencode.json` registers `skill/` as the skill source. The complete writing, verification, layout, and source rules are in `skill/pesticide-mixture-report/SKILL.md`; no additional long prompt is required.
+In OpenCode (or Solar Pro4), open this repository and invoke `@pesticide-mixture-report`. The root `opencode.json` registers `./skill` automatically, and `skill/pesticide-mixture-report/SKILL.md` contains the complete, self-contained workflow.
 
-The committed `report/pesticide_mixture_network_report.pdf` is the earlier Symington-centered report. It does not incorporate the later neural and psychiatric candidate investigation. Run the **Reproduce** commands in `README.md` to refresh analysis outputs. `python report/generate_report.py` regenerates only that earlier PDF. When asked for a new report, the OpenCode skill must first read the updated candidate evidence, update the generator for the requested or comparative scope, regenerate the PDF, and check the rendered pages. It must not treat the earlier PDF as a completed final report. The article PDFs are not committed; `data/README.md` and the literature reviews identify primary sources and missing full texts.
+To reproduce all offline data exports, network analysis, 6 matplotlib figures, and the final English PDF report in one command:
+
+```bash
+python -m pip install -r requirements.txt
+python experiment/scripts/run_all.py
+```
+
+The generated PDF (`report/pesticide_mixture_network_report.pdf`) uses dynamic CSV/JSON data binding and ReportLab `multiBuild()` for guaranteed-accurate Table of Contents page numbers. All source links and evidence boundaries (including abstract-only verification flags for Hirano 2023, Mandhane & Chopde 1997, and Kakko 2000) are preserved directly in the committed datasets.

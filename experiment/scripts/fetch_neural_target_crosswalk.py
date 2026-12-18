@@ -14,7 +14,8 @@ from pathlib import Path
 import requests
 
 
-OUT = Path("data/database/neural_target_crosswalk.json")
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "data" / "database" / "neural_target_crosswalk.json"
 COMPOUNDS = (
     "deltamethrin",
     "permethrin",
