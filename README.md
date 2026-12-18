@@ -25,4 +25,14 @@ The main claim is limited to rat-brain synaptosomes at specified mixture ratios.
 - `skill/`: Solar Pro4 writing instructions.
 - `report/`: reserved for the Solar Pro4-produced English DOCX/PDF (maximum 20 pages).
 
+### Excel files in `data/`
+
+| File | Contents |
+|---|---|
+| `수업_살충제_원자료.xlsx` | Original classroom ingredient and product-case table |
+| `살충제_성분_CAS_PubChem_식별.xlsx` | Ingredient identity checks and PubChem identifiers |
+| `살충제_9개조합_상호작용근거.xlsx` | Nine candidate pairs and direct-mixture evidence audit |
+| `사람_생물활성_노출_DB_검토.xlsx` | Human bioactivity and exposure database screening |
+| `ChEMBL_성분별_생물활성.xlsx` | Additional single-ingredient ChEMBL activity extract |
+
 Do not infer unverified causal links or human mixture outcomes from these extracts. See `채점기준_점검_20261218.md` for gaps against the assignment.

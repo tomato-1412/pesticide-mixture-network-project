@@ -8,16 +8,16 @@ DATA, OUT = ROOT / "data", ROOT / "experiment" / "output"
 OUT.mkdir(exist_ok=True)
 FOCUS = {"Deltamethrin", "Permethrin", "Lambda-cyhalothrin"}
 
-raw = load_workbook(DATA / "Insecticide_Ingredient_Combinations_Classroom.xlsx", read_only=True).active
+raw = load_workbook(DATA / "수업_살충제_원자료.xlsx", read_only=True).active
 cases = {n: [] for n in FOCUS}
 for row in list(raw)[1:]:
     for idx in (1, 4):
         if row[idx].value in FOCUS:
             cases[row[idx].value].append(str(row[0].value))
 
-identity_sheet = load_workbook(DATA / "Pesticide_Active_Identity_Audit_20261218.xlsx", read_only=True)["성분 식별 감사"]
+identity_sheet = load_workbook(DATA / "살충제_성분_CAS_PubChem_식별.xlsx", read_only=True)["성분 식별 감사"]
 identity = {r[0].value: r for r in list(identity_sheet)[1:] if r[0].value in FOCUS}
-chembl_sheet = load_workbook(DATA / "Pesticide_9_Pair_Human_Bioactivity_Exposure_DB_Audit_20261218.xlsx", read_only=True)["ChEMBL 식별 감사"]
+chembl_sheet = load_workbook(DATA / "사람_생물활성_노출_DB_검토.xlsx", read_only=True)["ChEMBL 식별 감사"]
 chembl = {r[0].value: r for r in list(chembl_sheet)[1:] if r[0].value in FOCUS}
 
 cols = ["ingredient", "class_case_ids", "class_CAS", "PubChem_CID", "PubChem_InChIKey", "ChEMBL_ID", "ChEMBL_InChIKey", "identity_match", "PubChem_URL", "ChEMBL_URL", "evidence_scope"]
