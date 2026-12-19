@@ -11,8 +11,10 @@ For each axis: **I selected this pair → the direct experiment gives reason to 
 
 Start with `data/effect_to_decision.csv` and `data/decision_framework.md`: state the observed mixture endpoint and decision before adding component structure or targets. Then use `data/claim_ledger.csv`, `data/selected_pair_evidence_map.md`, and the primary sources described in `data/README.md` to check every causal link. Cite each pivotal result near the claim. Give more space to the measured biological result, health relevance, uncertainty, and decision than to chemical identification. Keep the exact class-product ratio distinct from the literature assay ratio, and keep cell, insect, rat, and human outcomes distinct. The retained seven-gene panel is biological context, not measured binary-mixture disease evidence.
 
+Use `data/exposure_comparison.csv` to distinguish product percentages, applied dose, and nominal cell concentration. Apply `data/decision_criteria.md` to make selection or exclusion conditional on the stated goal and evidence; use `data/mechanism_validation_plan.md` for the next causal test. Insert the two source-bound figures documented in `figures/README.md`, with their captions and limitations. Figures cannot substitute for the decision argument.
+
 ## Deliverable and format
 
 When asked to write the report, create `report/selected_mixture_decision_report.hwpx`; if HWPX is unsupported, create `report/selected_mixture_decision_report.docx`. An optional PDF may accompany the editable file. Use Hancom Office Hangul conventions: **바탕 font, 11 pt body text, 160% body line spacing, and default Hangul page margins**. Verify the saved document contains both axes, source-linked evidence, and the final decisions before replying. Terminal prose alone does not complete the task.
 
-There is no previous report PDF or figure package in the current repository. Build the new report from the selected evidence data; do not ask for an older template or regenerate an old network report.
+The old report PDF and network figures are absent. Build the new report from the selected evidence data and the two current figures in `figures/`; do not ask for an older template or regenerate an old network report.

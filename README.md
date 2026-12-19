@@ -18,6 +18,10 @@ The report question is **what each mixture actually changed, how that effect mig
 | `data/database/focus_assay_audit.csv` | Six assay-level ChEMBL checks, including species and assay interpretation. |
 | `data/effect_to_decision.csv` | Direct mixture outcomes, separate health context, missing causal links, and what each result permits in a decision. |
 | `data/decision_framework.md` | Outcome-first interpretation and conditional decisions for each selected axis. |
+| `data/exposure_comparison.csv` | Product concentration, laboratory dose, ratio basis, and transfer limits side by side. |
+| `data/decision_criteria.md` | Evidence needed for follow-up testing, conditional efficacy selection, or human-health restriction. |
+| `data/mechanism_validation_plan.md` | Unverified causal links and the comparisons that could test them. |
+| `figures/` | Two reproducible report figures and mandatory captions, sources, and graphic cautions. |
 | `data/literature/` | Hirano full-text audit and BMD table, Norris original PDF, and the pyrethrins+PBO audit. |
 | `experiment/input/pyrethrins_pbo_primary_endpoints.csv` | Four transcribed Norris PBO endpoint rows. |
 | `experiment/scripts/check_pyrethrins_pbo_factors.py` | Arithmetic check for Norris's printed co-toxicity-factor discrepancy. |
