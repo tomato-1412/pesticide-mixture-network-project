@@ -15,6 +15,6 @@ Use `data/exposure_comparison.csv` to distinguish product percentages, applied d
 
 ## Deliverable and format
 
-When asked to write the report, create `report/selected_mixture_decision_report.hwpx`; if HWPX is unsupported, create `report/selected_mixture_decision_report.docx`. An optional PDF may accompany the editable file. Use Hancom Office Hangul conventions: **바탕 font, 11 pt body text, 160% body line spacing, and default Hangul page margins**. Verify the saved document contains both axes, source-linked evidence, and the final decisions before replying. Terminal prose alone does not complete the task.
+The supplied assignment requires an **English DOCX or PDF, at most 20 pages, authored by Solar Pro4 from the skill and committed data/experiment files**; see `ASSIGNMENT_CRITERIA.md`. Create `report/selected_mixture_decision_report.docx`, with an optional PDF. Retain the researcher's typography preference: **바탕 (Batang) font, 11 pt body text, 160% body line spacing, and default Hangul page margins**. Show the database sources and qualified joins before the pair analysis. Verify both axes, two evidence figures, source-linked results, and final decisions in the saved file. Terminal prose alone does not complete the task.
 
 The old report PDF and network figures are absent. Build the new report from the selected evidence data and the two current figures in `figures/`; do not ask for an older template or regenerate an old network report.

@@ -7,6 +7,8 @@
 
 The report question is **what each mixture actually changed, how that effect might arise, whether it supports a health conclusion, and what decision follows**. Ingredient identity and functional groups support that argument; they are not its conclusion. Start with [the effect-to-decision data](data/effect_to_decision.csv), [the decision framework](data/decision_framework.md), and [REPORT_BRIEF.md](REPORT_BRIEF.md). Use [the claim ledger](data/claim_ledger.csv) and [the evidence map](data/selected_pair_evidence_map.md) to check each causal link and its source.
 
+The [course submission criteria](ASSIGNMENT_CRITERIA.md) require a final **English report of at most 20 pages**, authored by Solar Pro4 using this repository's skill, data, and experiment files. The database join method is recorded in [the cross-database link map](data/database/cross_database_link_map.csv).
+
 ## Retained materials
 
 | Path | Purpose |
@@ -16,6 +18,7 @@ The report question is **what each mixture actually changed, how that effect mig
 | `data/database/selected_chemical_crosswalk.csv` | Identity records for the five selected components. |
 | `data/database/selected_target_context.csv` | Seven relevant protein/gene annotations, explicitly separated from mixture outcomes. |
 | `data/database/focus_assay_audit.csv` | Six assay-level ChEMBL checks, including species and assay interpretation. |
+| `data/database/cross_database_link_map.csv` | Qualified joins from class CAS and PubChem identities to ChEMBL assay and UniProt context. |
 | `data/effect_to_decision.csv` | Direct mixture outcomes, separate health context, missing causal links, and what each result permits in a decision. |
 | `data/decision_framework.md` | Outcome-first interpretation and conditional decisions for each selected axis. |
 | `data/exposure_comparison.csv` | Product concentration, laboratory dose, ratio basis, and transfer limits side by side. |
