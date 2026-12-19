@@ -1,6 +1,6 @@
 # Report brief: selected mixtures and evidence-based decision
 
-This is the researcher's current instruction for a **later report-writing AI**. The current Git-maintenance task does not include writing the report. The selected axes are (A) deltamethrin or permethrin + fipronil and (B) pyrethrins + PBO. Do not ask the researcher to select pairs again.
+This is the researcher's current instruction for any AI asked to write the report. The selected axes are (A) deltamethrin or permethrin + fipronil and (B) pyrethrins + PBO. Do not ask the researcher to select pairs again. A request to write the report authorizes creating the new document immediately, even when an older PDF already exists in `report/`.
 
 ## Document format
 
@@ -10,7 +10,7 @@ Follow **Hancom Office Hangul (한컴오피스 한글)** conventions: **Batang (
 
 For each selected axis, explain: **I selected this combination → I suspect an enhanced or otherwise important interaction because of these measured results → these identified structures and functional groups act at these targets → these target effects can lead to these measured biological outcomes and, where supported, disease or genetic consequences → therefore this combination deserves this specific priority for exclusion, restriction, selection, or further testing.**
 
-Provide a compact evidence table for each arrow. Label it `direct mixture result`, `single-chemical evidence`, `database annotation`, `mechanistic hypothesis`, or `not yet verified`. Evidence may support strong disease or genetic claims; do not forbid them categorically. Match the wording to the actual study design and distinguish genetic susceptibility, expression changes, DNA damage, and induced mutation.
+Use the existing `data/claim_ledger.csv` as the starting audit and update it against primary sources. Its `functional_group` and `structure_source_url` columns make the chemical-structure step explicit. Provide a compact evidence table for each arrow. Label it `direct mixture result`, `single-chemical evidence`, `database annotation`, `mechanistic hypothesis`, or `not yet verified`. Evidence may support strong disease or genetic claims; do not forbid them categorically. Match the wording to the actual study design and distinguish genetic susceptibility, expression changes, DNA damage, and induced mutation.
 
 ## Required evidence checks
 
@@ -21,4 +21,4 @@ Provide a compact evidence table for each arrow. Label it `direct mixture result
 
 ## Repository entry points
 
-`skill/pesticide-mixture-report/SKILL.md` contains the operating rules. `data/source/` is the class input. `data/literature/` holds literature audits. `experiment/input/` contains transcribed mixture values. `data/database/` contains chemical, target, and exposure records. `report/pesticide_mixture_network_report.pdf` and `report/generate_report.py` reflect the **previous report structure** and are reference artifacts, not instructions to reproduce it. A later report-writing task should update the generator only after the claim ledger and outline are approved by the researcher's selected scope.
+`skill/pesticide-mixture-report/SKILL.md` contains the operating rules. `data/source/` is the class input. `data/literature/` holds literature audits. `experiment/input/` contains transcribed mixture values. `data/database/` contains chemical, target, and exposure records. `report/pesticide_mixture_network_report.pdf` and `report/generate_report.py` reflect the previous report structure. Their existence does not block replacement. When asked to write the report, build the claim ledger and new outline during that task, then create the complete new document. Rewrite the old generator if using it, or create a new document workflow. The researcher has already approved the selected scope; no additional outline approval is required.

@@ -14,4 +14,4 @@ Updated 2026-12-18 against `최종 제출물.hwpx`. All offline scripts, 6 matpl
 
 ## Core follow-up gate (if expanding further)
 
-Obtain the subscription full-text PDF for **Hirano et al. 2023** (`10.1016/j.tox.2023.153687`) to replace `abstract-verified` placeholders with exact CI values, dose matrix, and sample sizes; similarly check full texts of `Mandhane & Chopde 1997` (`PMID 9357167`) and `Kakko 2000` (`PMID 10665420`).
+Check the available full text of **Hirano et al. 2023** (`10.1016/j.tox.2023.153687`) to replace old abstract-only placeholders with exact CI values, dose matrix, and sample sizes; similarly check full texts of `Mandhane & Chopde 1997` (`PMID 9357167`) and `Kakko 2000` (`PMID 10665420`).

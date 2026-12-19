@@ -1,6 +1,6 @@
 ---
 name: pesticide-mixture-report
-description: Maintain evidence and instructions for the researcher's selected pesticide mixtures, and hand off a source-checked decision framework to a separate report-writing AI.
+description: Create or revise the researcher's selected-mixture report when requested; replace the legacy report structure using a source-checked decision framework.
 compatibility: opencode
 ---
 
@@ -8,17 +8,26 @@ compatibility: opencode
 
 ## Authority and task
 
-The researcher has selected two axes: **deltamethrin or permethrin + fipronil** and **pyrethrins + piperonyl butoxide (PBO)**. Do not reopen this selection or revert to the old Symington-centered report. Maintain the Git evidence package and the report brief. **Do not write or regenerate the final report unless the researcher separately requests it.** The report-writing AI must read `REPORT_BRIEF.md`.
+The researcher has selected two axes: **deltamethrin or permethrin + fipronil** and **pyrethrins + piperonyl butoxide (PBO)**. Do not reopen this selection or revert to the old Symington-centered report. When the researcher asks for a report using this skill, **write the new report in that same task**. The request to use this skill for report writing is the authorization; do not wait for another prompt, approval of the outline, or removal of an existing report. Read `REPORT_BRIEF.md` before writing.
 
 The required reasoning chain is: selected pair → observed interaction → chemical structure and functional group → measured target action → biological effect → disease or genetic implication → priority for exclusion, restriction, selection, or further testing. Give a source and evidence status for every link. A missing link remains an explicit hypothesis.
 
 ## Report format for the later writing task
 
-Use **Hancom Office Hangul (한컴오피스 한글)** as the formatting reference. The report body uses **Batang (바탕) font, 11 pt, and 160% line spacing**. Use Hangul's **default page margins (기본 여백)**; do not substitute a custom margin preset. Apply the body settings consistently to paragraphs, and keep headings, tables, captions, and references readable in the same Batang font. If another file format or PDF is produced, reproduce these Hangul settings as closely as the format allows and inspect the rendered result. These are instructions for the later report-writing task; this skill update does not generate the report.
+Use **Hancom Office Hangul (한컴오피스 한글)** as the formatting reference. The report body uses **Batang (바탕) font, 11 pt, and 160% line spacing**. Use Hangul's **default page margins (기본 여백)**; do not substitute a custom margin preset. Apply the body settings consistently to paragraphs, and keep headings, tables, captions, and references readable in the same Batang font. If another file format or PDF is produced, reproduce these Hangul settings as closely as the format allows and inspect the rendered result. Choose an editable format supported by the available tools, preferably HWPX when reliable; export a PDF if possible. A tool's inability to create HWPX is not a reason to stop before producing a usable report.
+
+## Existing-report rule and completion workflow
+
+`report/pesticide_mixture_network_report.pdf` and `report/generate_report.py` are **legacy artifacts**, not a lock, prerequisite, or approved template. Their presence must never block a new report request. Do not present the old PDF as the completed answer. The researcher has authorized replacing the earlier report with the selected-mixture decision report.
+
+1. Read this skill, `REPORT_BRIEF.md`, `data/claim_ledger.csv`, and primary sources. Update the existing ledger and build the outline as part of the same task. Resolve routine source and layout choices without pausing for approval. The ledger is a starting audit, not an independent primary source.
+2. Write the full new report around the specified causal chain. Use the earlier PDF only to recover valid source references or figures; discard its old section order and unsupported conclusions. If using `report/generate_report.py`, rewrite it to produce the new structure before running it. A new generator or document file is equally acceptable.
+3. Save the new editable report under `report/` and a PDF copy when feasible. If reusing `report/pesticide_mixture_network_report.pdf`, overwrite that file with the newly rendered report. If using a new filename, clearly mark the old PDF as superseded in `README.md` and link the new report there. Keep version history in Git; no manual deletion of the old report is needed to start.
+4. Inspect the rendered pages, citations, tables, typography, and evidence labels. Correct defects and deliver the new file paths. A missing full text or uncertain mechanistic link should be disclosed in the report and claim ledger; it does not stop report creation.
 
 ## Read in this order
 
-1. `REPORT_BRIEF.md` and `data/source/class_pesticide_ingredients.xlsx` for the researcher's scope and actual class-product ingredients.
+1. `REPORT_BRIEF.md`, `data/claim_ledger.csv`, and `data/source/class_pesticide_ingredients.xlsx` for the researcher's scope, current claim audit, and actual class-product ingredients.
 2. Primary studies and `data/literature/` audits; then `experiment/input/neural_candidate_evidence.csv` and `pyrethrins_pbo_primary_endpoints.csv` for structured mixture values.
 3. `data/database/expanded_chemical_crosswalk.csv`, `chembl_cross_class_bioactivity.csv`, `expanded_target_pathway_panel.csv`, `hedges_2019_hepatic_clearance.csv`, and raw retrieval manifests for identity, target, and exposure context.
 4. Existing `experiment/output/` and the PDF only as historical derived artifacts. Neither is an independent source of evidence.
@@ -47,4 +56,4 @@ Use Symington 2011 and Cao 2011 as endpoint-dependent comparators. Keep antipsyc
 
 ## Deliverable and validation
 
-Maintain a claim ledger with: axis, claim, A/B/AB design, model, endpoint, dose/ratio, result and uncertainty, interaction model, direct source URL/DOI/activity ID, evidence status, allowed inference, and missing link. Cross-check primary text, numbers, and chemical identity before updating the brief. Mark the old PDF and figures as historical when they conflict with the new decision chain. Do not run `experiment/scripts/run_all.py` merely to refresh documentation: it calls `report/generate_report.py` and recreates the old report. Before committing, search for obsolete instructions that would send another AI back to the earlier narrative. Verify paths and links, then commit and push intentional changes.
+Maintain the actual `data/claim_ledger.csv` file. Its columns include `component`, `pubchem_cid`, `functional_group`, and `structure_source_url` alongside claim, model, endpoint, dose/ratio, result, interaction model, source, evidence status, allowed inference, and missing link. Populate the functional-group field from verified structures; do not infer target activity from the group name. Cross-check primary text, numbers, and chemical identity before updating the brief. Mark old figures as historical when they conflict with the new decision chain. Do not run the unmodified `experiment/scripts/run_all.py` for the new report: it invokes the legacy generator. After rewriting the generator, update the pipeline or run the new report build directly. Before committing, search for obsolete instructions that would send another AI back to the earlier narrative. Verify paths and links, then commit and push intentional changes.
