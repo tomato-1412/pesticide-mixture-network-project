@@ -1,6 +1,6 @@
 # Final submission criteria (extracted from the supplied `최종 제출물.hwpx`)
 
-The source assignment file is `C:\Users\DS\datamining\수업자료\원자료\최종 제출물.hwpx`. This checked extract is committed so the report can be regenerated from the repository. The final **report must be in English**; supporting data and skills may include Korean. The report is **at most 20 pages** and must be a DOCX or PDF. The final report must be authored by **Solar Pro4 using the skill, data, and experiment folders**. Improve the skill or generator and regenerate with Solar when prose needs correction; do not pass off a manually rewritten report as Solar-authored.
+Source: instructor-provided original assignment file (not included in this repository). This checked extract is committed so the report requirements remain available without relying on a machine-specific path. The final **report must be in English**; supporting data and skills may include Korean. The report is **at most 20 pages** and must be a DOCX or PDF. The final report must be authored by **Solar Pro4 using the skill, data, and experiment folders**. Improve the skill or generator and regenerate with Solar when prose needs correction; do not pass off a manually rewritten report as Solar-authored.
 
 | Rubric area | Points | What the report must show from this repository |
 |---|---:|---|

@@ -85,7 +85,7 @@ def para(doc, text: str = "", align: WD_ALIGN_PARAGRAPH = WD_ALIGN_PARAGRAPH.JUS
 
 def heading(doc, text: str, level: int = 1, size: int = HEAD_PT,
             space_before: int = 8, space_after: int = 3) -> None:
-    p = doc.add_paragraph()
+    p = doc.add_paragraph(style=f"Heading {level}")
     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     pf = p.paragraph_format
     pf.space_before = Pt(space_before)
@@ -229,17 +229,22 @@ def main() -> None:
         section.bottom_margin = MARGIN_TB
 
     # ---- Title block (neutral, no process claims) ----
-    para(doc, "Selected Insecticide-Mixture Decision Report", WD_ALIGN_PARAGRAPH.CENTER,
-         space_after=2, space_before=0, line=1.1, bold=True, size=15, color="1F3A5F")
-    para(doc, "Deltamethrin or Permethrin + Fipronil   ·   Pyrethrins + Piperonyl Butoxide",
-         WD_ALIGN_PARAGRAPH.CENTER, space_after=2, line=1.1, italic=True, size=SUB_PT, color="555555")
+    title = doc.add_paragraph(style="Title")
+    title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    title.paragraph_format.space_after = Pt(2)
+    title.paragraph_format.line_spacing = 1.1
+    add_run(title, "Selected Insecticide-Mixture Decision Report", bold=True, size=15, color="1F3A5F")
+    subtitle = doc.add_paragraph(style="Subtitle")
+    subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    subtitle.paragraph_format.space_after = Pt(2)
+    subtitle.paragraph_format.line_spacing = 1.1
+    add_run(subtitle, "Deltamethrin or Permethrin + Fipronil   \u00b7   Pyrethrins + Piperonyl Butoxide", italic=True, size=SUB_PT, color="555555")
 
     # ---- 1. Methods and data sources ----
     heading(doc, "1. Methods and data sources", 1)
     para(doc,
          "This report examines two researcher-selected insecticide pairs. It is written from the committed "
-         "repository files: the skill folder, docs/ASSIGNMENT_CRITERIA.md, the data folder, the experiment folder, and the "
-         "figures folder. No external network analysis or earlier broad-extract figures were used. The report follows "
+         "repository files: the skill folder, docs/ASSIGNMENT_CRITERIA.md, the data folder, the experiment folder, and `experiment/figures/`. No external network analysis or earlier broad-extract figures were used. The report follows "
          "the required argument order: observed mixture result first, then biological pathway context, then human-health "
          "context, then the conditional decision for the stated use setting. Direct mixture results, single-chemical "
          "experiments, human observational or clinical context, database annotations, and hypotheses are kept separate.")
