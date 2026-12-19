@@ -1,0 +1,28 @@
+case_id,ingredient_1,cas_1,concentration_1_percent,ingredient_2,cas_2,concentration_2_percent,selected_role,source_file
+C-020,Deltamethrin,52918-63-5,0.27,,,,axis_a_ingredient_present_separately,data/source/class_pesticide_ingredients.xlsx
+C-021,Deltamethrin,52918-63-5,2.5,,,,axis_a_ingredient_present_separately,data/source/class_pesticide_ingredients.xlsx
+C-022,Deltamethrin,52918-63-5,2.5,,,,axis_a_ingredient_present_separately,data/source/class_pesticide_ingredients.xlsx
+C-023,Deltamethrin,52918-63-5,2.5,,,,axis_a_ingredient_present_separately,data/source/class_pesticide_ingredients.xlsx
+C-024,Deltamethrin,52918-63-5,2.5,Piperonyl butoxide (PBO),51-03-6,1.5,axis_a_ingredient_present_separately,data/source/class_pesticide_ingredients.xlsx
+C-025,Deltamethrin,52918-63-5,2.5,Piperonyl butoxide (PBO),51-03-6,3.75,axis_a_ingredient_present_separately,data/source/class_pesticide_ingredients.xlsx
+C-026,Deltamethrin,52918-63-5,2.5 - 2.67,,,,axis_a_ingredient_present_separately,data/source/class_pesticide_ingredients.xlsx
+C-027,Deltamethrin,52918-63-5,2.54,,,,axis_a_ingredient_present_separately,data/source/class_pesticide_ingredients.xlsx
+C-028,Deltamethrin,52918-63-5,2.54,,,,axis_a_ingredient_present_separately,data/source/class_pesticide_ingredients.xlsx
+C-029,Deltamethrin,52918-63-5,2.54-2.67,,,,axis_a_ingredient_present_separately,data/source/class_pesticide_ingredients.xlsx
+C-030,Deltamethrin,52918-63-5,2.67,,,,axis_a_ingredient_present_separately,data/source/class_pesticide_ingredients.xlsx
+C-031,Deltamethrin,52918-63-5,2.67,,,,axis_a_ingredient_present_separately,data/source/class_pesticide_ingredients.xlsx
+C-056,Permethrin,52645-53-1,0.25,,,,axis_a_ingredient_present_separately,data/source/class_pesticide_ingredients.xlsx
+C-057,Permethrin,52645-53-1,0.25,,,,axis_a_ingredient_present_separately,data/source/class_pesticide_ingredients.xlsx
+C-058,Permethrin,52645-53-1,0.25,,,,axis_a_ingredient_present_separately,data/source/class_pesticide_ingredients.xlsx
+C-059,Permethrin,52645-53-1,0.25,,,,axis_a_ingredient_present_separately,data/source/class_pesticide_ingredients.xlsx
+C-060,Permethrin,52645-53-1,0.25,,,,axis_a_ingredient_present_separately,data/source/class_pesticide_ingredients.xlsx
+C-061,Permethrin,52645-53-1,12.6,,,,axis_a_ingredient_present_separately,data/source/class_pesticide_ingredients.xlsx
+C-067,Prallethrin,23031-36-9,0.1,Permethrin,52645-53-1,0.12,axis_a_ingredient_present_separately,data/source/class_pesticide_ingredients.xlsx
+C-082,Pyrethrins,8003-34-7,0.1,Piperonyl butoxide (PBO),51-03-6,0.368,exact_pyrethrins_pbo_pair,data/source/class_pesticide_ingredients.xlsx
+C-083,Pyrethrins,8003-34-7,0.1,Piperonyl butoxide (PBO),51-03-6,0.4,exact_pyrethrins_pbo_pair,data/source/class_pesticide_ingredients.xlsx
+C-084,Pyrethrins,8003-34-7,0.15,Piperonyl butoxide (PBO),51-03-6,0.63,exact_pyrethrins_pbo_pair,data/source/class_pesticide_ingredients.xlsx
+C-085,Pyrethrins,8003-34-7,0.15 - 0.18,Piperonyl butoxide (PBO),51-03-6,0.63 - 0.68,exact_pyrethrins_pbo_pair,data/source/class_pesticide_ingredients.xlsx
+C-086,Pyrethrins,8003-34-7,0.15~0.2,Piperonyl butoxide (PBO),51-03-6,0.35~0.63,exact_pyrethrins_pbo_pair,data/source/class_pesticide_ingredients.xlsx
+C-087,Pyrethrins,8003-34-7,0.18,Piperonyl butoxide (PBO),51-03-6,0.68,exact_pyrethrins_pbo_pair,data/source/class_pesticide_ingredients.xlsx
+C-089,Pyrethrins,8003-34-7,0.2,Piperonyl butoxide (PBO),51-03-6,0.35,exact_pyrethrins_pbo_pair,data/source/class_pesticide_ingredients.xlsx
+C-090,Pyrethrins,8003-34-7,0.2,Piperonyl butoxide (PBO),51-03-6,0.368,exact_pyrethrins_pbo_pair,data/source/class_pesticide_ingredients.xlsx

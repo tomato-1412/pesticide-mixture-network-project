@@ -1,26 +1,18 @@
-# Report brief: selected mixtures and evidence-based decision
+# Report brief: selected insecticide mixtures / 살충제 혼합물
 
-This is the researcher's current instruction for any AI asked to write the report. The selected axes are (A) deltamethrin or permethrin + fipronil and (B) pyrethrins + PBO. Do not ask the researcher to select pairs again. A request to write the report authorizes creating the new document immediately, even when an older PDF already exists in `report/`.
+This project examines **insecticides (살충제)**. The repository and supplied workbook contain the older word `pesticide` in their names; that does not widen the report to all pesticides. The researcher selected two axes and does not need to select them again:
 
-**Required deliverable:** Create `report/selected_mixture_decision_report.hwpx`, or `report/selected_mixture_decision_report.docx` if HWPX generation is not supported. Verify that the editable file exists and contains the completed report before responding. A terminal explanation, outline, or old PDF is not the deliverable. A PDF export may accompany the editable file.
+1. Deltamethrin or permethrin + fipronil: literature-derived cell-neurotoxicity pairs, not exact supplied class products.
+2. Pyrethrins + PBO: exact co-listed class ingredient pair in eight supplied cases.
 
-## Document format
+## Required argument
 
-Follow **Hancom Office Hangul (한컴오피스 한글)** conventions: **Batang (바탕) font**, **11 pt body text**, **160% body line spacing**, and **Hangul's default page margins (기본 여백)**. Preserve these settings when exporting to PDF or preparing another editable format. Check the rendered document for consistent paragraphs and readable tables, captions, and references.
+For each axis: **I selected this pair → the direct experiment gives reason to suspect this interaction → these component structures and functional groups have these separately evidenced target actions → the measured biological effects and supported disease/genetic implications are these → therefore this is the justified priority for exclusion, restriction, selection, or additional testing in the stated use setting.** Mark an unverified causal link as unverified. Evidence may support a strong health or genetic claim if the actual experiment warrants it; never infer induced mutation from a pre-existing gene-disease annotation.
 
-## Central question and narrative
+Start with `data/claim_ledger.csv` and `data/selected_pair_evidence_map.md`, then check the primary sources described in `data/README.md`. Cite each pivotal result near the claim. Keep the exact class-product ratio distinct from the literature assay ratio, and keep cell, insect, rat, and human outcomes distinct. The retained seven-gene panel is biological context, not measured binary-mixture disease evidence.
 
-For each selected axis, explain: **I selected this combination → I suspect an enhanced or otherwise important interaction because of these measured results → these identified structures and functional groups act at these targets → these target effects can lead to these measured biological outcomes and, where supported, disease or genetic consequences → therefore this combination deserves this specific priority for exclusion, restriction, selection, or further testing.**
+## Deliverable and format
 
-Use the existing `data/claim_ledger.csv` as the starting audit and update it against primary sources. Its `functional_group` and `structure_source_url` columns make the chemical-structure step explicit. Provide a compact evidence table for each arrow. Label it `direct mixture result`, `single-chemical evidence`, `database annotation`, `mechanistic hypothesis`, or `not yet verified`. Evidence may support strong disease or genetic claims; do not forbid them categorically. Match the wording to the actual study design and distinguish genetic susceptibility, expression changes, DNA damage, and induced mutation.
+When asked to write the report, create `report/selected_mixture_decision_report.hwpx`; if HWPX is unsupported, create `report/selected_mixture_decision_report.docx`. An optional PDF may accompany the editable file. Use Hancom Office Hangul conventions: **바탕 font, 11 pt body text, 160% body line spacing, and default Hangul page margins**. Verify the saved document contains both axes, source-linked evidence, and the final decisions before replying. Terminal prose alone does not complete the task.
 
-## Required evidence checks
-
-1. **Axis A:** Verify Hirano 2023 full text (`10.1016/j.tox.2023.153687`), including pair-specific concentrations, combination-index results, cell model, sample size, uncertainty, and tested mitochondrial/proteolytic events. Explain separately what shows synergy and what proposes its mechanism. Fipronil is not in the class product sheet.
-2. **Axis B:** Explain that pyrethrins+PBO is an exact class ingredient pair (C-082–C-090), but the 1:4 product ratio differs from Norris 2021's approximately 1:1250 applied-mass condition. Show the 24-hour mortality increase and 1-hour knockdown decrease, the study's co-toxicity rule, and its inconsistent printed -115 value. Treat Kakko 2000 rat ATPase findings as separate neural evidence. Test the CYP-inhibition explanation against actual pair-specific evidence before calling it the cause.
-3. **Structure and pathways:** Verify identities and functional groups for each component. Link each proposed target to a direct record and distinguish human assays from insect or rodent experiments. A network edge or shared disease gene alone is insufficient for a causal chain.
-4. **Decision:** Give each axis its own evidence-calibrated recommendation and state the application: classroom product ingredient policy, exposure management, or research priority. Do not equate insect efficacy with human disease risk. Explain which missing experiment could change the recommendation.
-
-## Repository entry points
-
-`skill/pesticide-mixture-report/SKILL.md` contains the operating rules. `data/source/` is the class input. `data/literature/` holds literature audits. `experiment/input/` contains transcribed mixture values. `data/database/` contains chemical, target, and exposure records. `report/pesticide_mixture_network_report.pdf` and `report/generate_report.py` reflect the previous report structure. Their existence does not block replacement. When asked to write the report, build the claim ledger and new outline during that task, then create the complete new document. Rewrite the old generator if using it, or create a new document workflow. The researcher has already approved the selected scope; no additional outline approval is required.
+There is no previous report PDF or figure package in the current repository. Build the new report from the selected evidence data; do not ask for an older template or regenerate an old network report.

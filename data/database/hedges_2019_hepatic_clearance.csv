@@ -1,4 +1,0 @@
-compound,ces_pct_adult_liver,cyp_pct_adult_liver,key_cyps,source_pmid,notes
-Deltamethrin (DLM),98,2,CYP2C19;CYP2B6;CYP3A4;CYP1A2,29779438,Hedges et al. 2019: adult human liver scaled apparent CLint (CES1+CES2 vs CYP)
-cis-Permethrin (CPM),90,10,CYP2C19;CYP2B6;CYP3A4;CYP2C9,29779438,Lowest total CLint among tested isomers; largest relative CYP fraction (10%)
-trans-Permethrin (TPM),99,1,CYP2C19;CYP2B6;CYP3A4,29779438,Highest total CLint among tested isomers; rapid CES hydrolysis in adults

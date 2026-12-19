@@ -1,5 +1,0 @@
-pair,endpoint,ratio,n_preparations,expected_mean,expected_se,observed_mean,observed_se,unit,author_classification,expected_vs_observed,source
-Deltamethrin + Permethrin,Ca2+ influx,1:10,4,7.7,2.0,8.9,1.8,nM/ug protein,additive,no significant departure reported,Symington 2011 Table 1
-Deltamethrin + Permethrin,glutamate release,1:100,9,2.1,0.2,2.8,0.3,percent of total glutamate,additive,no significant departure reported,Symington 2011 Table 2
-Deltamethrin + Lambda-cyhalothrin,Ca2+ influx,1:100,5,12.9,2.1,11.7,1.5,nM/ug protein,additive,no significant departure reported,Symington 2011 Table 1
-Deltamethrin + Lambda-cyhalothrin,glutamate release,1:100,4,2.9,0.4,1.5,0.6,percent of total glutamate,less-than-additive,p<0.05 versus expected,Symington 2011 Table 2
