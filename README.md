@@ -16,7 +16,6 @@ The [course submission criteria](docs/ASSIGNMENT_CRITERIA.md) require a final **
 | `data/` | Curated source records, audits, claim ledger, and decision tables. |
 | `experiment/` | Analysis inputs, scripts, and report figures. |
 | `skill/` | The project report-writing skill. |
-| `report/` | Existing editable report and its generator. |
 | `docs/` | Assignment criteria and report brief. |
 
 The project skill in `skill/pesticide-mixture-report/SKILL.md` contains the report-writing workflow and can be loaded in any assistant or terminal environment. Run project-relative commands from the repository root; the report generator also resolves paths from its own location.
@@ -37,11 +36,10 @@ The project skill in `skill/pesticide-mixture-report/SKILL.md` contains the repo
 | `data/decision_criteria.md` | Evidence needed for follow-up testing, conditional efficacy selection, or human-health restriction. |
 | `data/mechanism_validation_plan.md` | Unverified causal links and the comparisons that could test them. |
 | `experiment/figures/` | Two reproducible report figures and mandatory captions, sources, and graphic cautions. |
-| `report/selected_mixture_decision_report.docx` | Existing Solar Pro4 report (19 pages); the current skill targets a shorter 10-12 page version. |
-| `report/generate_report.py` | Solar Pro4-authored DOCX generator used to reproduce the submitted report from this repository. |
+| `experiment/scripts/generate_report.py` | Optional reproducibility script; writes the DOCX beside the repository, outside Git. |
 | `data/literature/` | Hirano full-text audit and BMD table, Norris original PDF, and the pyrethrins+PBO audit. |
 | `experiment/input/pyrethrins_pbo_primary_endpoints.csv` | Four transcribed Norris PBO endpoint rows. |
 | `experiment/scripts/check_pyrethrins_pbo_factors.py` | Arithmetic check for Norris's printed co-toxicity-factor discrepancy. |
 | `skill/pesticide-mixture-report/SKILL.md` | The report-writing skill; its directory name is historical, while its instructions specify the insecticide scope. |
 
-The previous report, figures, network aggregates, and broad drug/psychiatric extracts were removed after the focus-assay audit. The committed editable report is an existing 19-page Solar Pro4 version. The current skill sets a 10-12 page readability target (with the 20-page assignment maximum as a hard limit), so Solar Pro4 should regenerate a shorter version before submission. The reproducibility script is `python report/generate_report.py`; it resolves paths from its own location.
+Generated DOCX/PDF submission files are kept outside Git. The current skill targets 2,500-3,200 body words and 10-12 pages; the assignment maximum of 20 pages remains a hard limit. Solar Pro4 should save the final editable DOCX beside the repository as `../selected_mixture_decision_report.docx`, or to the instructor-designated submission folder. The optional reproducibility script is `python experiment/scripts/generate_report.py`; it writes beside the repository and resolves input paths from its own location.

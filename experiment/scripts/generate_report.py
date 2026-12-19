@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate report/selected_mixture_decision_report.docx from committed data.
+"""Generate the separate submission DOCX from committed data; the output is outside the Git repository.
 
 One caption per figure, no Hangul or process/self-reference text in the body, corrected
 bibliographic references, and at most five columns per portrait table.
@@ -15,11 +15,10 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-ROOT = Path(__file__).resolve().parents[1]
-REPORT_DIR = ROOT / "report"
+ROOT = Path(__file__).resolve().parents[2]
 FIG_A = ROOT / "experiment" / "figures" / "figure_a_bmd10.png"
 FIG_B = ROOT / "experiment" / "figures" / "figure_b_mosquito_endpoints.png"
-OUT = REPORT_DIR / "selected_mixture_decision_report.docx"
+OUT = ROOT.parent / "selected_mixture_decision_report.docx"
 
 BODY_FONT = "Batang"
 BODY_PT = 11
@@ -205,8 +204,6 @@ def note(doc, text: str) -> None:
 
 
 def main() -> None:
-    REPORT_DIR.mkdir(parents=True, exist_ok=True)
-
     doc = Document()
     normal = doc.styles["Normal"]
     normal.font.name = BODY_FONT

@@ -7,13 +7,13 @@ description: Instructions for preparing the course insecticide-mixture evidence 
 
 ## Project scope and files
 
-This file is the project's report-writing guide and can be loaded by any assistant or terminal workflow. Run commands from the repository root, or use paths relative to that root. Confirm the root by checking for `README.md`, `docs/ASSIGNMENT_CRITERIA.md`, `data/`, `experiment/`, `skill/`, and `report/`. The report generator resolves repository paths from its own location. Do not use a ZIP parent folder or a similarly named stale `*-main` copy.
+This file is the project's report-writing guide and can be loaded by any assistant or terminal workflow. Run commands from the repository root, or use paths relative to that root. Confirm the root by checking for `README.md`, `docs/ASSIGNMENT_CRITERIA.md`, `data/`, `experiment/`, and `skill/`. The report generator resolves repository paths from its own location. Do not use a ZIP parent folder or a similarly named stale `*-main` copy.
 
 The skill ID and GitHub repository slug are historical. **The research scope is insecticides (살충제), not pesticides in general (농약 전반).** The researcher has already selected (A) deltamethrin or permethrin + fipronil and (B) pyrethrins + piperonyl butoxide (PBO). Do not reopen selection, add unrelated drug classes as a main topic, or revive the removed network report.
 
 ## Required output when asked to write the report
 
-Read `docs/ASSIGNMENT_CRITERIA.md` first. The **final report must be written in English by Solar Pro4**, use the committed skill/data/experiment inputs, and be **no more than 20 pages**. Create the final **editable DOCX** at `report/selected_mixture_decision_report.docx`; an optional PDF may accompany it. Terminal prose, a plan, or a data summary is not the deliverable. The request to use this skill for report writing authorizes creating the file without another approval step. Before replying, reopen or extract it and verify both selected axes, database sources and joins, figures, evidence chain, and decisions. Link the created file in the final reply.
+Read `docs/ASSIGNMENT_CRITERIA.md` first. The **final report must be written in English by Solar Pro4**, use the committed skill/data/experiment inputs, and be **no more than 20 pages**. Create the final **editable DOCX** beside the repository at `../selected_mixture_decision_report.docx` (relative to the repository root), or use the instructor-designated submission folder if one is provided. Save any optional PDF alongside it. Keep generated deliverables outside the Git repository. Terminal prose, a plan, or a data summary is not the deliverable. The request to use this skill for report writing authorizes creating the file without another approval step. Before replying, reopen or extract it and verify both selected axes, database sources and joins, figures, evidence chain, and decisions. Link the created file in the final reply and state its saved path.
 
 Use Hancom Office Hangul (한컴오피스 한글) formatting: **바탕 (Batang) font, 11 pt body text, 160% body line spacing, and Hangul default page margins**. Apply equivalent settings in DOCX. Inspect rendered pages and tables.
 
