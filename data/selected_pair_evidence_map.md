@@ -2,6 +2,8 @@
 
 Use `claim_ledger.csv` for row-level claims. This page shows how the selected-pair decision can be built without promoting contextual evidence into an observed mixture mechanism. Audit updated 2026-12-19.
 
+For the outcome-first version of this chain, read [`effect_to_decision.csv`](effect_to_decision.csv) and [`decision_framework.md`](decision_framework.md). They distinguish direct mixture effects from human-health context and specify the decision each result can support.
+
 | Link in decision chain | Axis A: deltamethrin or permethrin + fipronil | Axis B: pyrethrins + PBO |
 |---|---|---|
 | Why selected | The [Hirano 2023](https://doi.org/10.1016/j.tox.2023.153687) 1:1 nominal molar pairs yielded CI < 1 at most measured effect levels in Neuro-2a cell viability. Fipronil is outside the class list. | Exact ingredient names coexist in class cases C-082-C-090. [Norris 2021](https://doi.org/10.3390/insects12020154) measured an endpoint-dependent binary effect. |
