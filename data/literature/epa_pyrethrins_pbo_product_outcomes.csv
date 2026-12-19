@@ -1,0 +1,8 @@
+measure,pyrethrins_pbo_count,pyrethrins_only_count,pyrethrins_pbo_denominator,pyrethrins_only_denominator,denominator_definition,source_url
+Moderate or worse outcome,479,760,4532,7175,Cases with determined medical outcome,https://www3.epa.gov/pesticides/chem_search/cleared_reviews/csr_PC-067501_10-May-04_a.pdf
+Dyspnea,135,111,479,760,Moderate or worse cases,https://www3.epa.gov/pesticides/chem_search/cleared_reviews/csr_PC-067501_10-May-04_a.pdf
+Cough or choking,78,83,479,760,Moderate or worse cases,https://www3.epa.gov/pesticides/chem_search/cleared_reviews/csr_PC-067501_10-May-04_a.pdf
+Bronchospasm,34,39,479,760,Moderate or worse cases,https://www3.epa.gov/pesticides/chem_search/cleared_reviews/csr_PC-067501_10-May-04_a.pdf
+Skin irritation or pain,53,49,479,760,Moderate or worse cases,https://www3.epa.gov/pesticides/chem_search/cleared_reviews/csr_PC-067501_10-May-04_a.pdf
+Itching,30,28,479,760,Moderate or worse cases,https://www3.epa.gov/pesticides/chem_search/cleared_reviews/csr_PC-067501_10-May-04_a.pdf
+Rash,44,42,479,760,Moderate or worse cases,https://www3.epa.gov/pesticides/chem_search/cleared_reviews/csr_PC-067501_10-May-04_a.pdf

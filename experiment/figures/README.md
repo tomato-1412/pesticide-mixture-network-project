@@ -6,10 +6,12 @@
 |---|---|---|---|
 | `figure_a_bmd10.png` | Hirano 2023의 단독 3군과 혼합 2군의 Neuro-2a 24시간 생존율 BMD10 및 BMDL10–BMDU10 | “생쥐 Neuro-2a, 24시간, 보고된 BMD10(µM)과 하한·상한. 혼합군과 피프로닐 단독군의 구간이 겹침.” [Hirano 2023 Table 2](https://doi.org/10.1016/j.tox.2023.153687) | 구간 그림만으로 CI<1의 통계적 검정 또는 사람 위해를 증명하지 않음. CI 주장은 논문의 별도 분석으로 인용 |
 | `figure_b_mosquito_endpoints.png` | Norris 2021의 PBO 2 µg/모기 조건에서 피레트린 단독·PBO 단독·혼합군의 1시간 마비와 24시간 사망 평균±보고 SE | “암컷 *Aedes aegypti*, 피레트린 약 1.6 ng/마리 + PBO 2 µg/마리 도포. 1시간 마비와 24시간 사망은 별도 종말점.” [Norris 2021 Table 1](https://doi.org/10.3390/insects12020154) | 막대 높이만으로 가산성 대비 유의성이나 사람 신경독성을 증명하지 않음. 논문의 공동독성 계수와 LD50은 본문에서 별도 설명 |
+| `figure_c_human_product_outcomes.png` | EPA 독극물센터 자료에서 피레트린+PBO 제품군과 피레트린 단독 제품군의 전체 중등도 이상 비율과, 해당 사례 내부의 증상 비율을 **분리한 두 패널** | “독극물센터 제품 노출 신고. 왼쪽 분모는 의료 결과가 확인된 사례 4,532/7,175명, 오른쪽 분모는 중등도 이상 사례 479/760명. 관찰적 제품 비교.” [US EPA 2004 Tables 5–6](https://www3.epa.gov/pesticides/chem_search/cleared_reviews/csr_PC-067501_10-May-04_a.pdf), [기록 CSV](../../data/literature/epa_pyrethrins_pbo_product_outcomes.csv) | 오른쪽 막대를 전체 인구 질병 위험이나 PBO의 인과효과로 해석할 수 없음. 제품 제형·노출 경로가 다를 수 있음 |
+| `figure_d_evidence_to_decision.png` | 두 조합의 선정 이유 → 측정된 혼합 효과 → 별도 임상 근거를 포함한 건강 가능성 → 판단을 한 장에 정리 | “A: [Hirano 2023](https://doi.org/10.1016/j.tox.2023.153687)와 [피프로닐 단독 환자 사례](https://pubmed.ncbi.nlm.nih.gov/15641641/). B: [Norris 2021](https://doi.org/10.3390/insects12020154), [EPA 제품 신고](https://www3.epa.gov/pesticides/chem_search/cleared_reviews/csr_PC-067501_10-May-04_a.pdf), 수업자료. 점선은 실험계에서 사람 건강으로의 추론.” | 도식의 사람 건강 상자는 해당 혼합물에서 질병이 직접 관찰됐다는 뜻이 아님 |
 
-## Solar가 추가로 그릴 도식
+## 편집 가능한 도식으로 다시 그릴 경우
 
-보고서의 핵심 도식은 **두 축의 근거 연결도**다. PowerPoint·한글·DOCX의 편집 가능한 도형을 사용한다. 각 축에 `선택 이유 → 직접 측정한 혼합 결과 → 별도로 확인된 표적/기전 → 실제로 확인된 생물학적 영향 → 사람 건강 관련 맥락 → 조건부 결정`을 배치한다.
+`figure_d_evidence_to_decision.png`를 바로 삽입하거나 PowerPoint·한글·DOCX의 편집 가능한 도형으로 다시 그릴 수 있다. 각 축에 `선택 이유 → 직접 측정한 혼합 결과 → 별도로 확인된 표적/기전 → 사람 건강 관련 가능성 → 조건부 결정`을 배치한다.
 
 - **실선:** 같은 혼합물 실험 안에서 직접 관찰된 관계만 사용한다. 예: 피레트린+PBO 도포 → 모기 24시간 사망률.
 - **점선:** 다른 실험계의 기전이나 사람 건강 자료에서 가져온 **가설적 연결**이다. 선 위에 “기전 미검증” 또는 “사람으로 외삽 미확인”을 적는다.

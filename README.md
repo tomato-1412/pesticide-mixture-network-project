@@ -37,7 +37,9 @@ The project skill in `skill/SKILL.md` contains the report-writing workflow and c
 | `experiment/analysis/exposure_comparison.csv` | Product concentration, laboratory dose, ratio basis, and transfer limits side by side. |
 | `experiment/analysis/decision_criteria.md` | Evidence needed for follow-up testing, conditional efficacy selection, or human-health restriction. |
 | `experiment/analysis/mechanism_validation_plan.md` | Unverified causal links and the comparisons that could test them. |
-| `experiment/figures/` | Two reproducible report figures and mandatory captions, sources, and graphic cautions. |
+| `experiment/figures/` | Four reproducible report figures and their captions, sources, and interpretation limits. |
+| `experiment/analysis/report_database_table.csv`, `report_exposure_table.csv` | Compact four-column inputs for editable report tables. |
+| `experiment/scripts/check_report_visuals.py` | Checks embedded figures, table width, and overly long paragraphs in a DOCX. |
 | `data/literature/` | Hirano full-text audit and BMD table, Norris original PDF, and the pyrethrins+PBO audit. |
 | `experiment/input/pyrethrins_pbo_primary_endpoints.csv` | Four transcribed Norris PBO endpoint rows. |
 | `experiment/scripts/check_pyrethrins_pbo_factors.py` | Arithmetic check for Norris's printed co-toxicity-factor discrepancy. |

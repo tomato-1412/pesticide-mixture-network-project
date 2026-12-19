@@ -1,0 +1,6 @@
+component,identity_link,qualified_biological_context,source_record
+Deltamethrin,CAS 52918-63-5 / PubChem 40585,Pyrethroid NaV context; no retained pair assay,data/database/selected_chemical_crosswalk.csv
+Permethrin,CAS 52645-53-1 / PubChem 40326,Pyrethroid NaV context; no retained pair assay,data/database/selected_chemical_crosswalk.csv
+Fipronil,CAS 120068-37-3 / PubChem 3352,Human recombinant GABA-A binding IC50 33 nM; single chemical,ChEMBL activity 12563718
+Pyrethrins,CAS 8003-34-7 / PubChem 60202781,Variable botanical extract; no unique molecular structure,data/database/selected_chemical_crosswalk.csv
+PBO,CAS 51-03-6 / PubChem 5794,Human CYP3A4 screen Potency 501.2 nM; assay mechanism qualified,ChEMBL activity 5066653
