@@ -1,0 +1,6 @@
+group,bmd10_uM,bmdl10_uM,bmdu10_uM,endpoint,model,exposure_hours,source_location,source_url,interpretation_note
+Permethrin,9.20,1.03,25.06,10_percent_change_in_cell_viability,mouse_Neuro-2a,24,Table 2,https://doi.org/10.1016/j.tox.2023.153687,Single chemical
+Deltamethrin,5.62,0.83,24.43,10_percent_change_in_cell_viability,mouse_Neuro-2a,24,Table 2,https://doi.org/10.1016/j.tox.2023.153687,Single chemical
+Fipronil,0.47,0.35,3.10,10_percent_change_in_cell_viability,mouse_Neuro-2a,24,Table 2,https://doi.org/10.1016/j.tox.2023.153687,Single chemical
+Permethrin + Fipronil,0.41,0.31,0.90,10_percent_change_in_cell_viability,mouse_Neuro-2a,24,Table 2,https://doi.org/10.1016/j.tox.2023.153687,Equal amounts; confidence limits overlap fipronil alone
+Deltamethrin + Fipronil,0.38,0.29,0.96,10_percent_change_in_cell_viability,mouse_Neuro-2a,24,Table 2,https://doi.org/10.1016/j.tox.2023.153687,Equal amounts; confidence limits overlap fipronil alone

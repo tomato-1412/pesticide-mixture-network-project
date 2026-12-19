@@ -1,5 +1,7 @@
 # 신경계 혼합물에서 표적·기능·질병까지의 근거 점검
 
+> **이전 조사 기록(2026-12-18).** 아래 Hirano 2023의 접근 제한·초록 수준 판단은 [hirano_2023_fulltext_audit.md](hirano_2023_fulltext_audit.md)에서 갱신되었다. Fipronil 2.3 nM의 시험계는 **집파리 신경막**으로 확인되었으며 사람 GABA-A 시험의 33 nM와 구분해야 한다. [focus_assay_audit.csv](../database/focus_assay_audit.csv)를 우선한다.
+
 확인일: 2026-12-18. **자료조사 기록**이다. 질병 연관성은 연구 주제의 생물학적 맥락이다. 이 자료만으로 혼합물의 인간 질병 유발을 주장하지 않는다.
 
 ## 조회 범위와 식별
