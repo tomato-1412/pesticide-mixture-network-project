@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the separate submission DOCX from committed data; the output is outside the Git repository.
+"""Generate the final DOCX in report/ from committed data.
 
 One caption per figure, no Hangul or process/self-reference text in the body, corrected
 bibliographic references, and at most five columns per portrait table.
@@ -18,7 +18,7 @@ from docx.oxml import OxmlElement
 ROOT = Path(__file__).resolve().parents[2]
 FIG_A = ROOT / "experiment" / "figures" / "figure_a_bmd10.png"
 FIG_B = ROOT / "experiment" / "figures" / "figure_b_mosquito_endpoints.png"
-OUT = ROOT.parent / "selected_mixture_decision_report.docx"
+OUT = ROOT / "report" / "selected_mixture_decision_report.docx"
 
 BODY_FONT = "Batang"
 BODY_PT = 11
@@ -204,6 +204,7 @@ def note(doc, text: str) -> None:
 
 
 def main() -> None:
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     doc = Document()
     normal = doc.styles["Normal"]
     normal.font.name = BODY_FONT
@@ -668,9 +669,9 @@ def main() -> None:
     for i, r in enumerate(refs, 1):
         numbered(doc, f"[R{i}]", r, size=MONO_PT)
     note(doc,
-         "Repository data files backing this report: data/effect_to_decision.csv; data/decision_framework.md; "
-         "data/selected_pair_evidence_map.md; data/claim_ledger.csv; data/exposure_comparison.csv; "
-         "data/decision_criteria.md; data/mechanism_validation_plan.md; data/database/cross_database_link_map.csv; "
+         "Repository data files backing this report: experiment/analysis/effect_to_decision.csv; experiment/analysis/decision_framework.md; "
+         "experiment/analysis/selected_pair_evidence_map.md; data/claim_ledger.csv; experiment/analysis/exposure_comparison.csv; "
+         "experiment/analysis/decision_criteria.md; experiment/analysis/mechanism_validation_plan.md; experiment/analysis/cross_database_link_map.csv; "
          "data/database/selected_chemical_crosswalk.csv; data/database/focus_assay_audit.csv; "
          "data/database/selected_target_context.csv; data/literature/hirano_2023_fulltext_audit.md; "
          "data/literature/hirano_2023_bmd10.csv; data/literature/pyrethrins_pbo_evidence_audit.md; "
