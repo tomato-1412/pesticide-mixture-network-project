@@ -242,7 +242,7 @@ def main() -> None:
     heading(doc, "1. Methods and data sources", 1)
     para(doc,
          "This report examines two researcher-selected insecticide pairs. It is written from the committed "
-         "repository files: the skill folder, docs/ASSIGNMENT_CRITERIA.md, the data folder, the experiment folder, and `experiment/figures/`. No external network analysis or earlier broad-extract figures were used. The report follows "
+         "repository files: the skill folder, skill/ASSIGNMENT_CRITERIA.md, the data folder, the experiment folder, and `experiment/figures/`. No external network analysis or earlier broad-extract figures were used. The report follows "
          "the required argument order: observed mixture result first, then biological pathway context, then human-health "
          "context, then the conditional decision for the stated use setting. Direct mixture results, single-chemical "
          "experiments, human observational or clinical context, database annotations, and hypotheses are kept separate.")
