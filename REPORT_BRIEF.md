@@ -2,6 +2,8 @@
 
 This is the researcher's current instruction for any AI asked to write the report. The selected axes are (A) deltamethrin or permethrin + fipronil and (B) pyrethrins + PBO. Do not ask the researcher to select pairs again. A request to write the report authorizes creating the new document immediately, even when an older PDF already exists in `report/`.
 
+**Required deliverable:** Create `report/selected_mixture_decision_report.hwpx`, or `report/selected_mixture_decision_report.docx` if HWPX generation is not supported. Verify that the editable file exists and contains the completed report before responding. A terminal explanation, outline, or old PDF is not the deliverable. A PDF export may accompany the editable file.
+
 ## Document format
 
 Follow **Hancom Office Hangul (한컴오피스 한글)** conventions: **Batang (바탕) font**, **11 pt body text**, **160% body line spacing**, and **Hangul's default page margins (기본 여백)**. Preserve these settings when exporting to PDF or preparing another editable format. Check the rendered document for consistent paragraphs and readable tables, captions, and references.

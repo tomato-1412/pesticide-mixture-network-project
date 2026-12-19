@@ -12,9 +12,15 @@ The researcher has selected two axes: **deltamethrin or permethrin + fipronil** 
 
 The required reasoning chain is: selected pair → observed interaction → chemical structure and functional group → measured target action → biological effect → disease or genetic implication → priority for exclusion, restriction, selection, or further testing. Give a source and evidence status for every link. A missing link remains an explicit hypothesis.
 
-## Report format for the later writing task
+## Mandatory output contract when asked to write a report
 
-Use **Hancom Office Hangul (한컴오피스 한글)** as the formatting reference. The report body uses **Batang (바탕) font, 11 pt, and 160% line spacing**. Use Hangul's **default page margins (기본 여백)**; do not substitute a custom margin preset. Apply the body settings consistently to paragraphs, and keep headings, tables, captions, and references readable in the same Batang font. If another file format or PDF is produced, reproduce these Hangul settings as closely as the format allows and inspect the rendered result. Choose an editable format supported by the available tools, preferably HWPX when reliable; export a PDF if possible. A tool's inability to create HWPX is not a reason to stop before producing a usable report.
+**The result is a document file, not a terminal answer.** Create `report/selected_mixture_decision_report.hwpx` when HWPX creation and rendering are supported. Otherwise create `report/selected_mixture_decision_report.docx`, which Hancom Office Hangul can open. An optional PDF copy is useful, but it does not replace the required editable file. The existing `report/pesticide_mixture_network_report.pdf` never satisfies this contract.
+
+The report request is incomplete until the new editable file exists on disk, has substantive content under both selected axes, and has been reopened or text-extracted to verify it. Before the final reply, check its path, nonzero size, modification time, and readable text. The final reply must link the created document. **Do not end with a Korean explanation in the terminal, an outline, a claim-ledger update, or an instruction to run a command.** If a preferred format fails, immediately use the supported fallback format and continue. If document tools are unavailable, install or use an available document library and still create the DOCX. Report a genuine blocking error only after attempting both formats and naming the failed tool operation.
+
+## Report format
+
+Use **Hancom Office Hangul (한컴오피스 한글)** as the formatting reference. The report body uses **Batang (바탕) font, 11 pt, and 160% line spacing**. Use Hangul's **default page margins (기본 여백)**; do not substitute a custom margin preset. Apply the body settings consistently to paragraphs, and keep headings, tables, captions, and references readable in the same Batang font. If DOCX is the supported output, apply equivalent page and paragraph settings there and verify the result in Hangul or a compatible renderer. Export a PDF copy when feasible.
 
 ## Existing-report rule and completion workflow
 
@@ -22,8 +28,8 @@ Use **Hancom Office Hangul (한컴오피스 한글)** as the formatting referenc
 
 1. Read this skill, `REPORT_BRIEF.md`, `data/claim_ledger.csv`, and primary sources. Update the existing ledger and build the outline as part of the same task. Resolve routine source and layout choices without pausing for approval. The ledger is a starting audit, not an independent primary source.
 2. Write the full new report around the specified causal chain. Use the earlier PDF only to recover valid source references or figures; discard its old section order and unsupported conclusions. If using `report/generate_report.py`, rewrite it to produce the new structure before running it. A new generator or document file is equally acceptable.
-3. Save the new editable report under `report/` and a PDF copy when feasible. If reusing `report/pesticide_mixture_network_report.pdf`, overwrite that file with the newly rendered report. If using a new filename, clearly mark the old PDF as superseded in `README.md` and link the new report there. Keep version history in Git; no manual deletion of the old report is needed to start.
-4. Inspect the rendered pages, citations, tables, typography, and evidence labels. Correct defects and deliver the new file paths. A missing full text or uncertain mechanistic link should be disclosed in the report and claim ledger; it does not stop report creation.
+3. Create the editable file named in the mandatory output contract. A PDF copy may be created beside it. Mark the old PDF as superseded in `README.md` and link the new report there. Keep version history in Git; no manual deletion of the old report is needed to start.
+4. Reopen or extract the editable file and inspect the rendered pages, citations, tables, typography, and evidence labels. Correct defects. Confirm that both axes and the final decision section appear in the file itself. Deliver the created file path. A missing full text or uncertain mechanistic link should be disclosed in the report and claim ledger; it does not stop report creation.
 
 ## Read in this order
 
