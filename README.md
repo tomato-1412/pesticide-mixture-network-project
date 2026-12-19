@@ -5,7 +5,7 @@
 1. **Deltamethrin or permethrin + fipronil:** a literature-derived pair. Hirano 2023 found CI < 1 at most tested effect levels for 24-hour mouse Neuro-2a cell viability. Fipronil does not occur in the supplied class-product sheet. [Primary-text audit](data/literature/hirano_2023_fulltext_audit.md).
 2. **Pyrethrins + piperonyl butoxide (PBO):** both ingredients occur in eight supplied class cases. Norris 2021 found a 5.1-fold 24-hour mosquito mortality LD50 comparison and reduced 1-hour knockdown under its tested conditions. A separate rat synaptosome study found greater ATPase inhibition with the pair. [Pair audit](data/literature/pyrethrins_pbo_evidence_audit.md).
 
-The report question is **what each mixture actually changed, how that effect might arise, whether it supports a health conclusion, and what decision follows**. Ingredient identity and functional groups support that argument; they are not its conclusion. Start with [the effect-to-decision data](experiment/analysis/effect_to_decision.csv), [the decision framework](experiment/analysis/decision_framework.md), and [skill/REPORT_BRIEF.md](skill/REPORT_BRIEF.md). Use [the claim ledger](data/claim_ledger.csv) and [the evidence map](experiment/analysis/selected_pair_evidence_map.md) to check each causal link and its source.
+The report question is **why each pair was selected, what the mixture changed, which clinical endpoint matters, and what decision follows**. Start with [the health-priority comparison](experiment/analysis/mixture_health_priority.csv), [the source audit](data/literature/mixture_health_database_audit.md), [the effect-to-decision data](experiment/analysis/effect_to_decision.csv), and [skill/REPORT_BRIEF.md](skill/REPORT_BRIEF.md). Axis A has a direct neural-cell interaction and a separate fipronil-only human seizure phenotype. Axis B has direct mosquito endpoints plus a human poison-center comparison of products with and without PBO: aggregate moderate-or-worse proportions were nearly identical, while some respiratory and skin symptoms were reported more often within moderate cases involving pair-containing products. [The decision framework](experiment/analysis/decision_framework.md) keeps these evidence levels separate.
 
 The [course submission criteria](skill/ASSIGNMENT_CRITERIA.md) require a final **DOCX or PDF report of at most 20 pages**, authored by Solar Pro4 using this repository's skill, data, and experiment files. The database join method is recorded in [the cross-database link map](experiment/analysis/cross_database_link_map.csv).
 
@@ -18,7 +18,7 @@ The [course submission criteria](skill/ASSIGNMENT_CRITERIA.md) require a final *
 | `skill/` | The project report-writing skill. |
 | `report/` | Final Solar Pro4 DOCX or PDF, at most 20 pages. |
 
-The project skill in `skill/SKILL.md` contains the report-writing workflow and can be loaded in any assistant or terminal environment. Run project-relative commands from the repository root; the report generator also resolves paths from its own location.
+The project skill in `skill/SKILL.md` contains the report-writing workflow and can be loaded in any assistant or terminal environment. Run project-relative commands from the repository root.
 
 ## Retained materials
 
@@ -31,15 +31,16 @@ The project skill in `skill/SKILL.md` contains the report-writing workflow and c
 | `data/database/focus_assay_audit.csv` | Six assay-level ChEMBL checks, including species and assay interpretation. |
 | `experiment/analysis/cross_database_link_map.csv` | Qualified joins from class CAS and PubChem identities to ChEMBL assay and UniProt context. |
 | `experiment/analysis/effect_to_decision.csv` | Direct mixture outcomes, separate health context, missing causal links, and what each result permits in a decision. |
+| `experiment/analysis/mixture_health_priority.csv` | Selection reason, binary result, concrete clinical endpoint, and decision for both axes. |
+| `data/literature/mixture_health_database_audit.md` | Human product surveillance, fipronil clinical cases, denominators, limits, and retrieval provenance. |
 | `experiment/analysis/decision_framework.md` | Outcome-first interpretation and conditional decisions for each selected axis. |
 | `experiment/analysis/exposure_comparison.csv` | Product concentration, laboratory dose, ratio basis, and transfer limits side by side. |
 | `experiment/analysis/decision_criteria.md` | Evidence needed for follow-up testing, conditional efficacy selection, or human-health restriction. |
 | `experiment/analysis/mechanism_validation_plan.md` | Unverified causal links and the comparisons that could test them. |
 | `experiment/figures/` | Two reproducible report figures and mandatory captions, sources, and graphic cautions. |
-| `experiment/scripts/generate_report.py` | Optional reproducibility script; writes a DOCX to `report/`. |
 | `data/literature/` | Hirano full-text audit and BMD table, Norris original PDF, and the pyrethrins+PBO audit. |
 | `experiment/input/pyrethrins_pbo_primary_endpoints.csv` | Four transcribed Norris PBO endpoint rows. |
 | `experiment/scripts/check_pyrethrins_pbo_factors.py` | Arithmetic check for Norris's printed co-toxicity-factor discrepancy. |
 | `skill/SKILL.md` | Report-writing instructions for Solar Pro4; assignment criteria and the brief are in the same folder. |
 
-The final report belongs in `report/` and must be written by Solar Pro4 after reading `skill/`, `data/`, and `experiment/`. The directory is currently a placeholder for that final deliverable; the earlier 19-page draft was removed. The skill targets 2,500-3,200 body words and 10-12 pages, with the course maximum of 20 pages. The optional reproducibility script is `python experiment/scripts/generate_report.py` and writes to `report/`.
+The final report belongs in `report/` and must be written by Solar Pro4 after reading `skill/`, `data/`, and `experiment/`. The directory is currently a placeholder for that final deliverable; the earlier 19-page draft was removed. The skill targets 2,500-3,200 body words and 10-12 pages, with the course maximum of 20 pages. The obsolete DOCX generator was removed because it embedded superseded health claims.
