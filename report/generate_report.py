@@ -15,10 +15,10 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 REPORT_DIR = ROOT / "report"
-FIG_A = ROOT / "figures" / "figure_a_bmd10.png"
-FIG_B = ROOT / "figures" / "figure_b_mosquito_endpoints.png"
+FIG_A = ROOT / "experiment" / "figures" / "figure_a_bmd10.png"
+FIG_B = ROOT / "experiment" / "figures" / "figure_b_mosquito_endpoints.png"
 OUT = REPORT_DIR / "selected_mixture_decision_report.docx"
 
 BODY_FONT = "Batang"
@@ -238,7 +238,7 @@ def main() -> None:
     heading(doc, "1. Methods and data sources", 1)
     para(doc,
          "This report examines two researcher-selected insecticide pairs. It is written from the committed "
-         "repository files: the skill folder, ASSIGNMENT_CRITERIA.md, the data folder, the experiment folder, and the "
+         "repository files: the skill folder, docs/ASSIGNMENT_CRITERIA.md, the data folder, the experiment folder, and the "
          "figures folder. No external network analysis or earlier broad-extract figures were used. The report follows "
          "the required argument order: observed mixture result first, then biological pathway context, then human-health "
          "context, then the conditional decision for the stated use setting. Direct mixture results, single-chemical "
@@ -673,7 +673,7 @@ def main() -> None:
          "data/database/selected_target_context.csv; data/literature/hirano_2023_fulltext_audit.md; "
          "data/literature/hirano_2023_bmd10.csv; data/literature/pyrethrins_pbo_evidence_audit.md; "
          "experiment/input/pyrethrins_pbo_primary_endpoints.csv; data/source/selected_class_cases.csv; "
-         "figures/figure_a_bmd10.png; figures/figure_b_mosquito_endpoints.png.")
+         "experiment/figures/figure_a_bmd10.png; experiment/figures/figure_b_mosquito_endpoints.png.")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(OUT))

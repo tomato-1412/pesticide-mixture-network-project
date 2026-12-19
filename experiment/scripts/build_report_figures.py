@@ -13,7 +13,7 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "figures"
+OUT = ROOT / "experiment" / "figures"
 OUT.mkdir(exist_ok=True)
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
@@ -78,4 +78,4 @@ def pbo_endpoint_figure() -> None:
 if __name__ == "__main__":
     bmd_figure()
     pbo_endpoint_figure()
-    print("Created figures/figure_a_bmd10.png and figures/figure_b_mosquito_endpoints.png")
+    print("Created experiment/figures/figure_a_bmd10.png and experiment/figures/figure_b_mosquito_endpoints.png")
