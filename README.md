@@ -1,10 +1,12 @@
 # Pesticide Mixture Network Project
 
+> **Current research direction:** The researcher selected deltamethrin or permethrin + fipronil and pyrethrins + PBO. Read [REPORT_BRIEF.md](REPORT_BRIEF.md) and [skill/pesticide-mixture-report/SKILL.md](skill/pesticide-mixture-report/SKILL.md) before new work. The PDF and `run_all.py` below reproduce the previous report structure; they are not the current writing instructions.
+
 Integrated multi-database analysis of pesticide mixture neurotoxicity, CYP450/CES metabolic bottlenecks, psychiatric drug overlap, and inter-individual susceptibility. All tables, networks, figures, and the final English PDF report regenerate **fully offline** from committed CSV/JSON snapshots.
 
-**Final Report:** [report/pesticide_mixture_network_report.pdf](report/pesticide_mixture_network_report.pdf) — dynamically built by [report/generate_report.py](report/generate_report.py) under [skill/pesticide-mixture-report/SKILL.md](skill/pesticide-mixture-report/SKILL.md).
+**Previous report artifact:** [report/pesticide_mixture_network_report.pdf](report/pesticide_mixture_network_report.pdf) — dynamically built by [report/generate_report.py](report/generate_report.py). Its framing must be revised for the current decision question before reuse.
 
-## Final two-axis scope
+## Researcher-selected two-axis scope
 
 1. **Axis A — Dual-target neurotoxicity synergy (`Deltamethrin` / `Permethrin` + `Fipronil`):** Combines NaV pyrethroids with a potent human GABA-A receptor antagonist (fipronil; ChEMBL IC50 2.3–33 nM). Hirano et al. (2023) report shared mitochondrial/proteasome/autophagy KEs and `CI < 1` in mouse Neuro-2a cells (*abstract-verified pending subscription full text*).
 2. **Axis B — Exact class-product metabolic inhibition (`Pyrethrins` + `PBO`, C-082–C-090):** PBO inhibits human CYP3A4 (ChEMBL potency 501.2 nM; IC50 3,000 nM), producing 5.1-fold 24-h mosquito mortality synergism vs 1-h knockdown antagonism (Norris & Bloomquist 2021; printed `-115` vs recalculated `-68.3` flagged), plus potentiated rat synaptosome ATPase inhibition (Kakko 2000).

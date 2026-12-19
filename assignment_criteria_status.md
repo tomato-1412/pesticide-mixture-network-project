@@ -1,5 +1,7 @@
 # Assignment criteria and evidence status
 
+> Historical assessment of the previous PDF, dated 2026-12-18. For the researcher's current selected-pair decision framework, use `REPORT_BRIEF.md` and `skill/pesticide-mixture-report/SKILL.md`. The `Complete` labels below refer to the previous deliverable, not to a newly written decision report.
+
 Updated 2026-12-18 against `최종 제출물.hwpx`. All offline scripts, 6 matplotlib figures, skill instructions, and the final English PDF report are synchronized.
 
 | Criterion | Status in Repository | Remaining Verification Note |
