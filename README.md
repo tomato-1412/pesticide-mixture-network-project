@@ -19,7 +19,7 @@ The [course submission criteria](docs/ASSIGNMENT_CRITERIA.md) require a final **
 | `report/` | Existing editable report and its generator. |
 | `docs/` | Assignment criteria and report brief. |
 
-Root-level `AGENTS.md`, `opencode.json`, and `.opencode/` are OpenCode discovery/configuration files; Git metadata files and `README.md` also remain at the repository root so GitHub and OpenCode can find them. Start OpenCode in this repository root when you want it to load the project instructions. The generator script resolves paths from its own location, so its command can be run from any working directory.
+The project skill in `skill/pesticide-mixture-report/SKILL.md` contains the report-writing workflow and can be loaded in any assistant or terminal environment. Run project-relative commands from the repository root; the report generator also resolves paths from its own location.
 
 ## Retained materials
 
