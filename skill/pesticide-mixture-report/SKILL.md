@@ -1,10 +1,16 @@
 ---
 name: pesticide-mixture-report
-description: Write the selected insecticide-mixture (살충제 혼합물) evidence and decision report as a verified editable document.
+description: Generate the course's insecticide-mixture evidence report as an editable DOCX from this project's data. This is a course report-writing skill, not an OpenCode bug or issue-reporting skill.
 compatibility: opencode
 ---
 
 # Selected insecticide mixture report / 살충제 혼합물 보고서
+
+## Skill identity and project root
+
+Invoke this project skill by its exact ID, **`pesticide-mixture-report`**. It writes the course's insecticide-mixture research report. It does **not** file, draft, or triage OpenCode bug reports or GitHub issues. Do not substitute a generic skill named `Report` or an issue-reporting workflow.
+
+Run OpenCode with the working directory set to this Git repository root: the folder containing this `SKILL.md`, `opencode.json`, and `ASSIGNMENT_CRITERIA.md`. Confirm those files before reading or generating anything. Do not start from `C:\Users\DS`, a ZIP extraction's parent folder, or a similarly named nested `*-main` directory. Do not clone a second copy when the current project root is already open. If only a generic `Report` skill was loaded, it is the wrong skill; load this exact project skill before continuing.
 
 The skill ID and GitHub repository slug are historical. **The research scope is insecticides (살충제), not pesticides in general (농약 전반).** The researcher has already selected (A) deltamethrin or permethrin + fipronil and (B) pyrethrins + piperonyl butoxide (PBO). Do not reopen selection, add unrelated drug classes as a main topic, or revive the removed network report.
 
