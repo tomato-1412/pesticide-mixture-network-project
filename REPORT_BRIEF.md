@@ -2,6 +2,10 @@
 
 This is the researcher's current instruction for a **later report-writing AI**. The current Git-maintenance task does not include writing the report. The selected axes are (A) deltamethrin or permethrin + fipronil and (B) pyrethrins + PBO. Do not ask the researcher to select pairs again.
 
+## Document format
+
+Follow **Hancom Office Hangul (한컴오피스 한글)** conventions: **Batang (바탕) font**, **11 pt body text**, **160% body line spacing**, and **Hangul's default page margins (기본 여백)**. Preserve these settings when exporting to PDF or preparing another editable format. Check the rendered document for consistent paragraphs and readable tables, captions, and references.
+
 ## Central question and narrative
 
 For each selected axis, explain: **I selected this combination → I suspect an enhanced or otherwise important interaction because of these measured results → these identified structures and functional groups act at these targets → these target effects can lead to these measured biological outcomes and, where supported, disease or genetic consequences → therefore this combination deserves this specific priority for exclusion, restriction, selection, or further testing.**

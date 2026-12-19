@@ -12,6 +12,10 @@ The researcher has selected two axes: **deltamethrin or permethrin + fipronil** 
 
 The required reasoning chain is: selected pair → observed interaction → chemical structure and functional group → measured target action → biological effect → disease or genetic implication → priority for exclusion, restriction, selection, or further testing. Give a source and evidence status for every link. A missing link remains an explicit hypothesis.
 
+## Report format for the later writing task
+
+Use **Hancom Office Hangul (한컴오피스 한글)** as the formatting reference. The report body uses **Batang (바탕) font, 11 pt, and 160% line spacing**. Use Hangul's **default page margins (기본 여백)**; do not substitute a custom margin preset. Apply the body settings consistently to paragraphs, and keep headings, tables, captions, and references readable in the same Batang font. If another file format or PDF is produced, reproduce these Hangul settings as closely as the format allows and inspect the rendered result. These are instructions for the later report-writing task; this skill update does not generate the report.
+
 ## Read in this order
 
 1. `REPORT_BRIEF.md` and `data/source/class_pesticide_ingredients.xlsx` for the researcher's scope and actual class-product ingredients.
