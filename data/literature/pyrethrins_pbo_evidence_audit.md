@@ -23,6 +23,8 @@ The authors define co-toxicity factor as `100 × (mixture − expected) / expect
 
 Table 3 separately gives pyrethrins LD50 **1.53 ng/mg insect** (95% CI 1.0-3.3; N=290) and pyrethrins+2 µg PBO LD50 **0.30 ng/mg insect** (95% CI 0.19-0.44; N=210). The mixture LD50 is lower by a factor of **5.1**, indicating greater mosquito susceptibility (or approximately 5.1-fold greater lethal potency) at 24 h under the tested conditions. It does not mean that LD50 increased. This is mosquito efficacy under the tested conditions, not a human neurotoxicity or disease measurement.
 
+The two Table 3 confidence intervals do not overlap, and the paper marks this LD50 comparison significant by that criterion. This gives the B efficacy conclusion a stronger quantitative basis than the co-toxicity factor alone; it remains specific to the paper's 2 µg PBO condition.
+
 ## Separate rat neural experiment and mechanism limit
 
 [Kakko et al. 2000](https://pubmed.ncbi.nlm.nih.gov/10665420/) reports greater total ATPase inhibition in rat cerebral synaptosomes exposed to a pyrethrin+PBO product than pyrethrin alone, with a nominal 1:4 pair. The reported range is approximately 15-60% inhibition with the combination versus approximately 15% with pyrethrin alone at lower concentrations, and 85% versus 50% at 100 µM pyrethrin. The current record does **not** establish a formal pair-versus-additive statistical test or show that CYP inhibition caused this neural endpoint. Product formulations may differ.

@@ -47,7 +47,7 @@ def clean_title(value: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(value)).strip()
 
 
-def verify_pubmed_doi(pmid: str, doi: str) -> str:
+def verify_pubmed_doi(pmid: str, doi: str) -> dict:
     response = requests.get(
         PUBMED_SUMMARY,
         params={"db": "pubmed", "id": pmid, "retmode": "json"},
@@ -65,7 +65,7 @@ def verify_pubmed_doi(pmid: str, doi: str) -> str:
     }
     if doi.casefold() not in linked_dois:
         raise ValueError(f"DOI {doi} does not match PubMed record {pmid}")
-    return f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"
+    return record
 
 
 def publication_year(item: dict) -> str:
@@ -87,18 +87,31 @@ def main() -> None:
         )
         response.raise_for_status()
         item = response.json()["message"]
-        pubmed_url = verify_pubmed_doi(pmid, doi)
-        authors = "; ".join(
+        pubmed_record = verify_pubmed_doi(pmid, doi)
+        pubmed_url = f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"
+        crossref_authors = [
             " ".join(
                 part
                 for part in (author.get("given", "").strip(), author.get("family", "").strip())
                 if part
             )
             for author in item.get("author", [])
+        ]
+        pubmed_authors = [author["name"] for author in pubmed_record.get("authors", [])]
+        # Some older Crossref records list only the first author. PubMed
+        # supplies the complete published author list in abbreviated form.
+        authors = "; ".join(
+            pubmed_authors if len(pubmed_authors) > len(crossref_authors)
+            else crossref_authors
         )
         title = clean_title(item.get("title", [""])[0])
-        journal = item.get("container-title", [""])[0]
+        journal = html.unescape(item.get("container-title", [""])[0])
+        if doi.casefold() == "10.1001/archpedi.1988.02150070082031":
+            journal = pubmed_record.get("fulljournalname", journal)
         pages = item.get("page", item.get("article-number", ""))
+        pubmed_pages = pubmed_record.get("pages", "")
+        if not pages or ("-" in pubmed_pages and "-" not in pages):
+            pages = pubmed_pages
         rows.append(
             (
                 doi,

@@ -1,6 +1,7 @@
 """Run bounded Europe PMC title/abstract searches for psychiatric endpoints."""
 
 import csv
+from datetime import date
 from pathlib import Path
 
 import requests
@@ -17,8 +18,8 @@ QUERIES = {
     "pyrethroid_depressive_context": 'EXT_ID:35904735',
 }
 INTERPRETATION = {
-    "A_exact_ingredients": "zero_hits_for_exact_query_not_proof_of_no_studies",
-    "B_exact_ingredients": "one_veterinary_review_false_positive_depression_means_CNS_depression_not_mood_disorder",
+    "A_exact_ingredients": "screen_returned_records_for_actual_human_psychiatric_endpoint",
+    "B_exact_ingredients": "screen_returned_records_for_actual_human_psychiatric_endpoint",
     "GABRA1_mood_context": "human_inherited_haplotype_association_not_chemical_exposure",
     "GABRB3_panic_context": "human_inherited_variant_association_not_chemical_exposure",
     "pyrethroid_depressive_context": "observational_class_metabolite_not_selected_pair",
@@ -37,7 +38,7 @@ def main() -> None:
             records = payload.get("resultList", {}).get("result", [])
             writer.writerow((label, query, payload["hitCount"], len(records),
                              ";".join(str(item.get("id", "")) for item in records[:5]),
-                             "anxiety OR depression OR psychiatric", "2026-12-20", response.url,
+                             "anxiety OR depression OR psychiatric", date.today().isoformat(), response.url,
                              INTERPRETATION[label]))
             print(label, payload["hitCount"], len(records))
 

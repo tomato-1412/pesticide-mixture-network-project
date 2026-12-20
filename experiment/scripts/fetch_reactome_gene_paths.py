@@ -1,6 +1,7 @@
 """Fetch the full small Reactome pathway mapping for the seven retained human proteins."""
 
 import csv
+from datetime import date
 from pathlib import Path
 
 import requests
@@ -27,7 +28,7 @@ def main() -> None:
             if not item["stId"].startswith("R-HSA-"):
                 raise ValueError(f"Unexpected non-human pathway for {gene}: {item['stId']}")
             rows.append((gene, accession, item["stId"], item["displayName"],
-                         url, "2026-12-20", "protein_to_pathway_mapping_not_chemical_effect"))
+                         url, date.today().isoformat(), "protein_to_pathway_mapping_not_chemical_effect"))
         print(f"{gene}: {len(paths)} returned pathways")
     with OUTPUT.open("w", encoding="utf-8", newline="") as file:
         writer = csv.writer(file)
