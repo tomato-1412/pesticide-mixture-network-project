@@ -24,6 +24,7 @@ MANIFEST = ROOT / "experiment/report_input/manifest.json"
 FIGURE = re.compile(r"^\{\{figure:(FIG_[A-Z])\}\}$")
 TABLE = re.compile(r"^\{\{table:(TAB_[A-Z]+)\}\}$")
 CITE = re.compile(r"\[@(10\.[^\]]+)\]")
+SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9])")
 
 
 def rows(path):
@@ -43,6 +44,11 @@ def render(source: Path, output: Path, pdf: Path | None, smoke_test=False):
         raise ValueError("Solar-authored input must contain Author: Solar Pro4")
     if not re.search(r"^# .+", content, re.M):
         raise ValueError("Solar-authored input needs a report title as '# ...'")
+    repeated = repeated_sentences(content)
+    if repeated:
+        print("REVIEW: repeated sentence(s) found in Solar-authored input:")
+        for sentence, count in repeated:
+            print(f"  {count}x: {sentence}")
     used_refs = []
 
     def cite(match):
@@ -159,8 +165,24 @@ def render(source: Path, output: Path, pdf: Path | None, smoke_test=False):
           "source_sha256": hashlib.sha256(content.encode("utf-8")).hexdigest(),
           "docx": str(output.resolve()), "pdf": str(pdf.resolve()) if pdf else None,
           "pdf_pages": count, "figure_ids": used_figures, "table_ids": used_tables,
-          "reference_dois": used_refs, "renderer_smoke_test": smoke_test}
+          "reference_dois": used_refs, "repeated_sentence_review": repeated,
+          "renderer_smoke_test": smoke_test}
     output.with_suffix(".qa.json").write_text(json.dumps(qa, indent=2) + "\n", encoding="utf-8")
+
+
+def repeated_sentences(content: str):
+    """Find verbatim repeated prose while ignoring Markdown headings and citations."""
+    counts = {}
+    for raw in content.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or line.startswith("{{") or line.startswith("[@"):
+            continue
+        line = re.sub(r"\[@10\.[^\]]+\]", "", line)
+        for sentence in SENTENCE.split(line):
+            normalized = re.sub(r"\s+", " ", sentence).strip(" -*\t").casefold()
+            if len(normalized.split()) >= 8:
+                counts.setdefault(normalized, [sentence.strip(), 0])[1] += 1
+    return sorted((sentence, count) for sentence, count in counts.values() if count > 1)
 
 
 if __name__ == "__main__":
