@@ -13,7 +13,7 @@ The researcher selected two lines: **deltamethrin or permethrin + fipronil** (li
 
 The [course criteria](skill/ASSIGNMENT_CRITERIA.md) require Solar Pro4 to read the skill and the data/experiment materials when writing the final report. **Solar Pro4 alone authors or revises the report. The cover credits “Author: Solar Pro4,”** the model that actually writes it. Earlier generated reports are outputs to replace, not sources.
 
-For report writing, start with [the manifest](experiment/report_input/manifest.json) and [its short usage guide](experiment/report_input/README.md). It selects current findings, figures, optional tables, verified papers and institutional sources. The renderer creates a separate first-page title cover with the current date. The underlying research files remain available for source checks and regeneration. Older analysis pages and the committed DOCX are history, not alternate report inputs.
+For report writing, start with [the manifest](experiment/report_input/manifest.json) and [its short usage guide](experiment/report_input/README.md). It selects current findings, figures, optional tables, verified papers and institutional sources. The renderer creates a separate first-page title cover with the current date. The underlying research files remain available for source checks and regeneration. Earlier reports remain in Git history, not as current report inputs.
 
 ## Reproduce and validate
 
