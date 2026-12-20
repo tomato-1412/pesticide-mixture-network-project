@@ -5,7 +5,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "experiment/scripts"
+SCRIPTS = Path(__file__).resolve().parents[2] / "experiment/scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 from assemble_report import build_document  # noqa: E402

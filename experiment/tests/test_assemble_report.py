@@ -11,7 +11,7 @@ import unittest
 from docx import Document
 from docx.oxml.ns import qn
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 class AssembleReportTest(unittest.TestCase):
