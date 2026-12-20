@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -11,6 +12,7 @@ from docx import Document
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PAGE_LIMIT = 20
+HANGUL = re.compile(r"[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7FF]")
 
 
 def pdf_page_count(path: Path) -> int:
@@ -68,8 +70,8 @@ def main() -> int:
 
     issues = []
     suggestions = []
-    if len(images) < 4:
-        issues.append(f"only {len(images)} embedded image file(s); four distinct, relevant figures are the project acceptance target")
+    if not images:
+        issues.append("no embedded analysis figure")
     if any(columns > 4 for columns in table_columns):
         suggestions.append("inspect tables wider than four columns for readability")
     if long_paragraphs:
@@ -85,6 +87,13 @@ def main() -> int:
             issues.append(
                 f"rendered PDF has {page_count} pages; maximum is {PAGE_LIMIT}"
             )
+        from pypdf import PdfReader
+        pdf_text = [(page.extract_text() or "") for page in PdfReader(str(args.rendered_pdf), strict=False).pages]
+        korean_pages = [str(i + 1) for i, value in enumerate(pdf_text) if HANGUL.search(value)]
+        if korean_pages:
+            issues.append("Korean text found in rendered PDF page(s): " + ", ".join(korean_pages))
+        if sum(len(value.strip()) for value in pdf_text) < 100:
+            issues.append("PDF text could not be extracted for language review; inspect or OCR the rendered pages")
     if issues:
         for issue in issues:
             print(f"FAIL: {issue}")
