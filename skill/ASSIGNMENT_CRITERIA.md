@@ -11,7 +11,7 @@ This file records the evaluation requirements supplied by the researcher, includ
 
 **Authoring requirement:** Solar Pro4 must read the committed `skill/`, `data/`, and `experiment/` materials and alone write or revise the final file in `report/`. Other assistants may curate inputs or inspect the output, but must not edit the report. A terminal response or an outline is not the final report. Solar Pro4 may also copy the finished file for separate submission.
 
-**Researcher-required deliverables:** Although the course accepts DOCX or PDF, this project requires both the editable DOCX and a PDF exported from its final version. The rendered PDF must be at most 20 pages, including cover and references.
+**Researcher-required deliverables:** Although the course accepts DOCX or PDF, this project requires both the editable DOCX and a PDF exported from its final version. The entire report must be in English, including the cover, tables and figure captions. The rendered PDF must be at most 20 pages, including cover and references.
 
 The selected extracts are in `data/database/` and `data/source/`; the database connection map, comparisons, decision analyses, and figure assets are in `experiment/`. The report must explain which source records were extracted, how they were linked, what the analyses show, and the limits of each inference.
 

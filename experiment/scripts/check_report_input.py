@@ -59,6 +59,7 @@ def check():
     for r in figures:
         assert r["priority"] in PRIORITIES and set(r["finding_ids"].split(";")) <= fids
         assert (ROOT / r["generator"]).is_file(), r["figure_id"]
+        assert r["raw_url"] == "https://raw.githubusercontent.com/tomato-1412/pesticide-mixture-network-project/main/" + r["path"], r["figure_id"]
         with Image.open(ROOT / r["path"]) as img:
             assert min(img.size) >= 800, (r["figure_id"], img.size)
         assert r["caption_facts"] and r["caption_limit"]

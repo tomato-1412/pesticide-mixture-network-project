@@ -11,6 +11,16 @@ Use this structure as the default for the English DOCX. Adjust heading wording o
 7. **Conclusion:** answer the research question directly and state what remains a possibility rather than a demonstrated human effect.
 8. **References:** use consistent citations with verified DOI or official source URL. Include only sources actually used in the report.
 
-Embed the actual prepared figures as legible images with numbered captions and discuss them in the text. FIG_B, FIG_E, FIG_F and FIG_G cover different analytical questions and are the starting set; add or substitute another indexed figure when it communicates the evidence better. A list of figure filenames is not a figure. Use compact tables for precise values, not as the main way to tell the story. On A4 portrait, split a wide table instead of shrinking six or seven columns into unreadable text. Use clear heading styles, short paragraphs and a consistent citation style. Avoid placeholders, workflow instructions as report prose and repeated caveats.
+Embed the actual prepared figures as legible images with numbered captions and discuss them in the text. [FIGURE_GALLERY.md](FIGURE_GALLERY.md) shows the PNGs and their direct download links. FIG_B, FIG_E, FIG_F and FIG_G cover different analytical questions and are the starting set; add or substitute another indexed figure when it communicates the evidence better. A list of figure filenames is not a figure. Use compact tables for precise values, not as the main way to tell the story. On A4 portrait, split a wide table instead of shrinking six or seven columns into unreadable text. Use clear heading styles, short paragraphs and a consistent citation style. Avoid placeholders, workflow instructions as report prose and repeated caveats.
 
 Export the final DOCX to PDF, inspect the rendered pages and confirm the PDF has **20 pages or fewer**, including the title page and references. Save both final files in the repository's `report/` folder.
+
+## Required final review
+
+Before calling the report complete, open the final DOCX and its newly exported PDF and check all of these items. Revise the DOCX and re-export the PDF if any item fails.
+
+- Every visible part is in **English**, including the cover, figure captions, table cells and headings.
+- Relevant analysis PNGs are actually embedded and readable; their captions, in-text explanations and cited sources agree. A figure inventory table does not satisfy this check.
+- The important numbers and interaction labels agree with the linked source records, especially the Khan CI categories; there are no placeholders or reversed effect directions.
+- The PDF has **20 pages or fewer**, including cover and references, and was exported from the last DOCX revision.
+- Both files exist inside this repository's `report/` directory. State the PDF page count and number of embedded figures when reporting completion.

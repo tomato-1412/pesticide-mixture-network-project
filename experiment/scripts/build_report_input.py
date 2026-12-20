@@ -93,8 +93,10 @@ def main():
         ("FIG_C", "experiment/figures/figure_c_human_product_outcomes.png", "F07P", "EPA source-labelled subgroup and symptom comparisons", "Product-group denominator conflict prevents pooled rate", "experiment/scripts/build_report_figures.py", "optional"),
         ("FIG_D", "experiment/figures/figure_d_evidence_to_decision.png", "F03A;F05N2;F06K", "Measured effects and separate health context", "Conceptual recap, not another experiment", "experiment/scripts/build_report_figures.py", "optional"),
     ]
-    figure_fields = ("figure_id", "path", "finding_ids", "caption_facts", "caption_limit", "generator", "priority")
-    write("figure_index.csv", figure_fields, [dict(zip(figure_fields, r)) for r in figures])
+    figure_fields = ("figure_id", "path", "finding_ids", "caption_facts", "caption_limit", "generator", "priority", "raw_url")
+    raw_root = "https://raw.githubusercontent.com/tomato-1412/pesticide-mixture-network-project/main/"
+    write("figure_index.csv", figure_fields,
+          [dict(zip(figure_fields, (*r, raw_root + r[1]))) for r in figures])
 
     tables = [
         ("TAB_PAIR", "experiment/analysis/pair_network_summary.csv", "ingredient_1;ingredient_2;cases", "F01A;F01B", "optional"),
