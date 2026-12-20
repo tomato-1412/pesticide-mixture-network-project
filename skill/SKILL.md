@@ -17,6 +17,8 @@ Per `ASSIGNMENT_CRITERIA.md`, **Solar Pro4 alone writes or revises** the final E
 
 The report has **at most 20 rendered pages**, including cover and references. Use A4 portrait, Batang 11 pt body, 160% line spacing, and margins of 20 mm top, 15 mm bottom, and 30 mm left/right. Keep tables, captions, and figures readable. Use as many pages, tables, and figures as the argument needs; there is no target count or required figure set.
 
+The grading image values meaningful **database diversity, cross-database connections, analysis visualizations, skill-based authorship, and relevant additional research**. Make these visible through the scientific argument: identify what PubChem, ChEMBL, UniProt and Reactome/QuickGO contributed, trace the identifier and inference steps, and show at least the comparisons needed to understand the results. A collection of database names or decorative figures does not establish the analysis. See `ASSIGNMENT_CRITERIA.md` for the rubric transcription.
+
 ## Evidence to carry into the report
 
 - **Axis A:** Hirano 2023 measured 1:1 mixtures in mouse Neuro-2a cells after 24 h and reported CI < 1 at most plotted viability effect levels for both pairs. The BMD10 estimates and their overlapping intervals are a different result; do not use them as CI values. Khan 2013 shows that deltamethrin + fipronil CI direction varies by housefly ratio and strain. Separate component EEG, MEA, and permethrin experiments identify neural-function endpoints; fipronil-only poisoning cases provide an acute seizure-related human phenotype. Present these as distinct evidence levels, then explain what pair-specific neural-function test would resolve the inference.
