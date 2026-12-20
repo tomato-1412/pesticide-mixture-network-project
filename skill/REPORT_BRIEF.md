@@ -13,6 +13,8 @@ The workbook screen is a **selection trace**, not the main result: 111 cases →
 
 ## Source boundaries that affect the answer
 
+New targeted outcome records are in `../data/database/selected_outcome_evidence.csv`; the search and interpretation audit is `../experiment/analysis/outcome_evidence_refresh.md`. They add functional neural evidence for A and exact-ingredient human product outcomes for B. Use these results to say **what is observed and what is still missing**, rather than repeat “no evidence.” A same-ingredient veterinary product exists outside the supplied workbook; B head-lice and scabies products have different ratios and uses, so their outcomes cannot be compared as one efficacy estimate.
+
 - A combination index is the interaction measure. Figure A and `data/literature/hirano_2023_bmd10.csv` show BMD10 with overlapping uncertainty intervals; they do not prove CI < 1. The exact CI interpretation comes from Hirano's original text/plot. Khan's housefly ratio-specific results test how portable that conclusion is.
 - For B, `experiment/input/pyrethrins_pbo_primary_endpoints.csv` and the original Norris paper provide component-alone, mixture, dose and time values. `experiment/analysis/pbo_co_toxicity_recalculation.csv` shows four factor checks. The 10 µg 1-hour print/recalculation discrepancy is a source caveat, not the headline.
 - PBO's human CYP assay, CES annotations, and functional groups do not establish the measured mosquito interaction. Do not imply mixture-induced gene mutation.
