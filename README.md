@@ -13,6 +13,8 @@ The researcher selected two lines: **deltamethrin or permethrin + fipronil** (li
 | `skill/` | Short [Solar Pro4 writing contract](skill/SKILL.md) and course criteria. |
 | `report/` | Final DOCX written and revised by Solar Pro4, plus PDF exported from that DOCX; rendered PDF at most 20 pages. |
 
+`data/` contains supplied or verified source records; `experiment/` contains analysis outputs, reproducible figures, report-input manifests, assembly/validation scripts and regression tests; `skill/` contains only the short Solar writing and format contracts; `report/` is reserved for the fresh DOCX/PDF produced by a new Solar session and its final review records.
+
 The [course criteria](skill/ASSIGNMENT_CRITERIA.md) require Solar Pro4 to read the skill and the data/experiment materials when writing the final report. **Solar Pro4 alone authors or revises the report. The cover credits “Author: Solar Pro4,”** the model that actually writes it. Earlier generated reports are outputs to replace, not sources.
 
 For report writing, follow [SKILL.md](skill/SKILL.md), the [final handoff](skill/SOLAR_REPORT_HANDOFF.md), and the [format guide](skill/REPORT_FORMAT.md). Select evidence through the [manifest](experiment/report_input/manifest.json); its [usage guide](experiment/report_input/README.md) and [figure gallery](skill/FIGURE_GALLERY.md) locate the sources and prepared displays. The [layout contract](experiment/report_input/report_layout.json) fixes seven body sections, Results A/B/C, six required figures and five required tables. Solar invokes the assembler with its own prose; earlier reports remain outputs, not inputs.
