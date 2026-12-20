@@ -1,0 +1,17 @@
+go_id,go_name,genes,modules,distinct_gene_count,annotation_evidence_codes,interpretation
+GO:0001508,action potential,SCN1A;SCN8A,NaV,2,IDA;IEA,within-module or metabolism overlap; annotation only
+GO:0006805,xenobiotic metabolic process,CES2;CYP3A4,esterase;oxidation,2,IDA;TAS,within-module or metabolism overlap; annotation only
+GO:0006811,monoatomic ion transport,GABRA1;GABRB3;SCN1A;SCN8A,GABA-A;NaV,4,IEA,broad ion-transport annotation; not a measured pair pathway
+GO:0006814,sodium ion transport,SCN1A;SCN8A,NaV,2,IEA;NAS,within-module or metabolism overlap; annotation only
+GO:0007214,gamma-aminobutyric acid signaling pathway,GABRA1;GABRB3,GABA-A,2,IDA;IEA;IMP;NAS;TAS,within-module or metabolism overlap; annotation only
+GO:0008203,cholesterol metabolic process,CES1;CYP3A4,esterase;oxidation,2,IDA;IEA,within-module or metabolism overlap; annotation only
+GO:0034220,monoatomic ion transmembrane transport,GABRA1;GABRB3,GABA-A,2,IEA,within-module or metabolism overlap; annotation only
+GO:0035725,sodium ion transmembrane transport,SCN1A;SCN8A,NaV,2,IBA,within-module or metabolism overlap; annotation only
+GO:0042572,retinol metabolic process,CES1;CES2;CYP3A4,esterase;oxidation,3,IDA;IEA,within-module or metabolism overlap; annotation only
+GO:0051932,"synaptic transmission, GABAergic",GABRA1;GABRB3,GABA-A,2,IBA;IDA;ISS;NAS,within-module or metabolism overlap; annotation only
+GO:0055085,transmembrane transport,SCN1A;SCN8A,NaV,2,IEA,within-module or metabolism overlap; annotation only
+GO:0086002,cardiac muscle cell action potential involved in contraction,SCN1A;SCN8A,NaV,2,IBA;IMP,within-module or metabolism overlap; annotation only
+GO:0086010,membrane depolarization during action potential,SCN1A;SCN8A,NaV,2,IDA;IEA;IMP;ISS,within-module or metabolism overlap; annotation only
+GO:0160001,extrasynaptic signaling via GABA,GABRA1;GABRB3,GABA-A,2,NAS,within-module or metabolism overlap; annotation only
+GO:1902476,chloride transmembrane transport,GABRA1;GABRB3,GABA-A,2,IBA;IDA;IEA;IMP;ISS;NAS,within-module or metabolism overlap; annotation only
+GO:1904862,inhibitory synapse assembly,GABRA1;GABRB3,GABA-A,2,IBA;IDA;IEA,within-module or metabolism overlap; annotation only

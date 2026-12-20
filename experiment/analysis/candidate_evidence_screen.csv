@@ -1,0 +1,12 @@
+candidate_origin,ingredient_1,ingredient_2,class_co_listed_cases,class_case_ids,direct_binary_evidence_in_retained_corpus,neural_health_bridge_in_retained_corpus,analysis_disposition
+class_workbook,Piperonyl butoxide (PBO),Pyrethrins,8,C-082;C-083;C-084;C-085;C-086;C-087;C-089;C-090,Norris 2021; Giddings 2016; Kakko 2000,pyrethrins-only neural cell/embryo data; paired rat synaptosome ATPase,retain for neural and efficacy possibility analysis
+class_workbook,Prallethrin,d-Phenothrin,5,C-009;C-062;C-063;C-064;C-066,not assessed in focused literature set,not assessed in focused literature set,not ranked for toxicity
+class_workbook,Cyphenothrin,Imiprothrin,3,C-008;C-034;C-036,not assessed in focused literature set,not assessed in focused literature set,not ranked for toxicity
+class_workbook,Piperonyl butoxide (PBO),Prallethrin,3,C-077;C-078;C-079,not assessed in focused literature set,not assessed in focused literature set,not ranked for toxicity
+class_workbook,Pyrethrins,페퍼민트오일,3,C-092;C-093;C-095,not assessed in focused literature set,not assessed in focused literature set,not ranked for toxicity
+class_workbook,Deltamethrin,Piperonyl butoxide (PBO),2,C-024;C-025,not assessed in focused literature set,not assessed in focused literature set,not ranked for toxicity
+class_workbook,Imiprothrin,Zeta-cypermethrin,2,C-035;C-037,not assessed in focused literature set,not assessed in focused literature set,not ranked for toxicity
+class_workbook,Lambda-cyhalothrin,Piperonyl butoxide (PBO),2,C-044;C-045,not assessed in focused literature set,not assessed in focused literature set,not ranked for toxicity
+class_workbook,Permethrin,Prallethrin,1,C-067,not assessed in focused literature set,not assessed in focused literature set,not ranked for toxicity
+literature_candidate,Deltamethrin,Fipronil,0,absent from class workbook,Hirano 2023 Neuro-2a 1:1; Khan 2013 housefly ratio test,component neural physiology; fipronil-only human acute seizures,retain for combined neural-effect possibility analysis
+literature_candidate,Permethrin,Fipronil,0,absent from class workbook,Hirano 2023 Neuro-2a 1:1,component neural physiology; fipronil-only human acute seizures,retain for combined neural-effect possibility analysis

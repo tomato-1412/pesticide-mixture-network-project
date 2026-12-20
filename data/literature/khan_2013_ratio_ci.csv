@@ -1,0 +1,5 @@
+strain,mixture_order,active_ingredient_ratio,first_component_ug_ml,second_component_ug_ml,endpoint,combination_index,interaction_category,source_location,source_url
+laboratory_susceptible,Deltamethrin + Fipronil,1:1,4.94,4.94,48h housefly mortality LC50,3.88,antagonistic,Table 2,https://doi.org/10.1371/journal.pone.0060929
+laboratory_susceptible,Fipronil + Deltamethrin,1:6.79,0.35,2.36,48h housefly mortality LC50,0.39,synergistic,Table 2,https://doi.org/10.1371/journal.pone.0060929
+field_strain,Deltamethrin + Fipronil,1:1,34.77,34.77,48h housefly mortality LC50,1.11,antagonistic,Table 4,https://doi.org/10.1371/journal.pone.0060929
+field_strain,Fipronil + Deltamethrin,1:4.84,7.55,36.53,48h housefly mortality LC50,0.38,synergistic,Table 4,https://doi.org/10.1371/journal.pone.0060929

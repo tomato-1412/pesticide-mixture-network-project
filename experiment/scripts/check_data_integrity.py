@@ -48,6 +48,7 @@ def check() -> None:
     targets = rows("database/selected_target_context.csv")
     pathways = rows("database/reactome_selected_gene_pathways.csv")
     outcomes = rows("database/selected_outcome_evidence.csv")
+    go_processes = rows("database/quickgo_selected_biological_processes.csv")
     ledger = rows("claim_ledger.csv")
     references = rows("literature/verified_references.csv")
     assert (len(chemicals), len(assays), len(targets), len(pathways)) == (5, 6, 7, 21)
@@ -75,18 +76,34 @@ def check() -> None:
         assert doi_to_pmid[item["doi"].casefold()] == item["pmid"]
         assert item["source_url"].startswith("https://")
         assert item["source_location"]
-    assert len(references) == 22
+    assert len(references) == 24
     assert all(
         item["authors_full"] and item["title"] and item["journal"]
         and item["pages_or_article"] and item["publication_year"]
         for item in references
     )
 
+    ci = rows("literature/hirano_2023_ci_classification.csv")
+    assert len(ci) == 2 and all(item["exact_ci_points_available_in_text"] == "no" for item in ci)
     bmd = rows("literature/hirano_2023_bmd10.csv")
     assert len(bmd) == 5
     for item in bmd:
         assert (float(item["bmdl10_uM"]) <= float(item["bmd10_uM"])
                 <= float(item["bmdu10_uM"]))
+    khan = rows("literature/khan_2013_ratio_ci.csv")
+    assert len(khan) == 4
+    assert sorted(float(item["combination_index"]) for item in khan) == [0.38, 0.39, 1.11, 3.88]
+    kakko = rows("literature/kakko_2000_atpase_extract.csv")
+    assert len(kakko) == 6
+    assert len(go_processes) == 158
+    assert {item["uniprot_accession"] for item in go_processes} == target_accessions
+    assert len({item["go_id"] for item in go_processes}) == 68
+    assert all(item["go_aspect"] == "biological_process" for item in go_processes)
+    candidates = rows("../experiment/analysis/candidate_evidence_screen.csv")
+    assert len(candidates) == 11
+    assert sum(item["candidate_origin"] == "class_workbook" for item in candidates) == 9
+    shared_go = rows("../experiment/analysis/go_shared_processes.csv")
+    assert len(shared_go) == 16
     subgroups = rows("literature/epa_2004_subgroup_extract.csv")
     symptoms = rows("literature/epa_2004_table6_symptoms.csv")
     assert len(subgroups) == 3 and len(symptoms) == 20

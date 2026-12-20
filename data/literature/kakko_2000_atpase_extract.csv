@@ -1,0 +1,7 @@
+preparation,pyrethrin_uM,pbo_uM,group,total_atpase_inhibition_percent_low,total_atpase_inhibition_percent_high,precision,source_location,source_url,interpretation_note
+rat cerebral synaptosomes,0.1-10,0,pyrethrin alone,15,15,approximate text value,Results page 303 Fig 1,https://doi.org/10.1016/S0045-6535(99)00264-7,Range of concentrations summarized as approximately 15 percent
+rat cerebral synaptosomes,0.1-10,0.4-40,pyrethrin plus PBO,15,60,range across concentrations,Results page 303 Fig 2,https://doi.org/10.1016/S0045-6535(99)00264-7,Not one matched-concentration estimate
+rat cerebral synaptosomes,100,0,pyrethrin alone,40,50,text conflict,Results page 303 Fig 1 versus abstract,https://doi.org/10.1016/S0045-6535(99)00264-7,Results says 40 percent at 100-1000 uM while abstract says 50 percent at 100 uM
+rat cerebral synaptosomes,100,400,pyrethrin plus PBO,85,85,approximate text value,Results page 303 Fig 2,https://doi.org/10.1016/S0045-6535(99)00264-7,PBO alone has an effect above 40 uM so this is not a formal additivity test
+rat cerebral synaptosomes,0,0.4-4,PBO alone,0,0,approximate text value,Results page 303 Fig 3,https://doi.org/10.1016/S0045-6535(99)00264-7,No effect on total ATPase reported for this low range
+rat cerebral synaptosomes,0,40-4000,PBO alone,10,60,range across concentrations,Results page 303 Fig 3,https://doi.org/10.1016/S0045-6535(99)00264-7,Direct PBO effect complicates additive interpretation at high mixture concentrations

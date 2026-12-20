@@ -58,9 +58,12 @@ def main() -> int:
         "A partner": r"\bfipronil\b",
         "B pair": r"\bpyrethrins?\b.*\b(?:PBO|piperonyl butoxide)\b",
         "A interaction measure": r"\bcombination index\b|\bCI\s*[<≤]",
+        "A condition dependence": r"\bKhan\b|\bratio.{0,100}\bCI\b",
         "B early endpoint": r"\bknockdown\b",
         "B late endpoint": r"\bmortality\b",
         "B LD50 direction": r"\bLD50\b",
+        "B mammalian neural result": r"\bATPase\b",
+        "B neural pathway context": r"\b(?:oxidative|mitochondri\w*|ROS)\b",
         "references": r"\bReferences\b",
     }
     for label, pattern in required.items():

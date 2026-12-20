@@ -122,8 +122,8 @@ def gene_pathway_figure() -> None:
     ax.set_ylim(0, 4.5)
     ax.axis("off")
     boxes = [
-        (0.3, 2.9, 3.6, 1.0, "NaV module: SCN1A / SCN8A\nPyrethroid class context\nReactome 5576892*", "#e7eef5"),
-        (4.6, 2.9, 3.6, 1.0, "GABA-A module: GABRA1 / GABRB3\nFipronil binding: activity 12563718\nReactome 977443", "#e7eef5"),
+        (0.3, 2.9, 3.6, 1.0, "NaV module: SCN1A / SCN8A\nGO:0001508 action potential\nPyrethroid class context", "#e7eef5"),
+        (4.6, 2.9, 3.6, 1.0, "GABA-A module: GABRA1 / GABRB3\nGO:0051932 GABAergic transmission\nFipronil binding: activity 12563718", "#e7eef5"),
         (0.3, 1.25, 3.6, 0.9, "Observed binary result\nNeuro-2a 24-h viability CI < 1", "#dcebd9"),
         (4.6, 1.25, 3.6, 0.9, "Separate human phenotype\nFipronil-only agitation / seizures", "#fff0d8"),
         (2.4, 0.35, 3.7, 0.7, "Testable pair endpoint: acute neural function", "#e8e4f0"),
@@ -136,8 +136,8 @@ def gene_pathway_figure() -> None:
                        ((2.1, 1.25), (3.7, 1.07)), ((6.4, 1.25), (4.8, 1.07))]:
         ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=13,
                                      linewidth=1.3, linestyle="--", color="#a35f17"))
-    ax.text(4.25, 4.25, "Separate protein pathways → inferred convergence", ha="center", weight="bold", fontsize=11)
-    ax.text(4.25, 0.05, "* Reactome 5576892 is a cardiac depolarisation event; neuronal NaV role is from UniProt.",
+    ax.text(4.25, 4.25, "GO process annotations → neural-function hypothesis", ha="center", weight="bold", fontsize=11)
+    ax.text(4.25, 0.05, "All four genes share broad GO:0006811 ion transport; no pair-induced pathway response was measured.",
             ha="center", va="bottom", fontsize=7.4)
     fig.savefig(OUT / "figure_e_gene_pathway.png", dpi=300, facecolor="white")
     plt.close(fig)
@@ -154,13 +154,13 @@ def evidence_chain_figure() -> None:
             "SELECTED\nTwo 1:1 neural-cell pairs",
             "MEASURED\nNeuro-2a viability CI < 1",
             "HEALTH POSSIBILITY\nSeizure-like toxicity\n(fipronil cases)",
-            "DECISION\nTest pair neural function",
+            "RESEARCH PRIORITY\nTest pair neural function",
         ]),
         (4.65, "B  Pyrethrins + PBO", [
             "SELECTED\nEight class product cases",
             "MEASURED\n24-h death ↑; 1-h knockdown ↓",
-            "HEALTH ENDPOINT\nRespiratory / skin symptoms\n(EPA totals conflict)",
-            "DECISION\nCompare actual 1:4 formulation",
+            "SEPARATE NEURAL EVIDENCE\nRat ATPase inhibition ↑\nPyrethrins-only neural injury",
+            "RESEARCH PRIORITY\nTest pair neural effects",
         ]),
     ]
     fills = ["#e7eef5", "#dcebd9", "#fff0d8", "#e8e4f0"]
@@ -188,10 +188,80 @@ def evidence_chain_figure() -> None:
     plt.close(fig)
 
 
+def interaction_conditions_figure() -> None:
+    """Show ratio and endpoint dependence without merging unlike interaction scores."""
+    khan = load_csv("data/literature/khan_2013_ratio_ci.csv")
+    norris = load_csv("experiment/input/pyrethrins_pbo_primary_endpoints.csv")
+    fig, axes = plt.subplots(1, 2, figsize=(10.4, 4.3), layout="constrained")
+    labels = [f"{r['strain'].replace('_', ' ')}\n{r['mixture_order'].replace(' + ', ':')} {r['active_ingredient_ratio']}"
+              for r in khan]
+    values = [float(r["combination_index"]) for r in khan]
+    axes[0].barh(range(4), values, color=["#c44e52" if v > 1 else "#4c78a8" for v in values])
+    axes[0].axvline(1, color="#333333", lw=1)
+    axes[0].set_yticks(range(4), labels, fontsize=8)
+    axes[0].invert_yaxis()
+    axes[0].set_xlim(0, 4.4)
+    axes[0].set_xlabel("Housefly mortality CI (1 = additive)")
+    axes[0].set_title("Deltamethrin + fipronil: ratio changes CI", fontsize=10)
+    for i, value in enumerate(values):
+        axes[0].text(value + 0.06, i, f"{value:.2f}", va="center", fontsize=8)
+    labels = [f"{r['pbo_dose'].split()[0]} µg / {r['endpoint_time']} {r['endpoint']}"
+              for r in norris]
+    factors = [float(r["recomputed_co_toxicity_factor"]) for r in norris]
+    axes[1].barh(range(4), factors,
+                 color=["#c44e52" if v > 20 else "#4c78a8" if v < -20 else "#b5a46c"
+                        for v in factors])
+    axes[1].axvspan(-20, 20, color="#b5a46c", alpha=0.13)
+    axes[1].axvline(0, color="#333333", lw=1)
+    axes[1].set_yticks(range(4), labels, fontsize=8)
+    axes[1].invert_yaxis()
+    axes[1].set_xlim(-100, 95)
+    axes[1].set_xlabel("Mosquito co-toxicity factor (±20 screening band)")
+    axes[1].set_title("Pyrethrins + PBO: time and dose change factor", fontsize=10)
+    for i, value in enumerate(factors):
+        axes[1].text(value + (3 if value >= 0 else -3), i, f"{value:+.1f}",
+                     ha="left" if value >= 0 else "right", va="center", fontsize=8)
+    for ax in axes:
+        ax.grid(axis="x", alpha=0.2)
+        ax.set_axisbelow(True)
+    fig.suptitle("Interaction direction depends on the tested condition", weight="bold")
+    fig.savefig(OUT / "figure_f_interaction_conditions.png", dpi=300, facecolor="white")
+    plt.close(fig)
+
+
+def mammalian_neural_figure() -> None:
+    """Plot only source-reported approximate total-ATPase results for the B pair."""
+    rows = load_csv("data/literature/kakko_2000_atpase_extract.csv")
+    labels = [f"{r['group']}\n{r['pyrethrin_uM']} µM pyrethrin; {r['pbo_uM']} µM PBO"
+              for r in rows]
+    fig, ax = plt.subplots(figsize=(8.1, 4.6), layout="constrained")
+    for i, row in enumerate(rows):
+        low = float(row["total_atpase_inhibition_percent_low"])
+        high = float(row["total_atpase_inhibition_percent_high"])
+        color = {"pyrethrin plus PBO": "#c44e52", "pyrethrin alone": "#4c78a8",
+                 "PBO alone": "#72b7b2"}[row["group"]]
+        if high > low:
+            ax.plot([low, high], [i, i], color=color, linewidth=7, solid_capstyle="round")
+            ax.plot([low, high], [i, i], "o", color=color, markersize=5)
+        else:
+            ax.plot(low, i, "o", color=color, markersize=9)
+    ax.set_yticks(range(len(rows)), labels, fontsize=8.5)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("Reported approximate total ATPase inhibition (%)")
+    ax.set_title("Rat cerebral synaptosomes: pyrethrin + PBO neural membrane response",
+                 loc="left", weight="bold", fontsize=10)
+    ax.grid(axis="x", alpha=0.2)
+    fig.savefig(OUT / "figure_g_rat_atpase.png", dpi=300, facecolor="white")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     bmd_figure()
     pbo_endpoint_figure()
     human_product_outcome_figure()
     evidence_chain_figure()
     gene_pathway_figure()
-    print("Created five source-bound figures in experiment/figures/")
+    interaction_conditions_figure()
+    mammalian_neural_figure()
+    print("Created seven source-bound figures in experiment/figures/")
