@@ -28,9 +28,3 @@ for row in rows:
     if abs(calculated - published) > 0.5:
         print("  FLAG: published factor disagrees with published means and formula")
 
-with OUTPUT.open("w", encoding="utf-8", newline="") as handle:
-    writer = csv.writer(handle)
-    writer.writerow(("pbo_dose", "time", "endpoint", "pyrethrins_mean_percent", "pbo_mean_percent",
-                     "mixture_mean_percent", "simple_sum_percent", "paper_factor", "recomputed_factor",
-                     "comparison"))
-    writer.writerows(derived)

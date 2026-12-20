@@ -22,6 +22,8 @@ Create `report/selected_mixture_decision_report.docx` **inside this repository**
 
 Run from the repository root:
 
+These are checks after authoring, not a request for the user to start another task. Solar runs them and performs the corrections itself. If the environment cannot execute Python, still create the DOCX and PDF with available document tools, inspect their pages against the same criteria, and state that automated validation could not run. Never claim a pipeline PASS that was not obtained.
+
 ```powershell
 python experiment/scripts/check_report_pipeline.py report/selected_mixture_decision_report.docx report/selected_mixture_decision_report.pdf
 ```

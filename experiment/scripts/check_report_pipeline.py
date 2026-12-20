@@ -49,6 +49,8 @@ def check_review(path, docx_hash, pdf_hash):
         review = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as error:
         return False, [f"Review file cannot be read: {error}"]
+    if not isinstance(review, dict):
+        return False, ["Review file must contain a JSON object"]
     problems = []
     if review.get("docx_sha256") != docx_hash or review.get("pdf_sha256") != pdf_hash:
         problems.append("Review hashes are stale; inspect the revised DOCX/PDF and update the review file")
@@ -56,9 +58,12 @@ def check_review(path, docx_hash, pdf_hash):
         if review.get(field) is not True:
             problems.append(f"Confirm {field} after checking the final files")
     rubric = review.get("rubric", {})
+    if not isinstance(rubric, dict):
+        return False, ["Review rubric must contain a JSON object"]
     for key in RUBRIC_REVIEW:
         item = rubric.get(key, {})
-        if item.get("pass") is not True or not str(item.get("evidence", "")).strip():
+        if (not isinstance(item, dict) or item.get("pass") is not True
+                or not isinstance(item.get("evidence"), str) or not item["evidence"].strip()):
             problems.append(f"Review {key} and record brief evidence; if it fails, revise the report")
     return not problems, problems
 

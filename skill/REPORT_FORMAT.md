@@ -2,7 +2,7 @@
 
 Use this structure as the default for the English DOCX. Adjust heading wording or the space given to a section when that improves the scientific explanation; keep the sequence of question, data, measured results, interpretation and conclusion.
 
-1. **Title page:** report title, Author: Solar Pro4, date. Start the report on the next page.
+1. **Title page:** report title, Author: Solar Pro4, Date: YYYY-MM-DD using the actual date. Insert an explicit page break and start the body on the next page.
 2. **Executive summary:** one short paragraph stating the selected pairs, the most important measured difference, and the bounded health implication. Do not repeat the conclusion word for word.
 3. **Research question and pair selection:** explain why each pair was chosen and distinguish workbook co-listing from measured exposure.
 4. **Data sources and analysis:** show what PubChem, ChEMBL, UniProt and Reactome contributed; explain the identifier joins and how the workbook, CI, co-toxicity and subgroup comparisons were calculated. Keep source identity separate from biological inference.

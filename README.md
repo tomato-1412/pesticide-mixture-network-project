@@ -1,5 +1,7 @@
 # Insecticide mixture project / 살충제 혼합물 연구
 
+**Solar Pro4 report-writing entry point:** read [skill/SKILL.md](skill/SKILL.md), then create the DOCX in the same response to the user's writing request. Complete export, review and corrections without asking the user for a second start command. The commands below regenerate or check inputs; they do not launch report authoring and are not prerequisites for starting it.
+
 The repository name is historical. The study asks whether selected **insecticide combinations** change an observed response relative to individual ingredients, how that interaction might arise, and which neural-health effect is consequently possible. Product ratios and exposure context bound that inference; product approval or selection is not the main conclusion.
 
 The researcher selected two lines: **deltamethrin or permethrin + fipronil** (literature-derived neural-cell combinations) and **pyrethrins + piperonyl butoxide (PBO)** (co-listed in eight supplied class cases). The first line is not an exact product in the supplied workbook. The central evidence is the direct binary outcome, followed by a clearly labelled mechanism and a bounded health interpretation.
