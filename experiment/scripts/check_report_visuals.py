@@ -92,7 +92,7 @@ def main() -> int:
         korean_pages = [str(i + 1) for i, value in enumerate(pdf_text) if HANGUL.search(value)]
         if korean_pages:
             issues.append("Korean text found in rendered PDF page(s): " + ", ".join(korean_pages))
-        pdf_full_text = "\n".join(pdf_text)
+        pdf_full_text = re.sub(r"-\s*\n\s*", "-", "\n".join(pdf_text))
         for pattern, message in ((r"fipronil[- ]heavy", "Khan ratio direction is reversed"),
                                  (r"at least as potent as fipronil alone", "BMD10 wording overstates overlapping intervals"),
                                  (r"potency decrease", "LD50 potency direction is reversed")):

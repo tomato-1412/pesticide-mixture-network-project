@@ -1,5 +1,6 @@
 """Check known final-revision errors; emit source-linked coverage review aids."""
 import csv
+import hashlib
 import re
 import sys
 from pathlib import Path
@@ -35,6 +36,7 @@ def check(path):
                 failures.append("Norris +8.3 is additive, not synergistic")
     if re.search(r"\[\s*(?:Figure|Fig\.)\s*\d+\s*:", text, re.I):
         failures.append("Bracketed figure placeholder remains")
+    figure_e_hash = hashlib.sha256((ROOT / 'experiment/figures/figure_e_gene_pathway.png').read_bytes()).hexdigest()
 
     # Inspect caption-local drawing relationships, including paragraphs in tables.
     paragraphs = list(doc.element.body.iter('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}p'))
@@ -61,6 +63,9 @@ def check(path):
             rid = image.get('{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed')
             if not rid or rid not in doc.part.rels or doc.part.rels[rid].is_external:
                 failures.append(f"Figure {match.group(1)} has a missing or external image relationship")
+            elif hashlib.sha256(doc.part.rels[rid].target_part.blob).hexdigest() == figure_e_hash:
+                if re.search(r'\b(?:PBO|CYP3A4)\b', ptext(p), re.I):
+                    failures.append(f"Figure {match.group(1)} caption describes PBO/CYP3A4, absent from the embedded FIG_E plot")
 
     refs = rows('data/literature/verified_references.csv')
     known = {r['doi'].lower() for r in refs}
