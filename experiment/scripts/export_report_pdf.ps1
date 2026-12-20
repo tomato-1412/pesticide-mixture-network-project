@@ -19,7 +19,9 @@ try {
     $word.DisplayAlerts = 0
     $opened = $word.Documents.Open($source, $false, $true)
     Write-Output 'DOCX opened'
-    $opened.SaveAs2($temporary, 17)
+    # ExportAsFixedFormat is Word's PDF-specific API. SaveAs2 can remain
+    # blocked on an interactive conversion dialog in unattended runs.
+    $opened.ExportAsFixedFormat($temporary, 17, $false, 0, 0, 1, 1, 0, $true, $false, 0, $true, $true, $false)
     Write-Output 'PDF rendered'
     if (-not (Test-Path -LiteralPath $temporary)) {
         throw 'Word did not create the PDF.'
