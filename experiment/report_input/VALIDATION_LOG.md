@@ -10,5 +10,6 @@ Base repository HEAD before this pipeline work: `2a085673132c44180a19d3438c13778
 | Renderer smoke test | Clearly labelled technical fixture in the OS temporary directory; `render_solar_report.py ... --smoke-test` | PASS: one embedded figure, one indexed table, one verified citation; Microsoft Word produced a two-page PDF. The fixture is **not** a Solar-authored report. |
 | Final report content | `check_report_pipeline.py` on the technical fixture | Expected FAIL: no scientific body. Other input, figure and PDF-page checks passed. |
 | Final Solar report | New Solar-authored Markdown → DOCX/PDF with this pipeline | NOT RUN: Solar has not supplied a new manuscript after this pipeline was built. |
+| Clean checkout | Detached worktree at commit `2ae990d39f94a9868660651b97b5b1d54a6680d8`: `check_report_input.py`, `build_report_input.py`, `check_report_input.py` | PASS before and after rebuild. Generated text differs only by Windows working-tree line endings; normalized content is identical. Test worktree was removed. |
 
 The earlier 32-page, zero-figure DOCX supplied outside the repository is a failed prior output, not a renderer test fixture or a source for findings. No final report was authored or modified by Codex. Source-value and scientific-meaning review remains a manual gate after rendering.

@@ -72,6 +72,8 @@ def check():
         assert hashlib.sha256(content).hexdigest() == expected, f"stale input hash: {path}"
     assert next(r for r in findings if r["finding_id"] == "F04A")["endpoint"] == "sEPSC frequency"
     assert "deltamethrin-heavy" in next(r for r in findings if r["finding_id"] == "F03K2")["interpretation_scope"]
+    assert "F03A" not in next(r for r in figures if r["figure_id"] == "FIG_A")["finding_ids"]
+    assert "F05L" not in next(r for r in figures if r["figure_id"] == "FIG_B")["finding_ids"]
     print(f"Report input valid: {len(findings)} findings, {len(figures)} figures, {len(tables)} table options, {len(references)} references")
 
 

@@ -1,5 +1,7 @@
 # Evaluation rubric audit, 2026-12-20
 
+**Historical readiness audit.** Current Solar inputs start at `../report_input/manifest.json`; figure choices are indexed there. This page records the earlier report problem and should not be treated as a second writing prompt.
+
 This checks the repository against the grading image transcribed in `../../skill/ASSIGNMENT_CRITERIA.md`. It is a readiness check, not a claim of a score. The committed DOCX is an older Solar Pro4 output; its content does not yet reflect the current data and analyses.
 
 | Rubric area | Evidence already in the repository | Remaining report task |

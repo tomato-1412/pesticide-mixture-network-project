@@ -1,5 +1,7 @@
 # Final data and analysis audit, 2026-12-20
 
+**Historical audit.** The current report entry point is `../report_input/manifest.json`; its generated findings and indexes supersede this page as report input. Source corrections and validation history below remain useful.
+
 Pre-change local HEAD was `0e136341054dedd6290756036bb5f0f741180131`; remote `main` was fast-forwarded to `3df08dca90e9e6ccd818d4f6e9b26a542ea6b50b` before edits. `git ls-files` was inspected. The older local, untracked DOCX was saved outside the repository at `C:/Users/DS/datamining/repo_untracked_backup_20261220/selected_mixture_decision_report.docx` before the fast-forward. The tracked DOCX is an earlier Solar Pro4 report and was not revised here.
 
 ## Authoritative result index

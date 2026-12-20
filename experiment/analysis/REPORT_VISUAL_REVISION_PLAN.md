@@ -1,5 +1,7 @@
 # Visual revision plan for the next Solar Pro4 DOCX
 
+**Superseded as report instructions by `../report_input/manifest.json` and `../report_input/figure_index.csv`.** This page records the audit of the earlier zero-figure DOCX. The manifest now gives figure options without a fixed count.
+
 The newly generated `C:/Users/DS/datamining/report/selected_mixture_decision_report.docx` was inspected on 2026-12-20: **184 body paragraphs, 10 tables, zero embedded images, about 6,037 words**. It is a new text-heavy report, not the older committed DOCX. A 9-column Norris table and a 6-column human-product table carry comparisons that a reader cannot scan easily on A4. The project already contains eight generated figures. The next report should use selected figures as the main analysis displays and leave only compact tables for values that need exact lookup.
 
 | Place in argument | Embed from `experiment/figures/` | Replace or shorten | What the reader should learn |

@@ -52,8 +52,10 @@ def render(source: Path, output: Path, pdf: Path | None, smoke_test=False):
         if doi not in used_refs:
             used_refs.append(doi)
         r = references[doi]
-        first = r["authors_full"].split(";")[0].split()[-1]
-        return f"({first} et al., {r['publication_year']})" if ";" in r["authors_full"] else f"({first}, {r['publication_year']})"
+        surnames = [name.strip().split()[-1] for name in r["authors_full"].split(";")]
+        authors = surnames[0] if len(surnames) == 1 else (
+            f"{surnames[0]} & {surnames[1]}" if len(surnames) == 2 else f"{surnames[0]} et al.")
+        return f"({authors}, {r['publication_year']})"
 
     doc = Document()
     section = doc.sections[0]
