@@ -84,11 +84,28 @@ def main() -> int:
         print(f"Rendered PDF image objects: {pdf_image_count}")
         if pdf_image_count < MIN_PDF_FIGURES:
             issues.append(f"rendered PDF has {pdf_image_count} image objects; at least {MIN_PDF_FIGURES} required analysis figures must appear after export")
+        for page_number, (page_text, image_count) in enumerate(pdf_data, 1):
+            figure_captions = re.findall(r"(?m)^\s*Figure\s+\d+\s*[.]", page_text, re.I)
+            if figure_captions and not image_count:
+                issues.append(f"PDF page {page_number} has a figure caption but no figure image; keep the caption with its image")
+            if image_count and not figure_captions:
+                issues.append(f"PDF page {page_number} has a figure image but no figure caption; keep the image and caption on one page")
         if page_count > PAGE_LIMIT:
             issues.append(
                 f"rendered PDF has {page_count} pages; maximum is {PAGE_LIMIT}"
             )
         pdf_text = [value for value, _ in pdf_data]
+        normalized_pages = [re.sub(r"\s+", " ", value).casefold() for value in pdf_text]
+        for paragraph in document.paragraphs:
+            caption = re.match(r"\s*Figure\s+(\d+)\s*[.]", paragraph.text, re.I)
+            if not caption or len(paragraph.text) < 140:
+                continue
+            start = re.sub(r"\s+", " ", paragraph.text[:70]).casefold()
+            end = re.sub(r"\s+", " ", paragraph.text[-70:]).casefold()
+            start_pages = [i + 1 for i, value in enumerate(normalized_pages) if start in value]
+            end_pages = [i + 1 for i, value in enumerate(normalized_pages) if end in value]
+            if len(start_pages) == len(end_pages) == 1 and start_pages[0] != end_pages[0]:
+                issues.append(f"Figure {caption.group(1)} caption splits across PDF pages {start_pages[0]} and {end_pages[0]}; shorten it or keep the paragraph together")
         korean_pages = [str(i + 1) for i, value in enumerate(pdf_text) if HANGUL.search(value)]
         if korean_pages:
             issues.append("Korean text found in rendered PDF page(s): " + ", ".join(korean_pages))

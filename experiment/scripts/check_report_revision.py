@@ -44,6 +44,11 @@ def check(path):
     for pattern, message in source_confusions:
         if re.search(pattern, text, re.I | re.S):
             failures.append(message)
+    if re.search(r"\bEPA\s*\(2004\)|Environmental Protection Agency\.\s*\(2004\)", text, re.I):
+        if "Review of Piperonyl butoxide Incident Reports".casefold() not in text.casefold():
+            failures.append("EPA 2004 poison-center source is titled 'Review of Piperonyl butoxide Incident Reports' in institutional_references.csv; correct the reference")
+        if "067501-2004-05-10a.pdf" not in text:
+            failures.append("EPA 2004 reference lacks the verified official document URL from institutional_references.csv")
     # A numbered reference without a traceable identifier cannot be reconciled
     # with the verified paper and institutional reference ledgers.
     references = re.search(r"(?:^|\n)\s*(?:\d+[.]\s*)?References\s*\n(?P<entries>.*)", text, re.I | re.S)
@@ -88,6 +93,8 @@ def check(path):
             elif hashlib.sha256(doc.part.rels[rid].target_part.blob).hexdigest() == figure_e_hash:
                 if re.search(r'\b(?:PBO|CYP3A4)\b', ptext(p), re.I):
                     failures.append(f"Figure {match.group(1)} caption describes PBO/CYP3A4, absent from the embedded FIG_E plot")
+                if re.search(r'\bsolid links?\b|\bPubChem CID\s*(?:→|->)\s*ChEMBL\b', ptext(p), re.I):
+                    failures.append(f"Figure {match.group(1)} caption claims solid database-join links absent from FIG_E; the prepared plot shows GO annotations and dashed hypothesis links")
 
     refs = rows('data/literature/verified_references.csv')
     known = {r['doi'].lower() for r in refs}

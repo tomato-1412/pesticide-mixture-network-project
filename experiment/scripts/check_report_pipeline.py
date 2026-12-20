@@ -5,12 +5,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
 from zipfile import ZipFile
 
 from pypdf import PdfReader
+from docx import Document
 
 ROOT = Path(__file__).resolve().parents[2]
 RUBRIC_REVIEW = {
@@ -39,7 +41,7 @@ def review_template(docx_hash, pdf_hash):
     }
 
 
-def check_review(path, docx_hash, pdf_hash):
+def check_review(path, docx_hash, pdf_hash, docx_path):
     if not path.is_file():
         path.write_text(
             json.dumps(review_template(docx_hash, pdf_hash), indent=2) + "\n",
@@ -68,6 +70,30 @@ def check_review(path, docx_hash, pdf_hash):
         if (not isinstance(item, dict) or item.get("pass") is not True
                 or not isinstance(item.get("evidence"), str) or not item["evidence"].strip()):
             problems.append(f"Review {key} and record brief evidence; if it fails, revise the report")
+    if docx_path.is_file():
+        document = Document(docx_path)
+        local_tables = {
+            int(match.group(1))
+            for paragraph in document.paragraphs
+            if (match := re.match(r"\s*Table\s+(\d+)\s*[.]", paragraph.text, re.I))
+        }
+        visualization = rubric.get("analysis_visualization", {})
+        evidence = visualization.get("evidence", "") if isinstance(visualization, dict) else ""
+        if isinstance(evidence, str):
+            mentioned = {int(value) for value in re.findall(r"\bTable\s+(\d+)\b", evidence, re.I)}
+            for number in sorted(mentioned - local_tables):
+                problems.append(f"Visualization review claims Table {number}, but the DOCX has no Table {number} caption")
+        connection = rubric.get("database_connections", {})
+        connection_evidence = connection.get("evidence", "") if isinstance(connection, dict) else ""
+        if isinstance(connection_evidence, str):
+            for value in sorted(set(re.findall(r"\bTable\s+(\d+)\b", connection_evidence, re.I))):
+                number = int(value)
+                if number > len(document.tables):
+                    problems.append(f"Database review claims Table {number}, but the DOCX has only {len(document.tables)} tables")
+                    continue
+                cells = " ".join(cell.text for row in document.tables[number - 1].rows for cell in row.cells)
+                if not re.search(r"\b(?:CID|CAS|InChIKey|ChEMBL|PubChem|UniProt|Reactome|assay|target|gene|protein)\b", cells, re.I):
+                    problems.append(f"Database review cites Table {number} as a database link, but that table contains no identifier, assay or target fields")
     return not problems, problems
 
 
@@ -101,7 +127,7 @@ def main():
     if args.docx.is_file():
         with ZipFile(args.docx) as archive:
             image_count = sum(name.startswith("word/media/") and name.lower().endswith((".png", ".jpg", ".jpeg")) for name in archive.namelist())
-        checks["embedded_images"] = {"pass": image_count > 0, "actual": image_count, "expected": "at least one relevant figure; inspect adequacy manually"}
+        checks["embedded_images"] = {"pass": image_count >= 4, "actual": image_count, "expected": "the four required analysis figures; content check verifies their source hashes"}
     else:
         checks["embedded_images"] = {"pass": False, "actual": "DOCX missing"}
     if args.pdf.is_file():
@@ -113,7 +139,7 @@ def main():
     docx_hash = sha(args.docx) if args.docx.is_file() else None
     pdf_hash = sha(args.pdf) if args.pdf.is_file() else None
     review_pass, review_problems = (
-        check_review(review_path, docx_hash, pdf_hash)
+        check_review(review_path, docx_hash, pdf_hash, args.docx)
         if auto_pass else (False, ["Fix all automated failures, export PDF again, then complete rubric review"])
     )
     overall = "PASS" if auto_pass and review_pass else ("REVIEW_REQUIRED" if auto_pass else "FAIL")
