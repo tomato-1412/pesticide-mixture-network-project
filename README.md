@@ -41,7 +41,7 @@ The project skill in `skill/SKILL.md` contains the report-writing workflow and c
 | `data/literature/mixture_health_database_audit.md` | Human product surveillance, fipronil clinical cases, denominators, limits, and retrieval provenance. |
 | `experiment/analysis/decision_framework.md` | Outcome-first interpretation and conditional decisions for each selected axis. |
 | `experiment/analysis/exposure_comparison.csv` | Product concentration, laboratory dose, ratio basis, and transfer limits side by side. |
-| `experiment/analysis/decision_criteria.md` | Evidence needed for follow-up testing, conditional efficacy selection, or human-health restriction. |
+| `experiment/analysis/decision_criteria.md` | Evidence needed for follow-up testing, ratio-matched efficacy selection, or human-health restriction. |
 | `experiment/analysis/mechanism_validation_plan.md` | Unverified causal links and the comparisons that could test them. |
 | `experiment/figures/` | Four reproducible report figures and their captions, sources, and interpretation limits. |
 | `experiment/analysis/report_database_table.csv`, `report_exposure_table.csv` | Compact four-column inputs for editable report tables. |
