@@ -44,10 +44,10 @@ def check():
     blocks = layout["body"]
     assert len([b for b in blocks if b["type"] == "section" and b["level"] == 1]) == 7
     assert len([b for b in blocks if b["type"] == "section" and b["level"] == 2]) == 3
-    assert [b["id"] for b in blocks if b["type"] == "figure"] == ["FIG_E", "FIG_B", "FIG_G", "FIG_F"]
-    assert [b["id"] for b in blocks if b["type"] == "table"] == ["TAB_KHAN", "TAB_EPA"]
-    assert [b["number"] for b in blocks if b["type"] == "figure"] == [1, 2, 3, 4]
-    assert [b["number"] for b in blocks if b["type"] == "table"] == [1, 2]
+    assert [b["id"] for b in blocks if b["type"] == "figure"] == ["FIG_A", "FIG_F", "FIG_B", "FIG_G", "FIG_E", "FIG_C"]
+    assert [b["id"] for b in blocks if b["type"] == "table"] == ["TAB_PAIR", "TAB_DB", "TAB_PATHWAY", "TAB_KHAN", "TAB_EPA"]
+    assert [b["number"] for b in blocks if b["type"] == "figure"] == [1, 2, 3, 4, 5, 6]
+    assert [b["number"] for b in blocks if b["type"] == "table"] == [1, 2, 3, 4, 5]
     assert len({b["slot"] for b in blocks if "slot" in b}) == len([b for b in blocks if "slot" in b])
     for block in blocks:
         if block["type"] == "figure":

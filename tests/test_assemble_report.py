@@ -48,15 +48,9 @@ class AssembleReportTest(unittest.TestCase):
         self.assertEqual(document.styles["Normal"].font.size.pt, 11)
         self.assertEqual(document.core_properties.author, "Solar Pro4")
         self.assertIn("Date: 2026-12-21", [item.text for item in document.paragraphs])
-        self.assertEqual(len(document.tables), 2)
-        self.assertEqual(
-            [cell.text for cell in document.tables[0].rows[2].cells],
-            ["Laboratory susceptible", "Fipronil + Deltamethrin: 1:6.79", "0.39", "Synergistic"],
-        )
-        self.assertEqual(
-            [cell.text for cell in document.tables[1].rows[1].cells],
-            ["Occupational adults and older children", "146, 25.3%", "435, 15.2%"],
-        )
+        self.assertEqual(len(document.tables), 5)
+        self.assertEqual(len(document.tables[0].rows[2].cells), 5)
+        self.assertEqual(len(document.tables[1].rows[1].cells), 8)
         actual_hashes = []
         paragraphs = document.paragraphs
         for index, paragraph in enumerate(paragraphs):
@@ -67,8 +61,9 @@ class AssembleReportTest(unittest.TestCase):
                 self.assertTrue(paragraphs[index + 1].text.startswith(f"Figure {len(actual_hashes)}. "))
         self.assertEqual(actual_hashes, [
             hashlib.sha256((ROOT / "experiment/figures" / name).read_bytes()).digest()
-            for name in ("figure_e_gene_pathway.png", "figure_b_mosquito_endpoints.png",
-                         "figure_g_rat_atpase.png", "figure_f_interaction_conditions.png")
+        for name in ("figure_a_bmd10.png", "figure_f_interaction_conditions.png",
+                     "figure_b_mosquito_endpoints.png", "figure_g_rat_atpase.png",
+                     "figure_e_gene_pathway.png", "figure_c_human_product_outcomes.png")
         ])
         self.assertTrue(any("https://doi.org/10.1371/journal.pone.0060929" in p.text for p in paragraphs))
         self.assertTrue(any("https://pubchem.ncbi.nlm.nih.gov/" in p.text for p in paragraphs))

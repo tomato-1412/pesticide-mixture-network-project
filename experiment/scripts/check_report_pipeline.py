@@ -156,8 +156,8 @@ def main():
             checks["embedded_images"] = {"pass": False, "actual": "DOCX unreadable",
                                          "output": f"Recreate the DOCX; it could not be read: {error}"}
         else:
-            checks["embedded_images"] = {"pass": image_count >= 4, "actual": image_count,
-                                         "expected": "the four required analysis figures; content check verifies their source hashes"}
+            checks["embedded_images"] = {"pass": image_count >= 6, "actual": image_count,
+                                         "expected": "the six required analysis figures; structure check verifies their source hashes"}
     else:
         checks["embedded_images"] = {"pass": False, "actual": "DOCX missing"}
     if pdf_exists:

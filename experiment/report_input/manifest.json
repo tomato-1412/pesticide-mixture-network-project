@@ -40,7 +40,9 @@
     "F07I"
   ],
   "required_figure_ids": [
+    "FIG_A",
     "FIG_B",
+    "FIG_C",
     "FIG_E",
     "FIG_F",
     "FIG_G"
@@ -52,7 +54,7 @@
     "data/database/selected_outcome_evidence.csv": "49dfd4b2227073e20fe06f7c341448d3f14b4fb13ad1bd981c7e3b77f66856c8",
     "data/literature/hirano_2023_bmd10.csv": "83201e5dc1b5cec3695e090ce5a7b8405c6b9fc2d4c38ea5853e94365af4354c",
     "data/literature/hirano_2023_ci_classification.csv": "7686ff3053f1c76634dba5831a52bafd3195b63b813c442f298520cad274143f",
-    "data/literature/institutional_references.csv": "14e21fbcb50c132ec59de0277e12f6ae2efc5f291668d81fcae63bf32a1fc173",
+    "data/literature/institutional_references.csv": "48885e4eb473f22646ece55f3d2622d6eb6dee995e08f68ef3e1423c396f0836",
     "data/literature/kakko_2000_atpase_extract.csv": "63df79d1181d98273f677254b9510abc816150fab3cca6d2589dce4056056164",
     "data/literature/khan_2013_ratio_ci.csv": "24d8d56c48894019680d18504c99de3ae61375f44ecaee4bb87fa5625856b3df",
     "data/literature/norris_bloomquist_2021_original.pdf": "30303ce13b5472f10f6122ed1af7e7050fdea95adcdc48600ce828d306e3f846",
@@ -65,7 +67,6 @@
     "experiment/analysis/pbo_co_toxicity_recalculation.csv": "0d46d4446d408f534a363583185d78003689413d5d56cbd72ee840eb9342ff1e",
     "experiment/analysis/psychiatric_evidence_audit.md": "1b3038a35588e98d2a68da057f5693173df7450c03f212b4b137c23f0a859cbf",
     "experiment/analysis/reactome_gene_pathway_matrix.csv": "362e67803411fc954335d33769785769b3a888f7ec6055f3db41b7b9c20e44b6",
-    "experiment/analysis/report_gene_pathway_table.csv": "9ee65fd05d7da361735304fcd19a52d4597e27ac13335e633923e66e243192fd",
     "experiment/figures/figure_a_bmd10.png": "6c73095413331033296150ece538f4e8728fd5476457839078987495d0588833",
     "experiment/figures/figure_b_mosquito_endpoints.png": "ab2550bad0e69d79ef99c77104f3e1f58de5d9286b3f87adaed66c8115ed8977",
     "experiment/figures/figure_c_human_product_outcomes.png": "3ab328570dd1c43e58647a8c3e6dabe34cf6612c4771149cbb1ecedad95e562d",
@@ -76,7 +77,7 @@
     "experiment/figures/figure_h_class_pair_frequency.png": "1fda40f3c17814637a08add43cbb9f6e0eb6390f55e07dd2acd26e6a12e2c48a",
     "experiment/input/pyrethrins_pbo_primary_endpoints.csv": "20e23acbd4983076a13a67c559f830ed367d91c3edd855060b4d22d7a5e31969",
     "experiment/report_input/REVISION_NOTES.md": "591a32158ccbe271ca49728fb949f35181b1e1e866b9465571d8fde7a5802f39",
-    "experiment/report_input/report_layout.json": "ac949d6f325211e257a842a8d87c28c94c0ff8ad8dec393c6fb7b6bb770a190c"
+    "experiment/report_input/report_layout.json": "71dd27449a796ad207defef650070c02b62ba6bce9d41003cf732fd6e0057201"
   },
-  "note": "Indexes point to curated sources; Solar authors prose. The layout fixes four figures and two tables in one order; other prepared displays are research inputs only."
+  "note": "Indexes point to curated sources; Solar authors prose. The layout fixes six figures and five tables in one order; all required displays are assembled from local sources."
 }

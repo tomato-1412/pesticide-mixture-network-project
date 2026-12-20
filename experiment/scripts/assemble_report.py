@@ -122,7 +122,14 @@ def add_table(document, block):
     rows = table_rows(block)
     table = document.add_table(rows=len(rows), cols=len(rows[0]), style="Table Grid")
     table.autofit = False
-    widths = (32, 75, 16, 41) if len(rows[0]) == 4 else (88, 38, 38)
+    width_map = {
+        3: (88, 38, 38),
+        4: (32, 75, 16, 41),
+        5: (38, 38, 18, 20, 50),
+        6: (22, 22, 24, 28, 42, 52),
+        8: (25, 20, 18, 24, 24, 24, 30, 42),
+    }
+    widths = width_map.get(len(rows[0]), tuple(174 // len(rows[0]) for _ in rows[0]))
     for column, width in zip(table.columns, widths, strict=True):
         column.width = Mm(width)
     for index, (row, values) in enumerate(zip(table.rows, rows, strict=True)):
