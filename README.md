@@ -17,7 +17,7 @@ For report writing, start with [the manifest](experiment/report_input/manifest.j
 
 ## Reproduce and validate
 
-Python 3.14.7 was used with the pinned packages in [requirements-report.txt](experiment/requirements-report.txt). PDF rendering uses Microsoft Word 16 on Windows via `pywin32`. Run from the repository root:
+Python 3.14.7 was used with the pinned packages in [requirements-report.txt](experiment/requirements-report.txt). PDF rendering uses Microsoft Word on Windows or an installed LibreOffice on other systems. Run from the repository root:
 
 ```powershell
 python experiment/scripts/build_selection_screen.py

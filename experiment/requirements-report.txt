@@ -3,4 +3,4 @@ matplotlib==3.11.2
 openpyxl==3.1.5
 pypdf==7.1.1
 Pillow==13.0.0
-pywin32==312
+pywin32==312; sys_platform == "win32"

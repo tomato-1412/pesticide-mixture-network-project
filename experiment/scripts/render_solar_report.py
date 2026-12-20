@@ -12,6 +12,10 @@ import csv
 import hashlib
 import json
 import re
+import shutil
+import subprocess
+import sys
+import tempfile
 from datetime import date
 from pathlib import Path
 
@@ -33,6 +37,34 @@ MD_TABLE_SEPARATOR = re.compile(r"^\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?$"
 def rows(path):
     with (ROOT / path).open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
+
+
+def export_pdf(docx: Path, pdf: Path) -> None:
+    """Use Word on Windows or an installed LibreOffice elsewhere."""
+    if sys.platform == "win32":
+        import win32com.client
+        word = win32com.client.DispatchEx("Word.Application")
+        word.Visible = False
+        try:
+            opened = word.Documents.Open(str(docx.resolve()), ReadOnly=True)
+            try:
+                opened.ExportAsFixedFormat(str(pdf.resolve()), 17)
+            finally:
+                opened.Close(False)
+        finally:
+            word.Quit()
+        return
+    office = shutil.which("libreoffice") or shutil.which("soffice")
+    if office is None:
+        raise RuntimeError("PDF export requires Microsoft Word on Windows or LibreOffice on this system")
+    with tempfile.TemporaryDirectory(prefix="solar_pdf_") as directory:
+        result = subprocess.run([office, "--headless", "--convert-to", "pdf:writer_pdf_Export",
+                                 "--outdir", directory, str(docx.resolve())],
+                                capture_output=True, text=True, timeout=120)
+        generated = Path(directory) / f"{docx.stem}.pdf"
+        if result.returncode or not generated.is_file():
+            raise RuntimeError(f"LibreOffice PDF export failed: {result.stdout} {result.stderr}")
+        shutil.copy2(generated, pdf)
 
 
 def render(source: Path, output: Path, pdf: Path | None, smoke_test=False):
@@ -228,17 +260,7 @@ def render(source: Path, output: Path, pdf: Path | None, smoke_test=False):
     doc.save(output)
     count = None
     if pdf:
-        import win32com.client
-        word = win32com.client.DispatchEx("Word.Application")
-        word.Visible = False
-        try:
-            opened = word.Documents.Open(str(output.resolve()), ReadOnly=True)
-            try:
-                opened.ExportAsFixedFormat(str(pdf.resolve()), 17)
-            finally:
-                opened.Close(False)
-        finally:
-            word.Quit()
+        export_pdf(output, pdf)
         count = len(PdfReader(str(pdf), strict=False).pages)
         if count > 20:
             raise RuntimeError(f"Rendered PDF has {count} pages (limit 20): {pdf}")
