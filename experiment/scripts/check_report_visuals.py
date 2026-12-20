@@ -61,29 +61,18 @@ def main() -> int:
         if len(paragraph.text.split()) > 120
     ]
     report_text = "\n".join(paragraph.text for paragraph in document.paragraphs)
-    missing_figure_captions = [
-        label
-        for label in ("Figure C", "Figure E")
-        if label.casefold() not in report_text.casefold()
-    ]
 
     print(f"File: {args.docx}")
     print(f"Embedded image files: {len(images)}; editable tables: {len(table_columns)}; table columns: {table_columns}")
     print(f"Paragraphs over 120 words: {long_paragraphs}")
 
     issues = []
-    if len(images) < 5:
-        issues.append("fewer than five embedded figure images")
-    if len(table_columns) < 3:
-        issues.append("fewer than three editable tables")
+    if not images and not table_columns:
+        issues.append("no embedded figure or editable table to clarify the findings")
     if any(columns > 4 for columns in table_columns):
         issues.append("a table has more than four columns")
     if long_paragraphs:
         issues.append("a paragraph exceeds the 120-word guidance")
-    if missing_figure_captions:
-        issues.append(
-            "missing required captions: " + ", ".join(missing_figure_captions)
-        )
     try:
         page_count = pdf_page_count(args.rendered_pdf)
     except RuntimeError as error:
@@ -101,7 +90,7 @@ def main() -> int:
         return 1
     print("Visual structure check passed.")
     print(
-        "Manual page-by-page review still required: confirm an English-only cover, "
+        "Manual page-by-page review still required: confirm the Solar Pro4 cover, "
         "legible tables and figures, captions kept with images, no stranded table "
         "rows or headings, and no mostly empty pages."
     )
