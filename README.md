@@ -38,6 +38,9 @@ These checks inspect existing data or Solar's completed DOCX/PDF; they do not wr
 ```powershell
 python experiment/scripts/check_data_integrity.py
 python experiment/scripts/check_report_input.py
+python experiment/scripts/check_report_pipeline.py report/selected_mixture_decision_report.docx report/selected_mixture_decision_report.pdf --docx-only
+# Export the PDF only after the DOCX preflight passes, then run the full check:
+powershell -NoProfile -ExecutionPolicy Bypass -File experiment/scripts/export_report_pdf.ps1 -Document report/selected_mixture_decision_report.docx -Output report/selected_mixture_decision_report.pdf
 python experiment/scripts/check_report_pipeline.py report/selected_mixture_decision_report.docx report/selected_mixture_decision_report.pdf
 ```
 

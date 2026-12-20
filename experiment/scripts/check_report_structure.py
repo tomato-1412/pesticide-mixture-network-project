@@ -134,7 +134,7 @@ def check_pdf(path, layout):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("docx")
-    parser.add_argument("pdf")
+    parser.add_argument("pdf", nargs="?", help="Rendered PDF; omit for DOCX-only preflight")
     args = parser.parse_args()
     layout = load_layout()
     problems = []
@@ -142,10 +142,11 @@ def main():
         problems.extend(check_docx(args.docx, layout))
     except (BadZipFile, OSError, ValueError) as error:
         problems.append(f"DOCX structure could not be read: {error}")
-    try:
-        problems.extend(check_pdf(args.pdf, layout))
-    except (PdfReadError, OSError, ValueError) as error:
-        problems.append(f"PDF structure could not be read: {error}")
+    if args.pdf:
+        try:
+            problems.extend(check_pdf(args.pdf, layout))
+        except (PdfReadError, OSError, ValueError) as error:
+            problems.append(f"PDF structure could not be read: {error}")
     for problem in problems:
         print("FAIL:", problem)
     if problems:

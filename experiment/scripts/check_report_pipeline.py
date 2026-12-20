@@ -104,6 +104,7 @@ def main():
     parser.add_argument("pdf", type=Path)
     parser.add_argument("--qa", type=Path, help="Output JSON; defaults beside DOCX")
     parser.add_argument("--review", type=Path, help="Rubric review JSON; defaults beside DOCX")
+    parser.add_argument("--docx-only", action="store_true", help="Run the preflight checks before PDF export")
     args = parser.parse_args()
     qa_path = args.qa or args.docx.with_suffix(".validation.json")
     review_path = args.review or args.docx.with_suffix(".review.json")
@@ -140,6 +141,14 @@ def main():
         "visual": [sys.executable, str(ROOT / "experiment/scripts/check_report_visuals.py"), str(args.docx), "--rendered-pdf", str(args.pdf)],
         "structure": [sys.executable, str(ROOT / "experiment/scripts/check_report_structure.py"), str(args.docx), str(args.pdf)],
     }
+    if args.docx_only:
+        checks = {"docx_location": {"pass": docx_exists, "output": "DOCX is missing" if not docx_exists else ""}}
+        commands = {
+            "revision": commands["revision"],
+            "input": commands["input"],
+            "content": commands["content"],
+            "structure": [sys.executable, str(ROOT / "experiment/scripts/check_report_structure.py"), str(args.docx)],
+        }
     for label, command in commands.items():
         if (label in {"revision", "content"} and not docx_exists) or (label in {"visual", "structure"} and not (docx_exists and pdf_exists)):
             checks[label] = {"pass": False, "exit_code": None, "command": command,
@@ -148,7 +157,7 @@ def main():
         result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace")
         checks[label] = {"pass": result.returncode == 0, "exit_code": result.returncode,
                          "command": command, "output": (result.stdout + result.stderr).strip()}
-    if docx_exists:
+    if docx_exists and not args.docx_only:
         try:
             with ZipFile(args.docx) as archive:
                 image_count = sum(name.startswith("word/media/") and name.lower().endswith((".png", ".jpg", ".jpeg")) for name in archive.namelist())
@@ -158,9 +167,9 @@ def main():
         else:
             checks["embedded_images"] = {"pass": image_count >= 6, "actual": image_count,
                                          "expected": "the six required analysis figures; structure check verifies their source hashes"}
-    else:
+    elif not args.docx_only:
         checks["embedded_images"] = {"pass": False, "actual": "DOCX missing"}
-    if pdf_exists:
+    if pdf_exists and not args.docx_only:
         try:
             pages = len(PdfReader(str(args.pdf), strict=False).pages)
         except (PdfReadError, OSError, ValueError) as error:
@@ -168,14 +177,14 @@ def main():
                                     "output": f"Export the PDF again; it could not be read: {error}"}
         else:
             checks["page_limit"] = {"pass": pages <= 20, "actual": pages, "maximum": 20}
-    else:
+    elif not args.docx_only:
         checks["page_limit"] = {"pass": False, "actual": "PDF missing"}
     auto_pass = all(v["pass"] for v in checks.values())
     docx_hash = sha(args.docx) if docx_exists else None
     pdf_hash = sha(args.pdf) if pdf_exists else None
     review_pass, review_problems = (
         check_review(review_path, docx_hash, pdf_hash, args.docx)
-        if auto_pass else (False, ["Fix all automated failures, export PDF again, then complete rubric review"])
+        if auto_pass and not args.docx_only else (auto_pass if args.docx_only else False, [] if args.docx_only else ["Fix all automated failures, export PDF again, then complete rubric review"])
     )
     overall = "PASS" if auto_pass and review_pass else ("REVIEW_REQUIRED" if auto_pass else "FAIL")
     result = {"schema_version": "1.2", "docx": str(args.docx.resolve()),

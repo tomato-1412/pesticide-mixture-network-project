@@ -14,6 +14,7 @@ Run from the repository root. If correcting an earlier local assembly, pass `--o
 
 ```powershell
 python experiment/scripts/assemble_report.py --prose report/solar_prose.json --output report/selected_mixture_decision_report.docx
+python experiment/scripts/check_report_pipeline.py report/selected_mixture_decision_report.docx report/selected_mixture_decision_report.pdf --docx-only
 powershell -NoProfile -ExecutionPolicy Bypass -File experiment/scripts/export_report_pdf.ps1 -Document report/selected_mixture_decision_report.docx -Output report/selected_mixture_decision_report.pdf
 python experiment/scripts/check_report_pipeline.py report/selected_mixture_decision_report.docx report/selected_mixture_decision_report.pdf
 ```
