@@ -59,11 +59,11 @@
     "data/literature/khan_2013_ratio_ci.csv": "24d8d56c48894019680d18504c99de3ae61375f44ecaee4bb87fa5625856b3df",
     "data/literature/norris_bloomquist_2021_original.pdf": "30303ce13b5472f10f6122ed1af7e7050fdea95adcdc48600ce828d306e3f846",
     "data/literature/verified_references.csv": "f5c2fceb039eb89abbf920162132951736a2c6adb869b18e9577bd052b7a6664",
-    "data/source/class_pesticide_ingredients.xlsx": "95fd098c1acdb7267dc0c59539a33830ce6a15ace2f8f0aa945c8e70c1d30d79",
+    "data/source/class_pesticide_ingredients.xlsx": "2cb75e83ec62729adbd3b9d3de9648bb62c5c11bf026f201e4d859888e5b55b9",
     "experiment/analysis/cross_database_link_map.csv": "f441b9d7847409aa643854a8ed209f64002609b1bbfa02dba25e6b5de18bb522",
     "experiment/analysis/epa_reconciliation.md": "a93290decc59add964f87d05f4c0caeed04447b5ecfc9e628bf119bdcbf5eaa9",
     "experiment/analysis/epa_subgroup_analysis.csv": "c1b55afcabd434cec3bf7834bda3947ad2ca9692796a5f423cb8622422b9a74f",
-    "experiment/analysis/pair_network_summary.csv": "b5d410301a2888a0df3d9c319ec13c4456b447d0eeb4ee489750728d34d64456",
+    "experiment/analysis/pair_network_summary.csv": "ecfd83a9b849c73ffbd750b4663e8e1c9e0d6025539bfb5babaa5515d3fd495d",
     "experiment/analysis/pbo_co_toxicity_recalculation.csv": "0d46d4446d408f534a363583185d78003689413d5d56cbd72ee840eb9342ff1e",
     "experiment/analysis/psychiatric_evidence_audit.md": "1b3038a35588e98d2a68da057f5693173df7450c03f212b4b137c23f0a859cbf",
     "experiment/analysis/reactome_gene_pathway_matrix.csv": "362e67803411fc954335d33769785769b3a888f7ec6055f3db41b7b9c20e44b6",
@@ -74,10 +74,10 @@
     "experiment/figures/figure_e_gene_pathway.png": "c0013a5fba1a6f7a642cd1b1c920a073faac941dddaa7d7e6bb7c1d68e8673ee",
     "experiment/figures/figure_f_interaction_conditions.png": "1625b1fd6032937bc920bcbfed6d4ea3f776f3cac572fd07049cde60faeb287a",
     "experiment/figures/figure_g_rat_atpase.png": "26523cc0ce0e5845cd303e9e98e6e7edac9db27f95503112875e62f7b2fd8782",
-    "experiment/figures/figure_h_class_pair_frequency.png": "1fda40f3c17814637a08add43cbb9f6e0eb6390f55e07dd2acd26e6a12e2c48a",
+    "experiment/figures/figure_h_class_pair_frequency.png": "a21bdbfcb5d8f917a28d2b32e45b9ae53b1122288d337214a99645dff4ea9a39",
     "experiment/input/pyrethrins_pbo_primary_endpoints.csv": "20e23acbd4983076a13a67c559f830ed367d91c3edd855060b4d22d7a5e31969",
     "experiment/report_input/REVISION_NOTES.md": "95dab6ac704708a529eaefa848298af389e39171e580c0a68811d573b2f4a247",
-    "experiment/report_input/report_layout.json": "71dd27449a796ad207defef650070c02b62ba6bce9d41003cf732fd6e0057201"
+    "experiment/report_input/report_layout.json": "0218fa9d7ad0900770cc2034a5e35d1cb6c1105f3f786f7dae66f3ffbdcdf3fd"
   },
   "note": "Indexes point to curated sources; Solar authors prose. The layout fixes six figures and five tables in one order; all required displays are assembled from local sources."
 }

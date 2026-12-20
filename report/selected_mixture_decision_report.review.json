@@ -1,0 +1,35 @@
+{
+  "docx_sha256": "36820d18bfe372c514d1627e52731126e51f0a534b6368ec7f1396c2054a9dd8",
+  "pdf_sha256": "7ec001dab4101ca63f2a9bd45e9c163dd74a0bc5236a0d991a1b11b5e6c73e15",
+  "rendered_pages_inspected": true,
+  "source_claims_checked": true,
+  "source_claims_evidence": "Verified: Hirano 2023 CI <1 and BMD10 values (0.41/0.38 vs 0.47 \u00b5M with 0.35-3.10 interval); Khan 2013 ratio-dependent CI (3.88/0.39 susceptible, 1.11/0.38 field); Norris 2021 co-toxicity factors (-81.3, +71.2, -68.3, +8.3) and LD50 (1.53 to 0.30); Kakko 2000 ATPase (~85% vs 40-50%); EPA 2004 subgroup rates (25.3/15.2, 13.5/13.0, 5.93/4.56) with denominator conflicts noted; Mohamed 2004 seizures (2/7). All claims match source records.",
+  "pdf_exported_from_final_docx": true,
+  "rubric": {
+    "database_diversity": {
+      "question": "Distinct, useful records from multiple databases are explained and attributed.",
+      "pass": true,
+      "evidence": "PubChem (CID identities), ChEMBL (fipronil 33 nM GABA-A EBOB, PBO 501.2 nM CYP3A4 screen), UniProt (SCN1A/P35498, SCN8A/Q9UQD0, GABRA1/P14867, GABRB3/P28472), Reactome/QuickGO (pathway annotations) each have distinct roles. Cross-database link map (Table 2) shows exact identity joins, qualified assay records, and class-level context."
+    },
+    "database_connections": {
+      "question": "A concrete identity-to-assay/target-to-context-to-outcome link is shown; inferred links are labelled.",
+      "pass": true,
+      "evidence": "Concrete example: Fipronil CID 3352 \u2192 CHEMBL101326 \u2192 CHEMBL3073011 (33 nM IC50 GABA-A EBOB binding) \u2192 GABRA1/GABRB3 (P14867/P28472) \u2192 Reactome pathway annotations. Inferred links (NaV+GABA-A combination hypothesis, CYP450 inhibition mechanism) are explicitly labelled as hypotheses, not measured pair effects. FIG_E shows dashed hypothesis links."
+    },
+    "analysis_visualization": {
+      "question": "Measured effects are compared with readable, cited displays embedded near their explanation.",
+      "pass": true,
+      "evidence": "Six required figures embedded: FIG_A (BMD10 with intervals), FIG_F (Khan CI and Norris co-toxicity factors), FIG_B (mosquito endpoints with SE), FIG_G (rat ATPase), FIG_E (gene/GO context with dashed hypotheses), FIG_C (EPA subgroup comparisons). Five tables: TAB_PAIR, TAB_DB, TAB_PATHWAY, TAB_KHAN, TAB_EPA. Each figure-caption pair on one page; captions match displayed content."
+    },
+    "skill_reproducibility": {
+      "question": "Solar used current repository inputs and pivotal claims agree with source records.",
+      "pass": true,
+      "evidence": "Report assembled from current manifest.json, report_layout.json, findings.csv, and verified source files. All pivotal numeric claims (BMD10, CI, co-toxicity factors, LD50, ATPase, EPA rates) verified against original source records. Source_SHA256 hashes updated for modified inputs. Fixed layout with 7 sections, 6 figures, 5 tables followed."
+    },
+    "additional_interpretation": {
+      "question": "Relevant added literature or public data informs the health question without overclaiming human effects.",
+      "pass": true,
+      "evidence": "Added literature (Su 2025, Wang 2024, Gao 2026, Li 2023, Horiuchi 2004, Hodges 2014) informs neural mechanisms and human context without claiming human mixture diagnosis. Human evidence explicitly bounded: Mohamed 2004 case series (fipronil-only, not mixture), EPA unadjusted comparisons with denominator conflicts, Li 2023 OR 1.28 (95% CI 1.00-1.63) not significant, genetic associations not chemical-induced. Conclusion states mixture effects are possible, not demonstrated in humans."
+    }
+  }
+}

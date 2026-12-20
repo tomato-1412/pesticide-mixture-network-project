@@ -18,7 +18,7 @@
     {"type":"section","level":2,"heading":"B. Pyrethrins + Piperonyl Butoxide (PBO)","slot":"result_b"},
     {"type":"figure","id":"FIG_B","number":3,"path":"experiment/figures/figure_b_mosquito_endpoints.png","caption":"Figure 3. Norris 2021 Aedes aegypti 1-hour knockdown and 24-hour mortality after pyrethrins, PBO or their mixture; bars are reported means with SE from the fixed-dose screen. LD50 was measured separately."},
     {"type":"section","level":2,"heading":"C. Neural, Human, and Individual-Difference Context","slot":"result_context"},
-    {"type":"figure","id":"FIG_G","number":4,"path":"experiment/figures/figure_g_rat_atpase.png","caption":"Figure 4. Kakko 2000 total ATPase inhibition in rat cerebral synaptosomes after pyrethrin, PBO or their mixture; reported ranges are not confidence intervals or a human outcome."},
+    {"type":"figure","id":"FIG_G","number":4,"path":"experiment/figures/figure_g_rat_atpase.png","caption":"Figure 4. Kakko 2000 total ATPase inhibition in rat cerebral synaptosomes after pyrethrin or pyrethrin with a CYP450 inhibitor; reported ranges are not confidence intervals or a human outcome."},
     {"type":"prose","slot":"interaction_context"},
     {"type":"figure","id":"FIG_E","number":5,"path":"experiment/figures/figure_e_gene_pathway.png","caption":"Figure 5. NaV and GABA-A gene and GO context for line A. Dashed links are hypotheses connecting separate assay, cell and human observations, not measured pair-specific pathway changes."},
     {"type":"figure","id":"FIG_C","number":6,"path":"experiment/figures/figure_c_human_product_outcomes.png","caption":"Figure 6. EPA source-labelled subgroup and symptom comparisons. Product-group denominator conflicts prevent pooled rates or causal-risk interpretation."},
