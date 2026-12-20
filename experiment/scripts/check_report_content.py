@@ -6,6 +6,8 @@ This is a reading aid, not an automatic scientific-validity certificate.
 from __future__ import annotations
 
 import csv
+import hashlib
+import json
 import re
 import sys
 from pathlib import Path
@@ -64,8 +66,15 @@ def main() -> int:
     with ZipFile(path) as archive:
         images = [name for name in archive.namelist() if name.startswith("word/media/")
                   and name.lower().endswith((".png", ".jpg", ".jpeg"))]
+        embedded_hashes = {hashlib.sha256(archive.read(name)).hexdigest() for name in images}
     if not images:
         failures.append("No analysis image is embedded in the DOCX; a figure list is not a figure")
+    manifest = json.loads((ROOT / "experiment/report_input/manifest.json").read_text(encoding="utf-8"))
+    with (ROOT / manifest["figures"]).open(encoding="utf-8-sig", newline="") as stream:
+        figure_paths = {row["figure_id"]: ROOT / row["path"] for row in csv.DictReader(stream)}
+    for figure_id in manifest["required_figure_ids"]:
+        if hashlib.sha256(figure_paths[figure_id].read_bytes()).hexdigest() not in embedded_hashes:
+            failures.append(f"Required {figure_id} image is absent from DOCX; embed the prepared PNG itself")
 
     # These checks protect the study's actual comparison, without forcing
     # every database audit, gene, reference, or prepared image into the report.
@@ -102,14 +111,18 @@ def main() -> int:
                            for row in csv.DictReader(stream)}
     for table in doc.tables:
         headers = [cell.text.strip().lower() for cell in table.rows[0].cells]
-        if "ci" not in headers or "interpretation" not in headers:
+        ci_headers = [i for i, value in enumerate(headers) if value == "ci" or value.startswith("ci ")]
+        if not ci_headers or "interpretation" not in headers:
             continue
-        ci_col, label_col = headers.index("ci"), headers.index("interpretation")
+        ci_col, label_col = ci_headers[0], headers.index("interpretation")
         for row in table.rows[1:]:
             match = re.search(r"\d+(?:\.\d+)?", row.cells[ci_col].text)
-            if not match or match.group() not in khan_categories:
+            if not match:
                 continue
             value = match.group()
+            if value not in khan_categories:
+                failures.append(f"CI {value} is absent from the selected Khan source table; verify its source or remove it")
+                continue
             label = row.cells[label_col].text.strip()
             stated = re.match(r"(?i)synerg|antagon", label)
             if stated and (stated.group().lower().startswith("synerg") != khan_categories[value].startswith("synerg")):

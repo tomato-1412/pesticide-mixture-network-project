@@ -135,9 +135,9 @@ def main():
         "revision_notes": "experiment/report_input/REVISION_NOTES.md",
         "required_question_ids": ["selection", "database_link", "mixture_effect", "neural_bridge", "human_context", "individual_difference"],
         "priority_finding_ids": [r["finding_id"] for r in results if r["priority"] == "core"],
-        "recommended_figure_ids": ["FIG_B", "FIG_E", "FIG_F", "FIG_G"],
+        "required_figure_ids": ["FIG_B", "FIG_E", "FIG_F", "FIG_G"],
         "source_sha256": {p: sha(p) for p in source_paths},
-        "note": "Indexes point to curated sources; Solar selects and explains results. Figures are recommendations, not prewritten report prose."
+        "note": "Indexes point to curated sources; Solar selects and explains results. Four listed figures are required; the others are optional. Figures are not prewritten report prose."
     }
     (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Built report input: {len(results)} findings, {len(figures)} figures, {len(tables)} table options")

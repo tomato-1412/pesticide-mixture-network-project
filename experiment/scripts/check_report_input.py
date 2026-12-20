@@ -38,7 +38,7 @@ def check():
     assert len(fids) == len(findings) and len(image_ids) == len(figures) and len(table_ids) == len(tables)
     assert set(manifest["priority_finding_ids"]) == {r["finding_id"] for r in findings if r["priority"] == "core"}
     assert set(manifest["required_question_ids"]) <= {r["question_id"] for r in findings}
-    assert set(manifest["recommended_figure_ids"]) <= image_ids
+    assert set(manifest["required_figure_ids"]) <= image_ids
     dois = {r["doi"].lower() for r in references}
     assert {r["source_id"] for r in institutions} >= {"EPA_2004", "PUBCHEM", "CHEMBL", "UNIPROT", "REACTOME"}
     assert all(r["organization"] and r["title"] and r["year"] and r["url"].startswith("https://") for r in institutions)

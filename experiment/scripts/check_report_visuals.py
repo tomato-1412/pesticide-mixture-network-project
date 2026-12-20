@@ -12,23 +12,16 @@ from docx import Document
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PAGE_LIMIT = 20
+MIN_PDF_FIGURES = 4
 HANGUL = re.compile(r"[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7FF]")
 
 
-def pdf_page_count(path: Path) -> int:
-    """Read the rendered page count using an installed PDF library."""
-    try:
-        from pypdf import PdfReader
-    except ImportError:
-        try:
-            import fitz
-        except ImportError as error:
-            raise RuntimeError(
-                "Install pypdf or PyMuPDF to inspect rendered PDF pages."
-            ) from error
-        with fitz.open(path) as document:
-            return len(document)
-    return len(PdfReader(str(path), strict=False).pages)
+def pdf_pages(path: Path):
+    """Read rendered pages and count image XObjects on each page."""
+    from pypdf import PdfReader
+
+    pages = PdfReader(str(path), strict=False).pages
+    return [(page.extract_text() or "", len(page.images)) for page in pages]
 
 
 def main() -> int:
@@ -80,18 +73,22 @@ def main() -> int:
     if long_paragraphs:
         suggestions.append("inspect paragraphs over 120 words for readability")
     try:
-        page_count = pdf_page_count(args.rendered_pdf)
-    except RuntimeError as error:
+        pdf_data = pdf_pages(args.rendered_pdf)
+    except Exception as error:
         issues.append(str(error))
         page_count = 0
     else:
+        page_count = len(pdf_data)
         print(f"Rendered PDF pages: {page_count} (maximum {PAGE_LIMIT})")
+        pdf_image_count = sum(count for _, count in pdf_data)
+        print(f"Rendered PDF image objects: {pdf_image_count}")
+        if pdf_image_count < MIN_PDF_FIGURES:
+            issues.append(f"rendered PDF has {pdf_image_count} image objects; at least {MIN_PDF_FIGURES} required analysis figures must appear after export")
         if page_count > PAGE_LIMIT:
             issues.append(
                 f"rendered PDF has {page_count} pages; maximum is {PAGE_LIMIT}"
             )
-        from pypdf import PdfReader
-        pdf_text = [(page.extract_text() or "") for page in PdfReader(str(args.rendered_pdf), strict=False).pages]
+        pdf_text = [value for value, _ in pdf_data]
         korean_pages = [str(i + 1) for i, value in enumerate(pdf_text) if HANGUL.search(value)]
         if korean_pages:
             issues.append("Korean text found in rendered PDF page(s): " + ", ".join(korean_pages))

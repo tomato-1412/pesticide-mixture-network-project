@@ -1,5 +1,9 @@
 # Final revision priorities (2026-12-21)
 
+## Current 10-page draft: repair by source, not by paraphrasing
+
+The supplied DOCX and PDF each contain **zero figures**. The DOCX has eight tables, so the missing figures began during authoring. Rebuild the report from verified source rows and insert a relevant prepared PNG into Results before writing the surrounding explanation; include all four required core figures FIG_B/E/F/G and confirm them in the exported PDF. The same draft confuses study models and contains untraceable references: Kakko 2000 is rat synaptosome pyrethrin + PBO ATPase, Hirano 2023 is mouse Neuro-2a cell viability BMD10, Khan 2013 is housefly mortality. Do not use invented EPA 10/40/50/90 categories, NOAC expansion, or purported human GABA findings attributed to Kakko. Compare each retained reference's authors, title, journal and identifier with `verified_references.csv` or the institutional ledger; omit unsupported citations. Replace unsupported claims within the existing concise structure rather than adding a correction chapter.
+
 ## Follow-up: the 17-page Solar report and its self-checklist
 
 The separate `review_checklist.pdf` claims 58/58 PASS, but the supplied 17-page report has a missing Figure 1 image, reverses Su's current comparison, and implies that all seven Mohamed poisoning patients seized. A self-written checklist is not evidence that the report passed the repository pipeline. Revise the existing report and export a new PDF; keep the hard 20-page limit and avoid expanding the study.

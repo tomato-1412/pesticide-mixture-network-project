@@ -2,6 +2,8 @@
 
 Solar Pro4 writes and revises the **English** final report. Draft the title, body, tables and captions in English from the start; do not reuse Korean text from a previous draft. Start from `experiment/report_input/manifest.json` and verify important claims in the linked source files. The DOCX outside this repository is a failed draft, not report input.
 
+For the first draft, embed a relevant prepared PNG in Results before finishing the prose. Include all four distinct core figures FIG_B, FIG_E, FIG_F and FIG_G in the finished DOCX and verify they appear in its PDF; the other four are optional to control length. Check the PDF itself after export; the DOCX image count alone cannot prove that the reader sees the figures. Use only traceable references with correct authors, title, study model and DOI, PMID or official URL. If a passage calls Kakko a fipronil/human GABA study, Hirano a mosquito study, or Khan a neural-cell study, repair it against the source before continuing. Do not invent EPA class numbers or use report-writing instructions as report prose.
+
 Use a question-led title: **“How Do Selected Insecticide Mixtures Alter Measured Toxicity and What Neural Health Effects Are Plausible?”** Do not use the project name as the title.
 
 ## Keep the report focused

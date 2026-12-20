@@ -35,6 +35,22 @@ def check(path):
         failures.append("Mohamed 2004 observed seizures in two of seven prospective patients")
     if re.search(r"\bphenypyrazole\b", text, re.I):
         failures.append("Chemical class typo: phenylpyrazole")
+    source_confusions = (
+        (r"\bKakko\b.{0,100}\b(?:fipronil|human GABA|insect ATPase)\b", "Kakko 2000 studied pyrethrin + PBO inhibition of rat synaptosome ATPase, not fipronil or human GABA receptors"),
+        (r"\bHirano\b.{0,100}\b(?:mosquito|EPA/NOAC)\b", "Hirano 2023 BMD10 is a mouse Neuro-2a cell-viability endpoint, not a mosquito or EPA-class endpoint"),
+        (r"\b(?:EPA\s+(?:10|40|50|90)|NOAC|neurogenerative)\b", "Unsupported EPA/NOAC classification or invented endpoint; verify the exact source before using it"),
+        (r"\b(?:Norvatis-German|Kim_2013_ratio_ci|Kato 2000)\b", "Unverified or wrong source name; use the repository's verified reference and source ledgers"),
+    )
+    for pattern, message in source_confusions:
+        if re.search(pattern, text, re.I | re.S):
+            failures.append(message)
+    # A numbered reference without a traceable identifier cannot be reconciled
+    # with the verified paper and institutional reference ledgers.
+    references = re.search(r"(?:^|\n)\s*(?:\d+[.]\s*)?References\s*\n(?P<entries>.*)", text, re.I | re.S)
+    if references:
+        for line in references.group("entries").splitlines():
+            if re.match(r"^\s*\d+[.]\s+", line) and not re.search(r"(?:10\.\d{4,9}/\S+|https?://\S+|PMID\s*:?\s*\d+)", line, re.I):
+                failures.append("Reference lacks DOI, PMID or official source URL: " + line[:85])
     for table in doc.tables:
         for row in table.rows:
             value = " | ".join(c.text for c in row.cells)
