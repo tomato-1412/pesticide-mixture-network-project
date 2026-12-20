@@ -15,7 +15,7 @@ The researcher selected two lines: **deltamethrin or permethrin + fipronil** (li
 
 The [course criteria](skill/ASSIGNMENT_CRITERIA.md) require Solar Pro4 to read the skill and the data/experiment materials when writing the final report. **Solar Pro4 alone authors or revises the report. The cover credits “Author: Solar Pro4,”** the model that actually writes it. Earlier generated reports are outputs to replace, not sources.
 
-For report writing, follow [SKILL.md](skill/SKILL.md), the [final handoff](skill/SOLAR_REPORT_HANDOFF.md), and the [format guide](skill/REPORT_FORMAT.md). Select evidence through the [manifest](experiment/report_input/manifest.json); its [usage guide](experiment/report_input/README.md) and [figure gallery](skill/FIGURE_GALLERY.md) locate the sources and prepared displays. The [layout contract](experiment/report_input/report_layout.json) fixes seven body sections, Results A/B/C, four figures and two tables. Solar invokes the assembler with its own prose; earlier reports remain outputs, not inputs.
+For report writing, follow [SKILL.md](skill/SKILL.md), the [final handoff](skill/SOLAR_REPORT_HANDOFF.md), and the [format guide](skill/REPORT_FORMAT.md). Select evidence through the [manifest](experiment/report_input/manifest.json); its [usage guide](experiment/report_input/README.md) and [figure gallery](skill/FIGURE_GALLERY.md) locate the sources and prepared displays. The [layout contract](experiment/report_input/report_layout.json) fixes seven body sections, Results A/B/C, six required figures and five required tables. Solar invokes the assembler with its own prose; earlier reports remain outputs, not inputs.
 
 ## Reproduce inputs (optional)
 
