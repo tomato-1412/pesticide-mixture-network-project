@@ -2,6 +2,8 @@
 
 Use this structure as the default for the English DOCX. Adjust heading wording or the space given to a section when that improves the scientific explanation; keep the sequence of question, data, measured results, interpretation and conclusion.
 
+Set the DOCX **Normal style to Batang (바탕), 11 pt** before writing. Apply Batang to visible headings, tables, captions, headers and footers as well; adjust size and weight for hierarchy. Inspect the exported PDF to confirm the intended font rendered correctly. The report language remains English.
+
 1. **Title page:** use the research question as the title: **“How Do Selected Insecticide Mixtures Alter Measured Toxicity and What Neural Health Effects Are Plausible?”** A shorter title is acceptable only if it still names mixture effects and the plausible neural-health question. Do not title the report with the repository or project name. Add Author: Solar Pro4 and the actual date in YYYY-MM-DD format. Insert an explicit page break and start the body on the next page.
 2. **Executive summary:** one short paragraph stating the selected pairs, the most important measured difference, and the bounded health implication. Do not repeat the conclusion word for word.
 3. **Research question and pair selection:** explain why each pair was chosen and distinguish workbook co-listing from measured exposure.

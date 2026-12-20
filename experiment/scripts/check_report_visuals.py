@@ -54,6 +54,7 @@ def main() -> int:
         parser.error(f"Rendered PDF not found: {args.rendered_pdf}")
 
     document = Document(args.docx)
+    normal_font = document.styles["Normal"].font.name
     with ZipFile(args.docx) as archive:
         images = [name for name in archive.namelist() if name.startswith("word/media/") and name.lower().endswith((".png", ".jpg", ".jpeg"))]
     table_columns = [len(table.columns) for table in document.tables]
@@ -72,6 +73,8 @@ def main() -> int:
     suggestions = []
     if not images:
         issues.append("no embedded analysis figure")
+    if not normal_font or normal_font.casefold() != "batang":
+        issues.append(f"Normal style font is {normal_font or 'unset'}; set it to Batang")
     if any(columns > 4 for columns in table_columns):
         suggestions.append("inspect tables wider than four columns for readability")
     if long_paragraphs:

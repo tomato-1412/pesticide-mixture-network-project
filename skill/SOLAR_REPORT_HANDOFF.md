@@ -24,6 +24,8 @@ The report needs both selected research lines: deltamethrin or permethrin with f
 
 Create `report/selected_mixture_decision_report.docx` **inside this repository** and export `report/selected_mixture_decision_report.pdf` from its final revision. Use a separate English cover with `Author: Solar Pro4` and the actual date. All visible report text, including tables and captions, must be English. The outside draft failed this requirement and embedded no analysis figures.
 
+Set the Word Normal style and all visible text to **Batang (바탕)**; check the rendered PDF font visually.
+
 Run from the repository root:
 
 These are checks after authoring, not a request for the user to start another task. Solar runs them and performs the corrections itself. If the environment cannot execute Python, still create the DOCX and PDF with available document tools, inspect their pages against the same criteria, and state that automated validation could not run. Never claim a pipeline PASS that was not obtained.
