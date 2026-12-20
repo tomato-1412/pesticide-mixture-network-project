@@ -1,35 +1,38 @@
 {
-  "docx_sha256": "4b35858c82c1e98a96bb47192f819ce1b9ffd7bda440ada9d25d1199dc9f0f90",
-  "pdf_sha256": "80aecc7fc333aa609a2e0b9a313c9196c700b71c2b5409286516febe62db28f0",
+  "docx_sha256": "c099183d972109d6dc680fbee40e7c9d28685579bac929c2902013a2bd5c8bcb",
+  "pdf_sha256": "028a352d5256583e36f9d3400a69788ba8c0741ecdacae659c1e658ec310de12",
   "rendered_pages_inspected": true,
   "source_claims_checked": true,
-  "source_claims_evidence": "Verified: Hirano 2023 CI <1 and BMD10 values (0.41/0.38 vs 0.47 \u00b5M with 0.35-3.10 interval); Khan 2013 ratio-dependent CI (3.88/0.39 susceptible, 1.11/0.38 field); Norris 2021 co-toxicity factors (-81.3, +71.2, -68.3, +8.3) and LD50 (1.53 to 0.30); Kakko 2000 ATPase (~85% vs 40-50%); EPA 2004 subgroup rates (25.3/15.2, 13.5/13.0, 5.93/4.56) with denominator conflicts noted; Mohamed 2004 seizures (2/7). All claims match source records.",
+  "source_claims_evidence": "Verified against sources: Hirano 2023 CI <1 at most levels in Neuro-2a; BMD10 0.41/0.38 vs 0.47 µM (fipronil interval 0.35-3.10); Khan 2013 ratio-dependent CI (1:1 gives 3.88/1.11 antagonistic, 1:6.79/1:4.84 gives 0.39/0.38 synergistic); Norris 2021 co-toxicity factors recalculated (-81.3, +71.2, -68.3, +8.3) and LD50 (1.53 to 0.30 ng/mg); Kakko 2000 ATPase ~85% vs 40-50%; EPA 2004 unadjusted subgroup rates (25.3/15.2, 13.5/13.0, 5.93/4.56) with denominator conflicts noted; Mohamed 2004 seizures 2/7 fipronil-only. All pivotal claims match source records.",
   "pdf_exported_from_final_docx": true,
+  "page_count": 17,
+  "figures_embedded": 6,
+  "tables_embedded": 5,
   "rubric": {
     "database_diversity": {
       "question": "Distinct, useful records from multiple databases are explained and attributed.",
       "pass": true,
-      "evidence": "PubChem (CID identities), ChEMBL (fipronil 33 nM GABA-A EBOB, PBO 501.2 nM CYP3A4 screen), UniProt (SCN1A/P35498, SCN8A/Q9UQD0, GABRA1/P14867, GABRB3/P28472), Reactome/QuickGO (pathway annotations) each have distinct roles. Cross-database link map (Table 2) shows exact identity joins, qualified assay records, and class-level context."
+      "evidence": "PubChem (CID 40585/40326/3352/60202781/5794 for chemical identity), ChEMBL (fipronil CHEMBL3073011 33 nM GABA-A EBOB IC50, PBO CHEMBL1613886 501.2 nM CYP3A4 screen), UniProt (SCN1A/P35498, SCN8A/Q9UQD0, GABRA1/P14867, GABRB3/P28472, CYP3A4/P08684), Reactome (21 mappings including R-HSA-5576892 rapid depolarisation, R-HSA-977443 GABA receptor activation), QuickGO (GO annotations). Each database has distinct, attributed role."
     },
     "database_connections": {
       "question": "A concrete identity-to-assay/target-to-context-to-outcome link is shown; inferred links are labelled.",
       "pass": true,
-      "evidence": "Concrete example: Fipronil CID 3352 \u2192 CHEMBL101326 \u2192 CHEMBL3073011 (33 nM IC50 GABA-A EBOB binding) \u2192 GABRA1/GABRB3 (P14867/P28472) \u2192 Reactome pathway annotations. Inferred links (NaV+GABA-A combination hypothesis, CYP450 inhibition mechanism) are explicitly labelled as hypotheses, not measured pair effects. FIG_E shows dashed hypothesis links."
+      "evidence": "Concrete chain: Fipronil CAS 120068-37-3 → PubChem CID 3352 → CHEMBL101326 → CHEMBL3073011 (33 nM IC50 GABA-A EBOB binding) → GABRA1 (P14867)/GABRB3 (P28472) → Reactome R-HSA-977443 (GABA receptor activation). This exact molecular identity-to-assay-to-target-to-pathway chain is distinct from measured mixture effects. Inferred links (NaV+GABA-A combination hypothesis, CYP450 inhibition as PBO mechanism) are labelled as hypotheses in prose and FIG_E dashed lines."
     },
     "analysis_visualization": {
       "question": "Measured effects are compared with readable, cited displays embedded near their explanation.",
       "pass": true,
-      "evidence": "Six required figures embedded: FIG_A (BMD10 with intervals), FIG_F (Khan CI and Norris co-toxicity factors), FIG_B (mosquito endpoints with SE), FIG_G (rat ATPase), FIG_E (gene/GO context with dashed hypotheses), FIG_C (EPA subgroup comparisons). Five tables: TAB_PAIR, TAB_DB, TAB_PATHWAY, TAB_KHAN, TAB_EPA. Each figure-caption pair on one page; captions match displayed content."
+      "evidence": "Six required figures embedded in fixed order: FIG_A (Hirano BMD10 with 5 conditions including fipronil 0.35-3.10 interval), FIG_F (Khan CI by strain/ratio and Norris co-toxicity factors with different scales), FIG_B (Norris mosquito 1h knockdown/24h mortality with SE), FIG_G (Kakko rat ATPase inhibition), FIG_E (NaV/GABA-A gene/GO context with dashed hypothesis links), FIG_C (EPA subgroup comparisons). Five tables: Table 1 (workbook pairs), Table 2 (chemical links), Table 3 (protein/pathway), Table 4 (Khan CI), Table 5 (EPA subgroups). Each figure-caption on same page."
     },
     "skill_reproducibility": {
       "question": "Solar used current repository inputs and pivotal claims agree with source records.",
       "pass": true,
-      "evidence": "Report assembled from current manifest.json, report_layout.json, findings.csv, and verified source files. All pivotal numeric claims (BMD10, CI, co-toxicity factors, LD50, ATPase, EPA rates) verified against original source records. Source_SHA256 hashes updated for modified inputs. Fixed layout with 7 sections, 6 figures, 5 tables followed."
+      "evidence": "Report assembled from current manifest.json, report_layout.json, findings.csv, and verified source files. All pivotal numeric claims verified: BMD10 intervals (0.31-0.90, 0.29-0.96, 0.35-3.10), CI values (3.88/0.39/1.11/0.38), co-toxicity factors (-81.3/+71.2/-68.3/+8.3), LD50 (1.53→0.30), ATPase (~85% vs 40-50%), EPA rates (25.3/15.2, 13.5/13.0, 5.93/4.56). Fixed layout of 7 sections, 6 figures, 5 tables followed. PDF 17 pages ≤ 20 maximum."
     },
     "additional_interpretation": {
       "question": "Relevant added literature or public data informs the health question without overclaiming human effects.",
       "pass": true,
-      "evidence": "Added literature (Su 2025, Wang 2024, Gao 2026, Li 2023, Horiuchi 2004, Hodges 2014) informs neural mechanisms and human context without claiming human mixture diagnosis. Human evidence explicitly bounded: Mohamed 2004 case series (fipronil-only, not mixture), EPA unadjusted comparisons with denominator conflicts, Li 2023 OR 1.28 (95% CI 1.00-1.63) not significant, genetic associations not chemical-induced. Conclusion states mixture effects are possible, not demonstrated in humans."
+      "evidence": "Added literature informs mechanisms without overclaiming: Su 2025 (permethrin sEPSC 4.81-fold, sodium current -316.2→-583.6 pA, component-only), Wang 2024 (pyrethrins cytotoxicity SH-SY5Y/zebrafish, no PBO), Gao 2026 (pyrethrin II ROS/JNK/p38 in HT-22, no PBO, no mutation claim), Li 2023 (3-PBA OR 1.28, 95% CI 1.00-1.63, not significant, nonspecific metabolite), Horiuchi 2004/GADRA1 mood disorders, Hodges 2014/GABRB3 panic disorder (genetic, not induced). No human mixture diagnosis claimed. EPA comparisons bounded as unadjusted with denominator conflicts. Conclusion states measured effects possible, not demonstrated in humans."
     }
   }
 }
