@@ -1,6 +1,6 @@
-# Outcome-focused database refresh (2026-12-20)
+﻿# Outcome-focused database refresh (2026-12-20)
 
-This file records **newly retrieved evidence**, not a report draft. Row-level data are in `../../data/database/selected_outcome_evidence.csv` (NEW01–NEW07). The important change is that “no evidence” was being used for several different gaps. There *is* additional functional and real-use evidence. What remains unmeasured is usually **the interaction in the same organism, dose, and endpoint as the proposed health claim**.
+This file records **newly retrieved evidence**, not a report draft. Row-level data are in `../../data/database/selected_outcome_evidence.csv` (NEW01–NEW12). The important change is that “no evidence” was being used for several different gaps. There *is* additional functional and real-use evidence. What remains unmeasured is usually **the interaction in the same organism, dose, and endpoint as the proposed health claim**.
 
 ## What changed for A
 
@@ -15,12 +15,21 @@ This file records **newly retrieved evidence**, not a report draft. Row-level da
 
 ## Decision for the next report
 
+### Additional search after the first seven records
+
+The broader 96/96 exact-pair title/abstract screen also identified earlier studies that change how a product decision should be read:
+
+- In a [1988 randomized head-lice trial](https://doi.org/10.1001/archpedi.1988.02150070082031), the pyrethrins/PBO product cleared **14/31** subjects by day 7 and **29/31** by day 14 after a second scheduled application. The comparator permethrin product cleared 26/27 and 27/27. The time and regimen changed the comparison; no component-only arms were present.
+- A [1998 evaluator-blinded trial](https://doi.org/10.1177/000992289803700103) enrolled 190 patients and reported **100% day-7 efficacy in both** pyrethrins/PBO and permethrin arms among 156 evaluable patients. The [2010 trial](https://doi.org/10.1186/1471-5945-10-6) reported only 10/40 louse-free after its pyrethrins/PBO product. Those percentages are **study-specific**; they should not be averaged or interpreted as a time trend without matching lice resistance, formulation, protocol and follow-up.
+- A [2002 resistant-lice product assay](https://doi.org/10.1001/archderm.138.2.220) placed two pyrethrins/PBO products at different efficacy ranks, reinforcing that ingredient names alone do not determine efficacy. In a [2004 scabies foam observation](https://doi.org/10.1111/j.1468-3083.2004.00858.x), none of 20 treatment-naive patients showed infestation at targeted sites after two weeks; it is a small uncontrolled product observation, not a chemical interaction estimate.
+- An [indoor dust study](https://doi.org/10.1016/j.envpol.2025.127306) sampled 112 bedrooms and found elevated **permethrin and fipronil** residues in homes with pets. This supports a plausible shared exposure setting for A outside the class workbook. The abstract does **not** provide an exact joint-detection count or absorbed human dose, so the report should not invent one.
+
 The report should keep the Hirano and Norris binary interactions at its center. Add **one compact bridge** for A (permethrin functional neural experiment; distinct deltamethrin/fipronil network directions) and **one compact bridge** for B (Giddings additive decomposition plus the two real-use product observations). Do not expand into separate gene, psychiatric, EPA, or product-history chapters. This evidence supports **specific follow-up endpoints and formulation-dependent decisions**, while leaving the exact pair-to-human-disease causal step open.
 
 ## Retrieval contract and count reconciliation
 
 - **Target/scope:** targeted studies with exact ingredient pair or selected-component functional neural and human product outcomes; not an exhaustive systematic review. Species were retained as reported; no organism inference from a gene accession.
 - **Primary metadata database:** Europe PMC REST `https://www.ebi.ac.uk/europepmc/webservices/rest/search`, GET with `format=json`, `resultType=core`, `pageSize=100`, accessed 2026-12-20. PMIDs and DOIs in the CSV are reproducible lookup keys. For paper-level figures, use each DOI-linked original or PubMed abstract.
-- **Queries and retrieval:** `TITLE_ABS:pyrethrins AND TITLE_ABS:"piperonyl butoxide"` returned **96/96** records in one page; adding `(neurotoxicity OR synaptosome OR brain)` returned **1/1**. `fipronil AND (deltamethrin OR permethrin) AND (neurotoxicity OR seizure OR brain OR neural)` returned **12/12**; replacing the neural terms with `(mixture OR combined OR coexposure)` returned **21/21**. The broader A term query returned **264 hits but only the first 100 were fetched**, so it cannot support an absence or completeness statement. Exact title/PMID follow-up selected the seven CSV records.
+- **Queries and retrieval:** `TITLE_ABS:pyrethrins AND TITLE_ABS:"piperonyl butoxide"` returned **96/96** records in one page; adding `(neurotoxicity OR synaptosome OR brain)` returned **1/1**. `fipronil AND (deltamethrin OR permethrin) AND (neurotoxicity OR seizure OR brain OR neural)` returned **12/12**; replacing the neural terms with `(mixture OR combined OR coexposure)` returned **21/21**. The broader A term query returned **264 hits but only the first 100 were fetched**, so it cannot support an absence or completeness statement. Exact title/PMID and original-source follow-up selected the twelve CSV records.
 - **Local screening:** retain a paper only if it reports the exact two ingredients together, measures one selected component's neural function, or measures a same-ingredient human product outcome; classify those three roles separately. Exclude analytics-only, unrelated mixtures, and reviews from the new evidence table. The returned records were screened by title/abstract and pivotal numbers checked against source text where available.
 - **Key limits:** title/abstract searches can miss unindexed synonyms and full-text-only mentions. Neither a 96-record hit count nor a 12-record hit count is a count of eligible studies. The 2023 scabies source has no abstract in the Europe PMC metadata; its outcome is from the publisher text.

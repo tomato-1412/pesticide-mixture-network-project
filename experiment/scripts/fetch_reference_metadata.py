@@ -25,6 +25,21 @@ REFERENCES = (
 )
 CROSSREF = "https://api.crossref.org/works/{}"
 PUBMED_SUMMARY = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
+OUTCOME_EVIDENCE = ROOT / "data/database/selected_outcome_evidence.csv"
+
+
+def reference_pairs() -> list[tuple[str, str]]:
+    """Include later curated outcome studies so a refresh cannot drop them."""
+    pairs = list(REFERENCES)
+    seen = {doi.casefold() for doi, _ in pairs}
+    if OUTCOME_EVIDENCE.is_file():
+        with OUTCOME_EVIDENCE.open(encoding="utf-8-sig", newline="") as file:
+            for row in csv.DictReader(file):
+                doi, pmid = row["doi"].strip(), row["pmid"].strip()
+                if doi and pmid and doi.casefold() not in seen:
+                    pairs.append((doi, pmid))
+                    seen.add(doi.casefold())
+    return pairs
 
 
 def clean_title(value: str) -> str:
@@ -63,7 +78,7 @@ def publication_year(item: dict) -> str:
 
 def main() -> None:
     rows = []
-    for doi, pmid in REFERENCES:
+    for doi, pmid in reference_pairs():
         url = CROSSREF.format(doi)
         response = requests.get(
             url,
