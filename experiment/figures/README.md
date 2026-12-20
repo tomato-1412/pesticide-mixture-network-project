@@ -1,6 +1,6 @@
 # 보고서 그림 사용 안내 (Solar 포함)
 
-그림은 **혼합으로 무엇이 달라졌고, 그 변화가 어떤 신경계 가능성을 제기하는지** 보여줄 때 사용한다. 이 폴더의 PNG 7개는 선택 가능한 자료이며 전부 넣을 의무는 없다. `python experiment/scripts/build_report_figures.py`로 보관된 CSV에서 재생성할 수 있다. 본문에는 선택한 그림 바로 아래 **종·실험계·용량·시간·출처**를 적는다. [신경 영향 가능성 종합 분석](../analysis/neural_possibility_synthesis.md)이 그림의 연결 근거다.
+그림은 **혼합으로 무엇이 달라졌고, 그 변화가 어떤 신경계 가능성을 제기하는지** 보여줄 때 사용한다. 이 폴더의 PNG 8개는 선택 가능한 자료이며 전부 넣을 의무는 없다. A–G는 `python experiment/scripts/build_report_figures.py`, H는 `python experiment/scripts/build_final_findings.py`로 보관된 자료에서 재생성할 수 있다. 본문에는 선택한 그림의 종·실험계·용량·시간·출처를 독자가 확인할 수 있게 적는다. [신경 영향 가능성 종합 분석](../analysis/neural_possibility_synthesis.md)이 그림의 연결 근거다.
 
 우선 A의 실제 CI 결과와 B의 성분 단독·혼합물 1시간/24시간 종말점을 독자가 구분하게 한다. 현재 `figure_a_bmd10.png`는 CI를 그린 그림이 아니다. 이를 CI 결과처럼 설명하지 않는다. B는 `figure_b_mosquito_endpoints.png`를 사용할 때 PBO 단독값까지 보이도록 하고, 2 µg와 10 µg 결과 및 원문 공동독성 계수를 짧은 표로 보완한다. EPA 그림 C, 경로 그림 E, 결정 그림 D는 별도 분석에 꼭 기여할 때만 쓴다. 본문에서 A→B 순서로 배치하고 표·그림 번호도 실제 등장 순서에 맞춘다.
 
@@ -13,6 +13,7 @@
 | `figure_e_gene_pathway.png` | SCN1A/SCN8A 활동전위 GO 과정과 GABRA1/GABRB3 GABA성 전달 GO 과정, 혼합 세포 결과, 별도 환자 증상을 연결 | “QuickGO GO:0001508·GO:0051932 및 넓은 GO:0006811 이온 수송; ChEMBL activity 12563718; Hirano 2023; PMID 15641641. 점선은 서로 다른 자료를 연결한 가설.” [경로 분석](../analysis/pathway_and_disease_analysis.md) | GO는 단백질 기능 주석이다. 그림이 혼합물의 경로 교란이나 유전자 변이를 직접 측정한 것은 아님 |
 | `figure_f_interaction_conditions.png` | Khan의 두 집파리 개체군·두 비율에 따른 CI 네 값과 Norris의 PBO 용량·시간별 공동독성계수 네 값을 **별도 축**에 비교 | “왼쪽: [Khan 2013 Tables 2·4](https://doi.org/10.1371/journal.pone.0060929), CI=1 기준. 오른쪽: [Norris 2021 Tables 1·2](https://doi.org/10.3390/insects12020154), ±20 저자 스크리닝 기준. 10 µg·1시간 계수는 원자료 재계산 −68.3이며 원문 인쇄값은 −115.” | 두 연구의 점수를 같은 척도로 합치거나 통계적 유의확률로 해석하지 않음 |
 | `figure_g_rat_atpase.png` | 피레트린 단독·PBO 단독·두 성분 병용에 대한 랫드 대뇌 시냅스체 total ATPase 억제의 원문 근삿값과 농도 범위 | “[Kakko 2000](https://doi.org/10.1016/S0045-6535(99)00264-7), 랫드 대뇌 시냅스체. 가로 막대는 농도에 걸친 값 범위 또는 원문 40%/초록 50% 불일치이며 신뢰구간이 아님.” [추출표](../../data/literature/kakko_2000_atpase_extract.csv) | PBO 단독 고농도 효과를 제거한 공식 가산성 검정이나 사람 질병 결과가 아님 |
+| `figure_h_class_pair_frequency.png` | 수업자료의 정규화된 9개 이성분 조합 빈도와 PBO 포함 여부 | “111개 제품 사례 중 이성분 29건; 표기 정규화 후 9개 조합.” [계산표](../analysis/pair_network_summary.csv) | 목록 빈도는 사람 노출률이나 독성 순위가 아님 |
 
 ## 편집 가능한 도식으로 다시 그릴 경우
 

@@ -106,12 +106,20 @@ def check() -> None:
     shared_go = rows("../experiment/analysis/go_shared_processes.csv")
     assert len(shared_go) == 16
     numeric = rows("database/outcome_numeric_evidence.csv")
-    assert len(numeric) >= 29
+    assert len(numeric) >= 35
     assert {"NEW13", "NEW14"} <= {item["evidence_id"] for item in numeric}
+    assert len({(item["evidence_id"], item["chemical_or_pair"], item["species"], item["endpoint"], item["comparator"], item["dose"], item["time"], item["source_location"]) for item in numeric}) == len(numeric)
     for item in numeric:
-        assert item["DOI"] and item["source_location"] and item["missing_or_unit_note"] is not None
+        assert item["DOI"] and item["source_location"]
         if item["value"] != "NA":
             assert item["value_unit"] != "NA", item
+        else:
+            assert item["missing_or_unit_note"], item
+    for item in numeric:
+        if item["study_id"] == "Norris_2021" and item["chemical_or_pair"] == "pyrethrins":
+            assert item["dose"] == "0" and item["dose_unit"] == "µg PBO/insect"
+    current_control = next(item for item in numeric if item["evidence_id"] == "NEW01" and item["comparator"] == "control")
+    assert current_control["dose"] == "0" and current_control["species"] == "mouse brain slices"
     network = rows("../experiment/analysis/pair_network_summary.csv")
     assert len(network) == 9 and sum(int(x["cases"]) for x in network) == 29
     assert sum(int(x["cases"]) for x in network if x["contains_pbo"] == "true") == 15

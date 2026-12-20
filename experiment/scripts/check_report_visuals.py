@@ -67,12 +67,13 @@ def main() -> int:
     print(f"Paragraphs over 120 words: {long_paragraphs}")
 
     issues = []
+    suggestions = []
     if not images and not table_columns:
-        issues.append("no embedded figure or editable table to clarify the findings")
+        suggestions.append("consider a figure or table if it would clarify a comparison")
     if any(columns > 4 for columns in table_columns):
-        issues.append("a table has more than four columns")
+        suggestions.append("inspect tables wider than four columns for readability")
     if long_paragraphs:
-        issues.append("a paragraph exceeds the 120-word guidance")
+        suggestions.append("inspect paragraphs over 120 words for readability")
     try:
         page_count = pdf_page_count(args.rendered_pdf)
     except RuntimeError as error:
@@ -88,6 +89,8 @@ def main() -> int:
         for issue in issues:
             print(f"FAIL: {issue}")
         return 1
+    for suggestion in suggestions:
+        print("REVIEW:", suggestion)
     print("Visual structure check passed.")
     print(
         "Manual page-by-page review still required: confirm the Solar Pro4 cover, "

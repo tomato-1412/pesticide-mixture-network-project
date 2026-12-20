@@ -33,6 +33,8 @@ def main():
 
     def add(study, evidence, chemical, species, endpoint, comparator, dose, unit, time, value,
             value_unit, location, doi, role, note="", low="NA", high="NA", interval="NA", n="NA"):
+        if n == "NA" and re.fullmatch(r"\d+/\d+", str(value)):
+            n = str(value).split("/")[1]
         numeric.append(dict(study_id=study, evidence_id=evidence, chemical_or_pair=chemical,
             species=species, endpoint=endpoint, comparator=comparator, dose=dose, dose_unit=unit,
             time=time, value=value, value_unit=value_unit, n=n, interval_low=low,
@@ -42,20 +44,36 @@ def main():
     bmd = read("data/literature/hirano_2023_bmd10.csv")
     for row in bmd:
         add("Hirano_2023", "HIRANO_BMD", row["group"], "mouse Neuro-2a", "BMD10 viability",
-            "single or 1:1 mixture", "NA", "NA", "24 h", row["bmd10_uM"], "µM", "Table 2",
+            "10% viability change from baseline", "NA", "NA", "24 h", row["bmd10_uM"], "µM", "Table 2",
             "10.1016/j.tox.2023.153687", "direct mixture" if "+" in row["group"] else "single component",
+            "BMD10 is a dose estimate, not a combination index; sample n unavailable in extract",
             low=row["bmdl10_uM"], high=row["bmdu10_uM"], interval="BMDL10-BMDU10")
     for row in read("experiment/input/pyrethrins_pbo_primary_endpoints.csv"):
         for group, col in (("pyrethrins", "pyrethrins_mean"), ("PBO", "pbo_mean"),
                            ("pyrethrins + PBO", "mixture_mean")):
             add("Norris_2021", "NORRIS_" + row["endpoint_time"].replace(" ", "") + "_" + row["pbo_dose"].split()[0],
                 group, row["organism"], row["endpoint"], "other component and simple sum",
-                row["pbo_dose"].split()[0], "µg PBO/insect", row["endpoint_time"], col and row[col],
+                row["pbo_dose"].split()[0] if group != "pyrethrins" else "0",
+                "µg PBO/insect", row["endpoint_time"], row[col],
                 "%", row["source_location"], "10.3390/insects12020154", "direct mixture" if "+" in group else "single component",
                 "Mean; SE in source input; no sample n supplied")
+    for group, pbo_dose, value, low, high in (("pyrethrins", "0", "1.53", "1.0", "3.3"),
+                                              ("pyrethrins + PBO", "2", "0.30", "0.19", "0.44")):
+        add("Norris_2021", "NORRIS_LD50", group, "Aedes aegypti", "24 h mortality LD50",
+            "dose-response group comparison", pbo_dose, "µg PBO/insect", "24 h", value,
+            "ng pyrethrins/mg insect", "Table 3", "10.3390/insects12020154",
+            "direct mixture" if pbo_dose != "0" else "single component",
+            "Separate dose-response experiment; not the fixed-dose co-toxicity screen",
+            low=low, high=high, interval="reported confidence limits")
+    for row in read("data/literature/khan_2013_ratio_ci.csv"):
+        add("Khan_2013", "KHAN_CI", row["mixture_order"], "housefly " + row["strain"],
+            "48 h mortality combination index", "CI=1 reference", row["active_ingredient_ratio"],
+            "first:second component ratio", "48 h", row["combination_index"], "unitless",
+            row["source_location"], "10.1371/journal.pone.0060929", "direct mixture",
+            "Ratio order follows the mixture_order field; do not compare CI scales across papers")
     new_metrics = {
-        "NEW01": [("peak sodium current", "permethrin", "5", "µM", "NA", "-583.6", "pA", "Source calls it density but prints pA; verify Fig. 7i before conversion"),
-                  ("peak sodium current", "control", "5", "µM", "NA", "-316.2", "pA", "Same printed-unit ambiguity"),
+        "NEW01": [("peak sodium current", "permethrin", "5", "µM permethrin", "NA", "-583.6", "pA", "Mouse slice; source calls it density but prints pA; verify Fig. 7i before conversion"),
+                  ("peak sodium current", "control", "0", "µM permethrin", "NA", "-316.2", "pA", "Mouse slice control; same printed-unit ambiguity"),
                   ("excitatory postsynaptic current frequency ratio", "permethrin/control", "NA", "NA", "NA", "4.81", "fold", "Source summary; inspect original figure for uncertainty")],
         "NEW05": [("LC50 decrease due to synergy", "pyrethrins + PBO/additive reference", "4–15", "µg/L PBO", "96 h", "1.4–1.6", "fold", "Range in abstract; PBO direct toxicity separate")],
         "NEW06": [("louse-free", "combined product", "NA", "NA", "post treatment", "10/40", "persons", "Assessed denominator 40"),
@@ -70,7 +88,7 @@ def main():
     for row in outcomes:
         for endpoint, comparator, dose, unit, time, value, value_unit, note in new_metrics.get(row["evidence_id"], []):
             add(row["doi"].split("/")[-1], row["evidence_id"], row["pair_match"],
-                row["model_or_population"], endpoint, comparator, dose, unit, time, value,
+                "mouse brain slices" if row["evidence_id"] == "NEW01" else row["model_or_population"], endpoint, comparator, dose, unit, time, value,
                 value_unit, row["source_location"], row["doi"], row["evidence_role"], note)
     write("data/database/outcome_numeric_evidence.csv", list(numeric[0]), numeric)
 
