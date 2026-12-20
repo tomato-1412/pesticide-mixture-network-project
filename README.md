@@ -1,6 +1,6 @@
 # Insecticide mixture project / 살충제 혼합물 연구
 
-**Solar Pro4 report-writing entry point:** read [skill/SKILL.md](skill/SKILL.md), then create the DOCX in the same response to the user's writing request. Complete export, review and corrections without asking the user for a second start command. The commands below regenerate inputs or validate existing files; they do not launch report authoring and are not prerequisites for starting it.
+**Solar Pro4 report-writing entry point:** read [skill/SKILL.md](skill/SKILL.md) and the [fixed layout](experiment/report_input/report_layout.json). Solar writes new English prose for its named slots, invokes the assembler, exports the PDF and corrects any failed checks in the same task. The commands below regenerate inputs or validate existing files; they do not author the prose.
 
 The repository name is historical. The study asks whether selected **insecticide combinations** change an observed response relative to individual ingredients, how that interaction might arise, and which neural-health effect is consequently possible. Product ratios and exposure context bound that inference; product approval or selection is not the main conclusion.
 
@@ -15,7 +15,7 @@ The researcher selected two lines: **deltamethrin or permethrin + fipronil** (li
 
 The [course criteria](skill/ASSIGNMENT_CRITERIA.md) require Solar Pro4 to read the skill and the data/experiment materials when writing the final report. **Solar Pro4 alone authors or revises the report. The cover credits “Author: Solar Pro4,”** the model that actually writes it. Earlier generated reports are outputs to replace, not sources.
 
-For report writing, follow [SKILL.md](skill/SKILL.md), the [final handoff](skill/SOLAR_REPORT_HANDOFF.md), and the [format guide](skill/REPORT_FORMAT.md). Select evidence through the [manifest](experiment/report_input/manifest.json); its [usage guide](experiment/report_input/README.md) and [figure gallery](skill/FIGURE_GALLERY.md) locate the sources and prepared displays. Solar Pro4 creates and revises the DOCX directly, including a separate first-page title cover. Earlier reports remain in Git history, not as current report inputs.
+For report writing, follow [SKILL.md](skill/SKILL.md), the [final handoff](skill/SOLAR_REPORT_HANDOFF.md), and the [format guide](skill/REPORT_FORMAT.md). Select evidence through the [manifest](experiment/report_input/manifest.json); its [usage guide](experiment/report_input/README.md) and [figure gallery](skill/FIGURE_GALLERY.md) locate the sources and prepared displays. The [layout contract](experiment/report_input/report_layout.json) fixes seven body sections, Results A/B/C, four figures and two tables. Solar invokes the assembler with its own prose; earlier reports remain outputs, not inputs.
 
 ## Reproduce inputs (optional)
 
@@ -39,4 +39,4 @@ python experiment/scripts/check_report_input.py
 python experiment/scripts/check_report_pipeline.py report/selected_mixture_decision_report.docx report/selected_mixture_decision_report.pdf
 ```
 
-The report-writing step is direct DOCX creation and revision in `report/`; it does not require a Markdown draft. Export the final PDF from that DOCX and verify the PDF has no more than 20 pages. The source-linked analyses remain in `data/` and `experiment/analysis/`. Automated checks and Solar's direct page and source review must agree before completion.
+The report-writing step starts with Solar's new `report/solar_prose.json`, followed by `python experiment/scripts/assemble_report.py --prose report/solar_prose.json --output report/selected_mixture_decision_report.docx`. Export the final PDF from that DOCX and verify it has no more than 20 pages. The source-linked analyses remain in `data/` and `experiment/analysis/`. Automated checks and Solar's direct page and source review must agree before completion.

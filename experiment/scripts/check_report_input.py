@@ -39,7 +39,27 @@ def check():
     assert set(manifest["priority_finding_ids"]) == {r["finding_id"] for r in findings if r["priority"] == "core"}
     assert set(manifest["required_question_ids"]) <= {r["question_id"] for r in findings}
     assert set(manifest["required_figure_ids"]) <= image_ids
+    layout = json.loads((ROOT / manifest["layout"]).read_text(encoding="utf-8"))
+    assert layout["schema_version"] == "1.0"
+    blocks = layout["body"]
+    assert len([b for b in blocks if b["type"] == "section" and b["level"] == 1]) == 7
+    assert len([b for b in blocks if b["type"] == "section" and b["level"] == 2]) == 3
+    assert [b["id"] for b in blocks if b["type"] == "figure"] == ["FIG_E", "FIG_B", "FIG_G", "FIG_F"]
+    assert [b["id"] for b in blocks if b["type"] == "table"] == ["TAB_KHAN", "TAB_EPA"]
+    assert [b["number"] for b in blocks if b["type"] == "figure"] == [1, 2, 3, 4]
+    assert [b["number"] for b in blocks if b["type"] == "table"] == [1, 2]
+    assert len({b["slot"] for b in blocks if "slot" in b}) == len([b for b in blocks if "slot" in b])
+    for block in blocks:
+        if block["type"] == "figure":
+            assert block["path"] == next(r["path"] for r in figures if r["figure_id"] == block["id"])
+        if block["type"] == "table":
+            assert block["source"] == next(r["path"] for r in tables if r["table_id"] == block["id"])
+        if block["type"] in {"figure", "table"}:
+            assert (ROOT / block["path" if block["type"] == "figure" else "source"]).is_file()
+            assert block["caption"].startswith(f'{"Figure" if block["type"] == "figure" else "Table"} {block["number"]}.')
     dois = {r["doi"].lower() for r in references}
+    assert {doi.lower() for doi in layout["required_paper_dois"]} <= dois
+    assert set(layout["required_institutional_ids"]) <= {r["source_id"] for r in institutions}
     assert {r["source_id"] for r in institutions} >= {"EPA_2004", "PUBCHEM", "CHEMBL", "UNIPROT", "REACTOME"}
     assert all(r["organization"] and r["title"] and r["year"] and r["url"].startswith("https://") for r in institutions)
     outcome_ids = {r["evidence_id"] for r in rows("data/database/selected_outcome_evidence.csv")}

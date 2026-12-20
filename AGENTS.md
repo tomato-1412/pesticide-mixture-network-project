@@ -2,9 +2,9 @@
 
 Make all Git changes for this project on `main`. Commit and push project changes to `main`; do not create a separate working branch.
 
-When asked to create or revise the final insecticide mixture report, Solar Pro4 is the author. Read `skill/SKILL.md`, `skill/SOLAR_REPORT_HANDOFF.md`, `skill/REPORT_FORMAT.md` and `experiment/report_input/manifest.json`, then create the DOCX in `report/` in that same task. Do not stop after an outline, plan or readiness message. Follow the self-check loop in `skill/SOLAR_REPORT_HANDOFF.md` yourself; failed checks are instructions to revise the report, not a handoff to the user.
+When asked to create or revise the final insecticide mixture report, Solar Pro4 is the author. Read `skill/SKILL.md`, `skill/SOLAR_REPORT_HANDOFF.md`, `skill/REPORT_FORMAT.md`, `experiment/report_input/manifest.json` and `experiment/report_input/report_layout.json`. Write fresh English prose for the fixed layout slots, run the deterministic assembler to create the DOCX in `report/`, export its PDF and complete the self-check in the same task. Do not stop after an outline, plan or readiness message.
 
-Use verified source rows and paper metadata. Draft around the four required analysis PNGs FIG_B, FIG_E, FIG_F and FIG_G; embed the prepared images in the DOCX and check that they appear in the exported PDF. Other figures are optional. Keep the English report focused and at most 20 PDF pages.
+Use verified source rows and paper metadata. Keep the seven top-level sections, Results A/B/C, four prepared PNGs and two editable tables in the exact order of `report_layout.json`. The assembler inserts these assets from `data/` and `experiment/`; Solar authors the interpretation and conclusion. Do not use an older report or prose generator as input. Keep the PDF at most 20 pages.
 
 Keep every figure and its complete caption on one rendered page. Match the caption to what the PNG actually shows, and keep the final review JSON consistent with the report's real figures and tables.
 

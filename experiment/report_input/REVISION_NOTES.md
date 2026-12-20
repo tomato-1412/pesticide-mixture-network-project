@@ -17,6 +17,6 @@ Use this page while drafting the final report. It describes source facts and dis
 
 ## Keep the report readable
 
-- Use the four project-required images FIG_B, FIG_E, FIG_F, and FIG_G; the other prepared figures are optional. Put each image and its complete short caption on one PDF page. FIG_E shows NaV/GABA-A and GO context with dashed hypothesis links; it does not display solid PubChem-to-Reactome joins or PBO/CYP3A4. Match every caption and table number to the displayed item.
+- Use only the four images and two tables in `report_layout.json`, in its fixed order. Put each image and its complete short caption on one PDF page. FIG_E shows NaV/GABA-A and GO context with dashed hypothesis links; it does not display solid PubChem-to-Reactome joins or PBO/CYP3A4. Match every caption and table number to the displayed item.
 - Select only the comparisons and supporting tables needed to answer the two research lines. Explain the result in prose near each display. Keep one shared limitations section, cite only used sources, and omit finding IDs, file names, and report-writing instructions from reader-facing prose unless needed for reproducibility.
 - After each DOCX change, export a fresh PDF and run `python experiment/scripts/check_report_pipeline.py report/selected_mixture_decision_report.docx report/selected_mixture_decision_report.pdf` from the repository root. Inspect every page and source claim before recording review evidence; finish only on `PASS` for the exact final files.

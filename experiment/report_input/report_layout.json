@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "title": "How Do Selected Insecticide Mixtures Alter Measured Toxicity and What Neural Health Effects Are Plausible?",
+  "author": "Solar Pro4",
+  "body": [
+    {"type": "section", "level": 1, "heading": "Executive Summary", "slot": "executive_summary"},
+    {"type": "section", "level": 1, "heading": "Research Question and Pair Selection", "slot": "pair_selection"},
+    {"type": "section", "level": 1, "heading": "Data Sources and Analysis", "slot": "data_sources"},
+    {"type": "section", "level": 1, "heading": "Results"},
+    {"type": "section", "level": 2, "heading": "A. Deltamethrin or Permethrin + Fipronil", "slot": "result_a"},
+    {"type": "table", "id": "TAB_KHAN", "number": 1, "source": "data/literature/khan_2013_ratio_ci.csv", "caption": "Table 1. Khan 2013 housefly 48-hour mortality combination indices by strain and ordered ingredient ratio; CI > 1 indicates antagonism and CI < 1 indicates synergism."},
+    {"type": "prose", "slot": "result_a_context"},
+    {"type": "figure", "id": "FIG_E", "number": 1, "path": "experiment/figures/figure_e_gene_pathway.png", "caption": "Figure 1. NaV and GABA-A gene and GO context for line A. Dashed links are hypotheses connecting separate assay, cell and human observations, not measured pair-specific pathway changes."},
+    {"type": "section", "level": 2, "heading": "B. Pyrethrins + Piperonyl Butoxide (PBO)", "slot": "result_b"},
+    {"type": "figure", "id": "FIG_B", "number": 2, "path": "experiment/figures/figure_b_mosquito_endpoints.png", "caption": "Figure 2. Norris 2021 Aedes aegypti 1-hour knockdown and 24-hour mortality after pyrethrins, PBO or their mixture; bars are reported means with SE from the fixed-dose screen. LD50 was measured separately."},
+    {"type": "section", "level": 2, "heading": "C. Neural, Human, and Individual-Difference Context", "slot": "result_context"},
+    {"type": "figure", "id": "FIG_G", "number": 3, "path": "experiment/figures/figure_g_rat_atpase.png", "caption": "Figure 3. Kakko 2000 total ATPase inhibition in rat cerebral synaptosomes after pyrethrin, PBO or their mixture. Approximate values and the source's 40–50% wording difference are not confidence intervals or a human outcome."},
+    {"type": "prose", "slot": "interaction_context"},
+    {"type": "figure", "id": "FIG_F", "number": 4, "path": "experiment/figures/figure_f_interaction_conditions.png", "caption": "Figure 4. Khan 2013 housefly CI and Norris 2021 mosquito co-toxicity factors across distinct ratios, strains, doses and times. Panels use different scales; Norris's printed −115 differs from the −68.3 recalculation."},
+    {"type": "prose", "slot": "human_context"},
+    {"type": "table", "id": "TAB_EPA", "number": 2, "source": "experiment/analysis/epa_subgroup_analysis.csv", "caption": "Table 2. Unadjusted EPA 2004 moderate-or-worse product-report percentages by population. Product-group denominators conflict across source tables, so these are not pooled rates or causal risks."},
+    {"type": "section", "level": 1, "heading": "Integrated Discussion and Limitations", "slot": "discussion"},
+    {"type": "section", "level": 1, "heading": "Conclusion", "slot": "conclusion"},
+    {"type": "section", "level": 1, "heading": "References"}
+  ],
+  "required_paper_dois": [
+    "10.1016/j.tox.2023.153687",
+    "10.1371/journal.pone.0060929",
+    "10.3390/insects12020154",
+    "10.1016/S0045-6535(99)00264-7"
+  ],
+  "required_institutional_ids": ["PUBCHEM", "CHEMBL", "UNIPROT", "REACTOME", "EPA_2004"]
+}

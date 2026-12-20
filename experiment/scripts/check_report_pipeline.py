@@ -138,9 +138,10 @@ def main():
         "input": [sys.executable, str(ROOT / "experiment/scripts/check_report_input.py")],
         "content": [sys.executable, str(ROOT / "experiment/scripts/check_report_content.py"), str(args.docx)],
         "visual": [sys.executable, str(ROOT / "experiment/scripts/check_report_visuals.py"), str(args.docx), "--rendered-pdf", str(args.pdf)],
+        "structure": [sys.executable, str(ROOT / "experiment/scripts/check_report_structure.py"), str(args.docx), str(args.pdf)],
     }
     for label, command in commands.items():
-        if (label in {"revision", "content"} and not docx_exists) or (label == "visual" and not (docx_exists and pdf_exists)):
+        if (label in {"revision", "content"} and not docx_exists) or (label in {"visual", "structure"} and not (docx_exists and pdf_exists)):
             checks[label] = {"pass": False, "exit_code": None, "command": command,
                              "output": "Skipped until the required DOCX/PDF exists"}
             continue

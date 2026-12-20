@@ -1,10 +1,10 @@
 # Final report format
 
-Use this structure as the default for the English DOCX. Adjust heading wording or the space given to a section when that improves the scientific explanation; keep the sequence of question, data, measured results, interpretation and conclusion.
+Use the exact section and display sequence in [report_layout.json](../experiment/report_input/report_layout.json) for the English DOCX. Solar may vary its scientific wording inside the named prose slots, but the section headings, figure and table identities, counts, numbering and order stay fixed.
 
 Set the DOCX **Normal style to Batang (바탕), 11 pt** before writing. Apply Batang to visible headings, tables, captions, headers and footers as well; adjust size and weight for hierarchy. Inspect the exported PDF to confirm the intended font rendered correctly. The report language remains English.
 
-1. **Title page:** use the research question as the title: **“How Do Selected Insecticide Mixtures Alter Measured Toxicity and What Neural Health Effects Are Plausible?”** A shorter title is acceptable only if it still names mixture effects and the plausible neural-health question. Do not title the report with the repository or project name. Add Author: Solar Pro4 and the actual date in YYYY-MM-DD format. Insert an explicit page break and start the body on the next page.
+1. **Title page:** use the exact title in `report_layout.json`. The assembler adds Author: Solar Pro4, the supplied date in YYYY-MM-DD format, and a page break before the body.
 2. **Executive summary:** one short paragraph stating the selected pairs, the most important measured difference, and the bounded health implication. Do not repeat the conclusion word for word.
 3. **Research question and pair selection:** explain why each pair was chosen and distinguish workbook co-listing from measured exposure.
 4. **Data sources and analysis:** show what PubChem, ChEMBL, UniProt and Reactome contributed; explain the identifier joins and how the workbook, CI, co-toxicity and subgroup comparisons were calculated. Keep source identity separate from biological inference.
@@ -13,9 +13,9 @@ Set the DOCX **Normal style to Batang (바탕), 11 pt** before writing. Apply Ba
 7. **Conclusion:** answer the research question directly and state what remains a possibility rather than a demonstrated human effect.
 8. **References:** use consistent citations with verified DOI or official source URL. Include only sources actually used in the report.
 
-Embed the four distinct analysis figures FIG_B, FIG_E, FIG_F and FIG_G from [FIGURE_GALLERY.md](FIGURE_GALLERY.md) as legible PNGs with accurate numbered captions near their discussion. These four are required; other prepared figures are optional. A list of figure filenames is not a figure. Use compact tables for precise values, not as the main way to tell the story. On A4 portrait, split a wide table instead of shrinking six or seven columns into unreadable text. Use clear heading styles, short paragraphs and a consistent citation style. Avoid placeholders, workflow instructions as report prose and repeated caveats.
+The fixed layout inserts FIG_E, FIG_B, FIG_G and FIG_F in that order and two editable source-backed tables: Khan CI and EPA subgroup results. Do not add or substitute displays in this submission. A list of figure filenames is not a figure. Keep figures legible on A4 portrait, use clear heading styles and short paragraphs, and avoid placeholders, workflow instructions as report prose and repeated caveats.
 
-Number captions consistently as `Figure 1.` and `Table 1.` in the final report. Keep each caption next to the display it describes and use the same number in the surrounding prose and review evidence.
+The assembler supplies the exact numbered captions in `report_layout.json`: Figure 1–4 and Table 1–2. Use those numbers in the surrounding prose and review evidence.
 
 Keep each figure and its complete caption on the same PDF page. Make captions brief: identify the plotted model, measures, source and the one limit needed to read the figure; put interpretation in Results. Check that labels remain readable at normal PDF viewing size. FIG_E shows GO annotations, an observed binary cell result, a separate human phenotype and dashed hypothesis links; it does not draw solid PubChem-to-Reactome joins. Describe database joins in prose or a separate accurate display. Keep shared limitations concise and remove reader-facing references to the repository, file names or report-writing process unless needed for reproducibility.
 

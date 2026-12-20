@@ -110,15 +110,17 @@ def main():
         ("TAB_PAIR", "experiment/analysis/pair_network_summary.csv", "ingredient_1;ingredient_2;cases", "F01A;F01B", "optional"),
         ("TAB_DB", "experiment/analysis/cross_database_link_map.csv", "ingredient;pubchem_cid;molecule_chembl_id;activity_id;assay_chembl_id;target_or_gene", "F02A", "supporting"),
         ("TAB_PATHWAY", "experiment/analysis/report_gene_pathway_table.csv", "Module;Gene / UniProt protein name / accession;Verified pathway or assay;Interpretation for report", "F02A;F02B", "supporting"),
+        ("TAB_KHAN", "data/literature/khan_2013_ratio_ci.csv", "strain;mixture_order;active_ingredient_ratio;combination_index;interaction_category", "F03K1;F03K2;F03K3;F03K4", "core"),
         ("TAB_NORRIS", "experiment/analysis/pbo_co_toxicity_recalculation.csv", "pbo_dose;time;endpoint;recomputed_factor;interaction_category;mixture_minus_simple_sum_percentage_points", "F05N1;F05N2;F05N3;F05N4", "supporting"),
-        ("TAB_EPA", "experiment/analysis/epa_subgroup_analysis.csv", "population;with_pbo_moderate_percent;without_pbo_moderate_percent", "F07P;F07I", "optional"),
+        ("TAB_EPA", "experiment/analysis/epa_subgroup_analysis.csv", "population;with_pbo_moderate_percent;without_pbo_moderate_percent", "F07P;F07I", "core"),
     ]
     table_fields = ("table_id", "path", "columns", "finding_ids", "priority")
     write("table_index.csv", table_fields, [dict(zip(table_fields, r)) for r in tables])
 
     source_paths = sorted({r["source_path"] for r in results} | {r[1] for r in figures} |
                           {r[1] for r in tables} | {"data/literature/verified_references.csv", "data/literature/institutional_references.csv",
-                          "experiment/report_input/REVISION_NOTES.md", "data/database/focus_assay_audit.csv",
+                          "experiment/report_input/REVISION_NOTES.md", "experiment/report_input/report_layout.json",
+                          "data/database/focus_assay_audit.csv",
                           "data/database/selected_chemical_crosswalk.csv", "data/database/reactome_selected_gene_pathways.csv"})
     def sha(p):
         content = (ROOT / p).read_bytes()
@@ -133,11 +135,12 @@ def main():
         "references": "data/literature/verified_references.csv",
         "institutional_references": "data/literature/institutional_references.csv",
         "revision_notes": "experiment/report_input/REVISION_NOTES.md",
+        "layout": "experiment/report_input/report_layout.json",
         "required_question_ids": ["selection", "database_link", "mixture_effect", "neural_bridge", "human_context", "individual_difference"],
         "priority_finding_ids": [r["finding_id"] for r in results if r["priority"] == "core"],
         "required_figure_ids": ["FIG_B", "FIG_E", "FIG_F", "FIG_G"],
         "source_sha256": {p: sha(p) for p in source_paths},
-        "note": "Indexes point to curated sources; Solar selects and explains results. Four listed figures are required; the others are optional. Figures are not prewritten report prose."
+        "note": "Indexes point to curated sources; Solar authors prose. The layout fixes four figures and two tables in one order; other prepared displays are research inputs only."
     }
     (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Built report input: {len(results)} findings, {len(figures)} figures, {len(tables)} table options")

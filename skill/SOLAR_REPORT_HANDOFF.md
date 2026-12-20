@@ -1,51 +1,33 @@
 # Solar Pro4: final report handoff
 
-Solar Pro4 writes and revises the **English** final report. Draft the title, body, tables and captions in English from the start; do not reuse Korean text from a previous draft. Start from `experiment/report_input/manifest.json` and verify important claims in the linked source files. The DOCX outside this repository is a failed draft, not report input.
+Write the report from the current source package in a fresh session. The fixed block sequence, four prepared PNGs and two editable tables are defined in [report_layout.json](../experiment/report_input/report_layout.json). Solar writes the scientific prose and invokes the assembler; the assembler supplies only layout, source-backed displays and selected verified references. Earlier DOCX/PDF files and old generated prose scripts are outputs, not inputs.
 
-For the first draft, embed a relevant prepared PNG in Results before finishing the prose. Include all four distinct core figures FIG_B, FIG_E, FIG_F and FIG_G in the finished DOCX and verify they appear in its PDF; the other four are optional to control length. Check the PDF itself after export; the DOCX image count alone cannot prove that the reader sees the figures. Use only traceable references with correct authors, title, study model and DOI, PMID or official URL. If a passage calls Kakko a fipronil/human GABA study, Hirano a mosquito study, or Khan a neural-cell study, repair it against the source before continuing. Do not invent EPA class numbers or use report-writing instructions as report prose.
+## Evidence review before assembly
 
-Use a question-led title: **“How Do Selected Insecticide Mixtures Alter Measured Toxicity and What Neural Health Effects Are Plausible?”** Do not use the project name as the title.
+Use [findings.csv](../experiment/report_input/findings.csv) and [current revision notes](../experiment/report_input/REVISION_NOTES.md) to verify each central comparison's model, control, treatment, units, direction, uncertainty and inference limit against its source. The priority finding IDs guide coverage; they are not paragraphs or headings to copy. Explain one concrete database identity-to-assay/target-to-context connection without promoting annotations into measured mixture effects. Keep shared limitations together and cite only used sources.
 
-## Keep the report focused
+Create `report/solar_prose.json` with a nonempty English paragraph list for every `slot` in the layout. Include `date` (`YYYY-MM-DD`), `paper_dois` and `institutional_ids` from the two verified reference ledgers. Solar alone drafts and corrects all prose. The fixed layout prevents variations in section order, images and tables; it does not dictate Solar's interpretation or sentences.
 
-Read the source-linked [current revision notes](../experiment/report_input/REVISION_NOTES.md) when selecting and checking evidence. Apply them within the existing concise report, not as extra chapters.
+## Assemble, render and check
 
-Answer the selected mixture question with a small number of decisive comparisons. Use only the data, figures and references needed to explain the result and its limits. The five 20-point grading areas are **review criteria, not five chapters or a quota of findings**. The complete PDF, including cover and references, must be at most 20 pages.
-
-| Grading area | Final review question |
-|---|---|
-| Database diversity | Does the report explain what useful, distinct information came from multiple databases, with source attribution? |
-| Database connections | Does it show how selected ingredient identities, assay or target records, biological context and measured outcomes connect, while marking inferred links? |
-| Analysis and visualization | Are the comparisons and effects explained with readable, relevant displays that are actually embedded, labelled and discussed? |
-| Skill use and reproducibility | Did Solar use the current `skill/`, `data/` and `experiment/` inputs, and does the final report agree with the cited source records? |
-| Additional collection and interpretation | Is relevant literature or public data beyond the class sheet integrated into the health-effect question without turning association or component evidence into a pair-specific human conclusion? |
-
-The report needs both selected research lines: deltamethrin or permethrin with fipronil, and pyrethrins with PBO. Check pivotal numbers and directions against their source rows. In particular, Khan CI 3.88 and 1.11 are antagonistic; 0.39 and 0.38 are synergistic. Do not treat workbook co-listing as exposure, BMD10 as CI, or the disputed EPA pooled denominators as verified rates.
-
-## Submit and check
-
-Create `report/selected_mixture_decision_report.docx` **inside this repository** and export `report/selected_mixture_decision_report.pdf` from its final revision. Use a separate English cover with `Author: Solar Pro4` and the actual date. All visible report text, including tables and captions, must be English. The outside draft failed this requirement and embedded no analysis figures.
-
-Set the Word Normal style and all visible text to **Batang (바탕)**; check the rendered PDF font visually.
-
-Run from the repository root:
-
-These are checks after authoring, not a request for the user to start another task. Solar runs them and performs the corrections itself. If the environment cannot execute Python, still create the DOCX and PDF with available document tools, inspect their pages against the same criteria, and state that automated validation could not run. Never claim a pipeline PASS that was not obtained.
+Run from the repository root. If correcting an earlier local assembly, pass `--overwrite` only after updating Solar's prose file.
 
 ```powershell
+python experiment/scripts/assemble_report.py --prose report/solar_prose.json --output report/selected_mixture_decision_report.docx
+powershell -NoProfile -ExecutionPolicy Bypass -File experiment/scripts/export_report_pdf.ps1 -Document report/selected_mixture_decision_report.docx -Output report/selected_mixture_decision_report.pdf
 python experiment/scripts/check_report_pipeline.py report/selected_mixture_decision_report.docx report/selected_mixture_decision_report.pdf
 ```
 
-The command checks document structure, English text in **both** files, embedded figures and the PDF page limit. **If it fails, correct the DOCX, export a new PDF, and run it again. Do not submit a failed report.** When automated checks pass, the command creates `report/selected_mixture_decision_report.review.json`. Inspect every rendered page and the five grading questions; revise weak sections and repeat the export and check. Mark each area `pass: true` with a brief evidence note only after checking it, and confirm the three final-file review fields. Rerun the command. Completion requires its final `PASS` for the exact DOCX/PDF hashes; any later change requires a new review.
+The PDF must be exported from the final DOCX, in English, with at most 20 pages including cover and references. On `FAIL`, read each check in `report/selected_mixture_decision_report.validation.json`, repair the identified source or layout issue, reassemble, export and rerun. Do not edit source records or the validator to hide a report failure. On `REVIEW_REQUIRED`, inspect every PDF page, compare pivotal claims with source rows, then write truthful page/source evidence in the generated review JSON and rerun. A hash match identifies reviewed files; it does not prove that an inaccurate claim is true. Finish only on `PASS` for the exact final files.
 
-Check review evidence against the actual report before marking PASS. The figure and table numbers, their topics, page placement, and descriptions must match the final PDF. Do not claim a database-link table or solid links in FIG_E if the displayed item does not show them. A valid hash only proves which files were reviewed; it does not make a false review statement true.
+## Five final grading questions
 
-A separately generated checklist, even one marked all PASS, does not replace this command or the source-to-report review. Use the delivered PDF and its matching DOCX when recording evidence.
+| Area | Check on the actual rendered report |
+|---|---|
+| Database diversity | Does each database supply a distinct, attributed role? |
+| Database connections | Is a concrete identity-to-assay/target-to-context link shown with inferred links labelled? |
+| Analysis and visualization | Are the fixed figures and tables legible, correctly numbered and explained beside their results? |
+| Skill use and reproducibility | Does the report agree with the current source package and fixed layout? |
+| Additional interpretation | Does added literature inform the health question without claiming a human mixture diagnosis? |
 
-## Solar self-check loop
-
-Work from the repository root. If `report/` has no final DOCX/PDF, create them in this task before running the pipeline. After each DOCX revision, export a new PDF from that exact DOCX, then run the pipeline above. Read every `FAIL:` line in its output and the `checks` and `review_problems` fields in the generated `report/selected_mixture_decision_report.validation.json`. Correct the report at the cited source boundary, export again, and rerun. Do not edit a source CSV, the validator, or the review JSON to hide a report error.
-
-Before marking the review complete, compare the recurring source and display risks in [current revision notes](../experiment/report_input/REVISION_NOTES.md) with the actual final pages. Check the model, condition, comparator, unit, direction, figure or table, citation, and inference limit of each pivotal claim. Keep each entire figure and caption on one PDF page.
-
-Inspect every rendered PDF page, including cover and references. Compare DOCX and PDF text, figure count, captions and page placement; an older PDF is not the final export even if it is under 20 pages. Check the five grading areas against the real pages. Only then record concise, truthful source-to-page evidence in `report/selected_mixture_decision_report.review.json`, including the exact current DOCX/PDF hashes. Rerun the pipeline and finish only on `PASS`. If a check cannot run, report the concrete blocker and the checks completed; do not claim `PASS`.
+Record the PDF page count, four figure identities and two table identities, current DOCX/PDF hashes, source-to-page checks and any remaining limitation. A separate self-written checklist cannot replace the pipeline or direct source review.
