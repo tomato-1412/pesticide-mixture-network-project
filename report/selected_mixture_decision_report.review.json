@@ -1,11 +1,11 @@
 {
-  "docx_sha256": "9af252b6138d054e68a0b37fd52e9ea2d8a66ab70e9d0dd9538fa5a9f67c3929",
-  "pdf_sha256": "b4557b3c3fe962a8802a982f94b1a8f5f6d27b12f33c401126fe9f743f52fbe4",
+  "docx_sha256": "5e552006f83e7f51718df66a75a2d10440470c4f9edaf9d9652ef6b2d1327223",
+  "pdf_sha256": "b14e64493aa81a2d3236d8e4cef93f02492cd530ca2f38ccd98771b3e125ef07",
   "rendered_pages_inspected": true,
   "source_claims_checked": true,
-  "source_claims_evidence": "Verified against sources: Hirano 2023 CI <1 at most levels in Neuro-2a; BMD10 0.41/0.38 vs 0.47 µM (fipronil interval 0.35-3.10); Khan 2013 ratio-dependent CI (1:1 gives 3.88/1.11 antagonistic, 1:6.79/1:4.84 gives 0.39/0.38 synergistic); Norris 2021 co-toxicity factors recalculated (-81.3, +71.2, -68.3, +8.3) and LD50 (1.53 to 0.30 ng/mg); Kakko 2000 ATPase ~85% vs 40-50%; EPA 2004 unadjusted subgroup rates (25.3/15.2, 13.5/13.0, 5.93/4.56) with denominator conflicts noted; Mohamed 2004 seizures 2/7 fipronil-only. All pivotal claims match source records.",
+  "source_claims_evidence": "Verified against sources: Hirano 2023 CI <1 at most levels in Neuro-2a; BMD10 0.41/0.38 vs 0.47 uM (fipronil interval 0.35-3.10); Khan 2013 ratio-dependent CI (1:1 gives 3.88/1.11 antagonistic, 1:6.79/1:4.84 gives 0.39/0.38 synergistic); Norris 2021 co-toxicity factors recalculated (-81.3, +71.2, -68.3, +8.3) and LD50 (1.53 to 0.30 ng/mg); Kakko 2000 ATPase ~85% vs 40-50% (PBO alone effect noted); EPA 2004 unadjusted subgroup rates (25.3/15.2, 13.5/13.0, 5.93/4.56) with denominator conflicts noted; Mohamed 2004 seizures 2/7 fipronil-only. All pivotal claims match source records. PDF manually inspected: 16 pages, 6 figures embedded with matching captions, 5 tables legible. Title page uses Batang font. All section headings, figure captions, table cells, and references in English.",
   "pdf_exported_from_final_docx": true,
-  "page_count": 17,
+  "page_count": 16,
   "figures_embedded": 6,
   "tables_embedded": 5,
   "rubric": {
