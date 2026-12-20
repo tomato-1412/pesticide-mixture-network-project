@@ -1,6 +1,6 @@
 # Solar Pro4: final report handoff
 
-Write the report from the current source package in a fresh session. The fixed block sequence, four prepared PNGs and two editable tables are defined in [report_layout.json](../experiment/report_input/report_layout.json). Solar writes the scientific prose and invokes the assembler; the assembler supplies only layout, source-backed displays and selected verified references. Earlier DOCX/PDF files and old generated prose scripts are outputs, not inputs.
+Write the report from the current source package in a fresh session. The fixed block sequence, six required figures and five editable tables are defined in [report_layout.json](../experiment/report_input/report_layout.json). Solar writes only the scientific prose for the named slots and invokes the assembler; the assembler creates the DOCX from the fixed layout, source-backed displays and selected verified references. Do not directly author or edit the DOCX. Earlier DOCX/PDF files and old generated prose scripts are outputs, not inputs.
 
 ## Evidence review before assembly
 
@@ -31,4 +31,4 @@ The PDF must be exported from the final DOCX, in English, with at most 20 pages 
 | Skill use and reproducibility | Does the report agree with the current source package and fixed layout? |
 | Additional interpretation | Does added literature inform the health question without claiming a human mixture diagnosis? |
 
-Record the PDF page count, four figure identities and two table identities, current DOCX/PDF hashes, source-to-page checks and any remaining limitation. A separate self-written checklist cannot replace the pipeline or direct source review.
+Record the PDF page count, six figure identities and five table identities, current DOCX/PDF hashes, source-to-page checks and any remaining limitation. A separate self-written checklist cannot replace the pipeline or direct source review.
