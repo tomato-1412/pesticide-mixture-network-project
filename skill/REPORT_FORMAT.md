@@ -1,0 +1,16 @@
+# Final report format
+
+Use this structure as the default for the English DOCX. Adjust heading wording or the space given to a section when that improves the scientific explanation; keep the sequence of question, data, measured results, interpretation and conclusion.
+
+1. **Title page:** report title, Author: Solar Pro4, date. Start the report on the next page.
+2. **Executive summary:** one short paragraph stating the selected pairs, the most important measured difference, and the bounded health implication. Do not repeat the conclusion word for word.
+3. **Research question and pair selection:** explain why each pair was chosen and distinguish workbook co-listing from measured exposure.
+4. **Data sources and analysis:** show what PubChem, ChEMBL, UniProt and Reactome contributed; explain the identifier joins and how the workbook, CI, co-toxicity and subgroup comparisons were calculated. Keep source identity separate from biological inference.
+5. **Results:** use separate subsections for (a) deltamethrin or permethrin + fipronil, (b) pyrethrins + PBO, and (c) neural, human and individual-difference context. Present measured mixture results before proposed mechanisms. Put each selected figure next to the result it explains.
+6. **Integrated discussion and limitations:** compare the two lines without combining incompatible endpoints. State shared limitations once here; keep a short qualification next to any result that would otherwise be misleading.
+7. **Conclusion:** answer the research question directly and state what remains a possibility rather than a demonstrated human effect.
+8. **References:** use consistent citations with verified DOI or official source URL. Include only sources actually used in the report.
+
+Embed the actual prepared figures as legible images with numbered captions and discuss them in the text. FIG_B, FIG_E, FIG_F and FIG_G cover different analytical questions and are the starting set; add or substitute another indexed figure when it communicates the evidence better. A list of figure filenames is not a figure. Use compact tables for precise values, not as the main way to tell the story. On A4 portrait, split a wide table instead of shrinking six or seven columns into unreadable text. Use clear heading styles, short paragraphs and a consistent citation style. Avoid placeholders, workflow instructions as report prose and repeated caveats.
+
+Export the final DOCX to PDF, inspect the rendered pages and confirm the PDF has **20 pages or fewer**, including the title page and references. Save both final files in the repository's `report/` folder.

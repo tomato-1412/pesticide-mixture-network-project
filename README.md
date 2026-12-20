@@ -9,7 +9,7 @@ The researcher selected two lines: **deltamethrin or permethrin + fipronil** (li
 | `data/` | Supplied workbook, selected database extracts, original papers/source extracts, claim ledger. |
 | `experiment/` | Analysis, reproducible figures and the [single report input manifest](experiment/report_input/manifest.json). |
 | `skill/` | Short [Solar Pro4 writing contract](skill/SKILL.md) and course criteria. |
-| `report/` | Final DOCX written and revised by Solar Pro4; optional PDF export; at most 20 pages. |
+| `report/` | Final DOCX written and revised by Solar Pro4, plus PDF exported from that DOCX; rendered PDF at most 20 pages. |
 
 The [course criteria](skill/ASSIGNMENT_CRITERIA.md) require Solar Pro4 to read the skill and the data/experiment materials when writing the final report. **Solar Pro4 alone authors or revises the report. The cover credits “Author: Solar Pro4,”** the model that actually writes it. Earlier generated reports are outputs to replace, not sources.
 
@@ -29,4 +29,4 @@ python experiment/scripts/check_data_integrity.py
 python experiment/scripts/check_report_input.py
 ```
 
-The report-writing step is direct DOCX creation and revision in `report/`; it does not require a Markdown draft or a rendering command. The source-linked analyses remain in `data/` and `experiment/analysis/`. Optional repository checks can help inspect a completed DOCX, but the final pages and scientific claims still need direct review.
+The report-writing step is direct DOCX creation and revision in `report/`; it does not require a Markdown draft or a rendering command. Export the final PDF from that DOCX and verify the PDF has no more than 20 pages. The source-linked analyses remain in `data/` and `experiment/analysis/`. Repository checks can help inspect the completed files, but the final pages and scientific claims still need direct review.
