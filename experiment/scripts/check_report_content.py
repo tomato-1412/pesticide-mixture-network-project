@@ -61,8 +61,8 @@ def main() -> int:
     with ZipFile(path) as archive:
         images = [name for name in archive.namelist() if name.startswith("word/media/")
                   and name.lower().endswith((".png", ".jpg", ".jpeg"))]
-    if not images:
-        failures.append("No analysis image is embedded in the DOCX; a table of figure names is not a figure")
+    if len(images) < 4:
+        failures.append(f"Only {len(images)} analysis image file(s) embedded; four distinct, relevant figures are the project acceptance target")
 
     # These checks protect the study's actual comparison, without forcing
     # every database audit, gene, reference, or prepared image into the report.

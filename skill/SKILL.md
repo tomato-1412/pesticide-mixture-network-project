@@ -5,6 +5,8 @@ description: Write the selected insecticide-mixture report from the verified Git
 
 # Report writing
 
+**Start with [SOLAR_REPORT_HANDOFF.md](SOLAR_REPORT_HANDOFF.md).** It maps each 20-point grading area to specific repository evidence, lists the factual errors in the failed outside draft, and gives the final checks. Read it before authoring the report.
+
 The researcher has already authorized the final report. When asked to produce it, start creating the DOCX immediately. An empty `report/` is the starting state, not a reason to ask whether to write the report or which format to use. Use `skill/REPORT_FORMAT.md` for the default section order and layout.
 
 Read `experiment/report_input/manifest.json` and its referenced findings, figures, tables, sources and verified references. Open `skill/FIGURE_GALLERY.md` to see and download the prepared PNGs; the figure index also gives direct image URLs. Use the underlying `data/` and `experiment/` records to check central claims. Write a concise **English** data-mining report that answers the research question using all core finding groups. Solar Pro4 alone authors and revises the scientific prose, interpretation and conclusion. The supplied data, figures and citations are inputs, not paragraphs to copy.

@@ -68,10 +68,8 @@ def main() -> int:
 
     issues = []
     suggestions = []
-    if not images:
-        issues.append("no embedded analysis figure; see experiment/report_input/figure_index.csv")
-    elif len(images) < 4:
-        suggestions.append("inspect whether the selected figures cover the core comparisons; four are recommended in the manifest")
+    if len(images) < 4:
+        issues.append(f"only {len(images)} embedded image file(s); four distinct, relevant figures are the project acceptance target")
     if any(columns > 4 for columns in table_columns):
         suggestions.append("inspect tables wider than four columns for readability")
     if long_paragraphs:
