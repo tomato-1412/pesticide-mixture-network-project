@@ -1,0 +1,19 @@
+# EPA 2004 incident-review reconciliation
+
+**Primary source:** [US EPA, *Review of Piperonyl butoxide Incident Reports*, May 10, 2004](https://archive.epa.gov/pesticides/chemicalsearch/chemical/foia/web/pdf/067501/067501-2004-05-10a.pdf), 1993–1998 Poison Control Center reports. The downloaded source PDF is retained in `../../data/literature/epa_2004_pbo_incident_review.pdf`. Osimitz et al. (2009) covers **2001–2003** and is a different dataset. This audit was checked 2026-12-20.
+
+## Reproducible conflict check
+
+`../../data/literature/epa_2004_subgroup_extract.csv` transcribes Tables 1–5; `../../data/literature/epa_2004_table6_symptoms.csv` transcribes Table 6. Run `python experiment/scripts/analyze_epa_incidents.py` for the subgroup rates and cross-check. Tables 1–2 give determined-outcome denominators **7,105 with PBO and 4,489 without PBO** (146+3,992+2,967 and 435+2,652+1,402). The paragraph before Table 6 instead gives **4,532 with PBO and 7,175 without PBO**. These are neither identical nor reconciled by the text. Tables 3–5 imply approximately **752 with PBO** and **475 without PBO** moderate-or-worse cases when their rounded percentages are multiplied by their own denominators. The paragraph before Table 6 instead assigns **479 with PBO** and **760 without PBO**. The approximate values are closer to the *opposite* product labels, but rounding and possibly different inclusion rules prevent a definitive repair. **Do not flip the labels or use either set as a clean pooled rate.**
+
+The source's Table 6 reports 20 within-moderate-case symptom comparisons: 12 ratios above 1 and 8 below 1. It labels dyspnea 1.93, dermal irritation/pain 1.71, cough/choke 1.49, eye irritation/pain 0.62, and corneal abrasion 0.38 for with-PBO versus without-PBO products. Because the denominator/product-label conflict is unresolved, treat these as **source-reported conditional patterns under a reconciliation flag**, not verified causal or population risk ratios. The source speculates that different product forms could explain lower eye symptoms. Do not select only the ratios above 1.
+
+There is an additional textual inconsistency: the paragraph below Table 5 says none of its outcome ratios exceeds 1.3, while Table 3 reports 1.66 for occupational moderate-or-worse outcomes. Preserve the table value with its source location; do not silently harmonize the prose.
+
+## Group-level exploration
+
+Tables 3–5 report moderate-or-worse percentages of **25.3 vs 15.2** for occupational cases, **13.5 vs 13.0** for nonoccupational people age 6+, and **5.93 vs 4.56** for children under 6 (with PBO vs without PBO). The recomputed rate ratios are **1.66, 1.04 and 1.30** after rounding, recorded in `epa_subgroup_analysis.csv`. These are *stratified report proportions*, not individual susceptibility or adjusted causal effects. The subgroup categories differ in age and exposure setting; route, dose and formulation are not controlled. The occupational denominator is particularly small (146 vs 435 determined outcomes). The source's internal aggregate inconsistency should be displayed alongside this exploratory comparison.
+
+## Report decision
+
+For Axis B, the directly measured mosquito outcome still supports testing conditional efficacy. Human product data identify respiratory and skin symptoms as **follow-up endpoints**, while Osimitz 2009's later exact-pair study did not find special risk among people with asthma or allergies. The EPA internal conflict lowers confidence in any claim that PBO increased or did not increase overall human illness. Use one small audit table and a balanced symptom visual; avoid the former figure's near-equal pooled bars. The useful data-mining finding is the **cross-table inconsistency plus subgroup variation**, not an invented pooled causal estimate.

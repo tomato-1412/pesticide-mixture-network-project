@@ -1,0 +1,22 @@
+gene_symbol,uniprot_accession,reactome_stable_id,pathway_name,request_url,accessed_date,inference_limit
+SCN1A,P35498,R-HSA-445095,Interaction between L1 and Ankyrins,https://reactome.org/ContentService/data/mapping/UniProt/P35498/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect
+SCN1A,P35498,R-HSA-5576892,Phase 0 - rapid depolarisation,https://reactome.org/ContentService/data/mapping/UniProt/P35498/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect
+SCN8A,Q9UQD0,R-HSA-445095,Interaction between L1 and Ankyrins,https://reactome.org/ContentService/data/mapping/UniProt/Q9UQD0/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect
+SCN8A,Q9UQD0,R-HSA-5576892,Phase 0 - rapid depolarisation,https://reactome.org/ContentService/data/mapping/UniProt/Q9UQD0/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect
+GABRA1,P14867,R-HSA-1236394,Signaling by ERBB4,https://reactome.org/ContentService/data/mapping/UniProt/P14867/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect
+GABRA1,P14867,R-HSA-977443,GABA receptor activation,https://reactome.org/ContentService/data/mapping/UniProt/P14867/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect
+GABRB3,P28472,R-HSA-1236394,Signaling by ERBB4,https://reactome.org/ContentService/data/mapping/UniProt/P28472/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect
+GABRB3,P28472,R-HSA-977443,GABA receptor activation,https://reactome.org/ContentService/data/mapping/UniProt/P28472/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect
+CES1,P23141,R-HSA-2022377,Metabolism of Angiotensinogen to Angiotensins,https://reactome.org/ContentService/data/mapping/UniProt/P23141/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect
+CES1,P23141,R-HSA-211945,Phase I - Functionalization of compounds,https://reactome.org/ContentService/data/mapping/UniProt/P23141/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect
+CES1,P23141,R-HSA-5578768,Physiological factors,https://reactome.org/ContentService/data/mapping/UniProt/P23141/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect
+CES1,P23141,R-HSA-9749641,Aspirin ADME,https://reactome.org/ContentService/data/mapping/UniProt/P23141/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect
+CES2,O00748,R-HSA-211945,Phase I - Functionalization of compounds,https://reactome.org/ContentService/data/mapping/UniProt/O00748/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect
+CES2,O00748,R-HSA-9749641,Aspirin ADME,https://reactome.org/ContentService/data/mapping/UniProt/O00748/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect
+CYP3A4,P08684,R-HSA-211945,Phase I - Functionalization of compounds,https://reactome.org/ContentService/data/mapping/UniProt/P08684/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect
+CYP3A4,P08684,R-HSA-211981,Xenobiotics,https://reactome.org/ContentService/data/mapping/UniProt/P08684/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect
+CYP3A4,P08684,R-HSA-5423646,Aflatoxin activation and detoxification,https://reactome.org/ContentService/data/mapping/UniProt/P08684/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect
+CYP3A4,P08684,R-HSA-9027307,Biosynthesis of maresin-like SPMs,https://reactome.org/ContentService/data/mapping/UniProt/P08684/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect
+CYP3A4,P08684,R-HSA-9749641,Aspirin ADME,https://reactome.org/ContentService/data/mapping/UniProt/P08684/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect
+CYP3A4,P08684,R-HSA-9754706,Atorvastatin ADME,https://reactome.org/ContentService/data/mapping/UniProt/P08684/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect
+CYP3A4,P08684,R-HSA-9757110,Prednisone ADME,https://reactome.org/ContentService/data/mapping/UniProt/P08684/pathways,2026-12-20,protein_to_pathway_mapping_not_chemical_effect

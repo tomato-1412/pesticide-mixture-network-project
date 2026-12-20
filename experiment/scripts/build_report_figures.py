@@ -77,49 +77,69 @@ def pbo_endpoint_figure() -> None:
 
 
 def human_product_outcome_figure() -> None:
-    """Keep the two EPA denominators separate in adjacent panels."""
-    rows = load_csv("data/literature/epa_pyrethrins_pbo_product_outcomes.csv")
-    by_name = {row["measure"]: row for row in rows}
-
-    def percentages(row: dict[str, str]) -> tuple[float, float]:
-        return (
-            100 * int(row["pyrethrins_pbo_count"]) / int(row["pyrethrins_pbo_denominator"]),
-            100 * int(row["pyrethrins_only_count"]) / int(row["pyrethrins_only_denominator"]),
-        )
-
+    """Show stratified rates and balanced symptoms, flagging source-label conflict."""
+    groups = load_csv("experiment/analysis/epa_subgroup_analysis.csv")
+    symptoms = {r["symptom"]: r for r in load_csv("data/literature/epa_2004_table6_symptoms.csv")}
     colors = ["#c44e52", "#4c78a8"]
-    fig, axes = plt.subplots(1, 2, figsize=(9.2, 4.7), gridspec_kw={"width_ratios": [0.9, 2.1]}, layout="constrained")
+    fig, axes = plt.subplots(1, 2, figsize=(10.0, 4.8), gridspec_kw={"width_ratios": [1.15, 1]}, layout="constrained")
+    labels = ["Occupational", "Nonoccupational\n(age 6+)", "Under age 6"]
+    x = np.arange(len(groups))
+    axes[0].bar(x - 0.18, [float(r["with_pbo_moderate_percent"]) for r in groups],
+                width=0.35, color=colors[0], label="With PBO")
+    axes[0].bar(x + 0.18, [float(r["without_pbo_moderate_percent"]) for r in groups],
+                width=0.35, color=colors[1], label="Without PBO")
+    axes[0].set_xticks(x, labels)
+    axes[0].set_ylim(0, 29)
+    axes[0].set_ylabel("Moderate-or-worse cases (%)")
+    axes[0].set_title("EPA Tables 3–5: subgroup rates", weight="bold", fontsize=10)
+    axes[0].legend(frameon=False, fontsize=8)
 
-    aggregate = by_name["Moderate or worse outcome"]
-    values = percentages(aggregate)
-    bars = axes[0].bar(["Pyrethrins\n+ PBO", "Pyrethrins\nonly"], values, color=colors, width=0.65)
-    axes[0].set_title("Overall moderate-or-worse\noutcome", weight="bold", fontsize=10)
-    axes[0].set_ylim(0, 14)
-    axes[0].set_ylabel("Cases (%)")
-    for bar, count, denom in zip(bars, [479, 760], [4532, 7175]):
-        axes[0].text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.35,
-                     f"{bar.get_height():.1f}%\n({count}/{denom})", ha="center", va="bottom", fontsize=8)
-
-    selected = ["Dyspnea", "Cough or choking", "Skin irritation or pain", "Rash"]
-    y = np.arange(len(selected))
-    paired = [percentages(by_name[name]) for name in selected]
-    bars1 = axes[1].barh(y - 0.18, [x[0] for x in paired], height=0.34, color=colors[0], label="Pyrethrins + PBO (n=479)")
-    bars2 = axes[1].barh(y + 0.18, [x[1] for x in paired], height=0.34, color=colors[1], label="Pyrethrins only (n=760)")
-    axes[1].set_yticks(y, selected)
+    chosen = ["Dyspnea", "Dermal irritation or pain", "Cough or choking",
+              "Throat irritation", "Eye irritation or pain", "Corneal abrasion"]
+    ratios = [float(symptoms[name]["reported_ratio"]) for name in chosen]
+    y = np.arange(len(chosen))
+    axes[1].barh(y, ratios, color=[colors[0] if r >= 1 else colors[1] for r in ratios])
+    axes[1].axvline(1, color="#444444", linewidth=1)
+    axes[1].set_yticks(y, chosen)
     axes[1].invert_yaxis()
-    axes[1].set_xlim(0, 34)
-    axes[1].set_xlabel("Within moderate-or-worse cases (%)")
-    axes[1].set_title("Selected symptoms within that subset", weight="bold", fontsize=10)
-    axes[1].legend(frameon=False, fontsize=8, loc="lower right")
-    for bars in (bars1, bars2):
-        for bar in bars:
-            axes[1].text(bar.get_width() + 0.4, bar.get_y() + bar.get_height() / 2,
-                         f"{bar.get_width():.1f}", va="center", fontsize=7.5)
+    axes[1].set_xlim(0, 2.2)
+    axes[1].set_xlabel("Table 6 source-reported conditional ratio")
+    axes[1].set_title("Selected symptoms: both directions", weight="bold", fontsize=10)
+    for i, value in enumerate(ratios):
+        axes[1].text(value + 0.04, i, f"{value:.2f}", va="center", fontsize=8)
     for ax in axes:
         ax.grid(axis="y" if ax is axes[0] else "x", alpha=0.16)
         ax.set_axisbelow(True)
-    fig.suptitle("Human reports for pyrethrins products with vs without PBO", weight="bold", fontsize=12)
+    fig.suptitle("EPA 1993–1998: Tables 1–5 conflict with Table 6 group totals", weight="bold", fontsize=11)
     fig.savefig(OUT / "figure_c_human_product_outcomes.png", dpi=300, facecolor="white")
+    plt.close(fig)
+
+
+def gene_pathway_figure() -> None:
+    """Display the two pathway modules and the inference boundary."""
+    fig, ax = plt.subplots(figsize=(8.5, 4.5), layout="constrained")
+    ax.set_xlim(0, 8.5)
+    ax.set_ylim(0, 4.5)
+    ax.axis("off")
+    boxes = [
+        (0.3, 2.9, 3.6, 1.0, "NaV module: SCN1A / SCN8A\nPyrethroid class context\nReactome 5576892*", "#e7eef5"),
+        (4.6, 2.9, 3.6, 1.0, "GABA-A module: GABRA1 / GABRB3\nFipronil binding: activity 12563718\nReactome 977443", "#e7eef5"),
+        (0.3, 1.25, 3.6, 0.9, "Observed binary result\nNeuro-2a 24-h viability CI < 1", "#dcebd9"),
+        (4.6, 1.25, 3.6, 0.9, "Separate human phenotype\nFipronil-only agitation / seizures", "#fff0d8"),
+        (2.4, 0.35, 3.7, 0.7, "Testable pair endpoint: acute neural function", "#e8e4f0"),
+    ]
+    for x, y, w, h, label, fill in boxes:
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.03",
+                                    facecolor=fill, edgecolor="#59636e", linewidth=1))
+        ax.text(x + w / 2, y + h / 2, label, ha="center", va="center", fontsize=9)
+    for start, end in [((2.1, 2.9), (2.1, 2.18)), ((6.4, 2.9), (6.4, 2.18)),
+                       ((2.1, 1.25), (3.7, 1.07)), ((6.4, 1.25), (4.8, 1.07))]:
+        ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=13,
+                                     linewidth=1.3, linestyle="--", color="#a35f17"))
+    ax.text(4.25, 4.25, "Separate protein pathways → inferred convergence", ha="center", weight="bold", fontsize=11)
+    ax.text(4.25, 0.05, "* Reactome 5576892 is a cardiac depolarisation event; neuronal NaV role is from UniProt.",
+            ha="center", va="bottom", fontsize=7.4)
+    fig.savefig(OUT / "figure_e_gene_pathway.png", dpi=300, facecolor="white")
     plt.close(fig)
 
 
@@ -139,7 +159,7 @@ def evidence_chain_figure() -> None:
         (4.65, "B  Pyrethrins + PBO", [
             "SELECTED\nEight class product cases",
             "MEASURED\n24-h death ↑; 1-h knockdown ↓",
-            "HEALTH POSSIBILITY\nRespiratory / skin symptoms\n(EPA product reports)",
+            "HEALTH ENDPOINT\nRespiratory / skin symptoms\n(EPA totals conflict)",
             "DECISION\nCompare actual 1:4 formulation",
         ]),
     ]
@@ -173,4 +193,5 @@ if __name__ == "__main__":
     pbo_endpoint_figure()
     human_product_outcome_figure()
     evidence_chain_figure()
-    print("Created four source-bound figures in experiment/figures/")
+    gene_pathway_figure()
+    print("Created five source-bound figures in experiment/figures/")

@@ -1,0 +1,5 @@
+Module,Protein records,Verified pathway or assay,Interpretation for report
+Sodium-channel function,SCN1A/NaV1.1; SCN8A/NaV1.6,Reactome R-HSA-5576892 is cardiac rapid depolarisation; UniProt records neuronal roles,Pyrethroid neural-channel context; no pair target measurement
+GABA-A inhibition,GABRA1/alpha1; GABRB3/beta3,Reactome R-HSA-977443 GABA receptor activation; fipronil ChEMBL activity 12563718,Neural excitation hypothesis and acute seizure endpoint; pair mediation untested
+Ester metabolism,CES1; CES2,Reactome R-HSA-211945 Phase I functionalization,Enzyme context for ester structures; no exact-pair metabolism assay
+Xenobiotic oxidation,CYP3A4,Reactome R-HSA-211981 Xenobiotics; PBO activity 5066653 / assay CHEMBL1613886,Qualified PBO screen; no demonstrated cause of mosquito or human outcomes

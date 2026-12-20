@@ -1,6 +1,6 @@
 Component,CAS / PubChem,Structural groups and target context,Source
 Deltamethrin,52918-63-5 / 40585,Ester and nitrile; pyrethroid NaV class context,PubChem 40585; ATSDR
 Permethrin,52645-53-1 / 40326,Ester and aromatic ether; pyrethroid NaV class context,PubChem 40326; ATSDR
-Fipronil,120068-37-3 / 3352,Phenylpyrazole and sulfoxide; human GABA-A binding IC50 33 nM,PubChem 3352; ChEMBL 12563718
+Fipronil,120068-37-3 / 3352,Phenylpyrazole and sulfoxide; human GABA-A binding IC50 33 nM,Activity 12563718; assay CHEMBL3073011
 Pyrethrins,8003-34-7 / 60202781,Variable multi-ester extract; sodium-channel class context,PubChem 60202781; ATSDR
-PBO,51-03-6 / 5794,Benzodioxole and ether; qualified CYP3A4 screening Potency 501.2 nM,PubChem 5794; ChEMBL 5066653
+PBO,51-03-6 / 5794,Benzodioxole and ether; qualified CYP3A4 screening Potency 501.2 nM,Activity 5066653; assay CHEMBL1613886

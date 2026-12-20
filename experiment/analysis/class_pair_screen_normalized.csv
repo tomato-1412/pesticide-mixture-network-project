@@ -1,0 +1,10 @@
+ingredient_1,ingredient_2,co_listed_cases,case_ids,normalization_rule,source_file
+Piperonyl butoxide (PBO),Pyrethrins,8,C-082;C-083;C-084;C-085;C-086;C-087;C-089;C-090,PBO alias and Zeta-cypermethrin capitalization/hyphen only,class_pesticide_ingredients.xlsx
+Prallethrin,d-Phenothrin,5,C-009;C-062;C-063;C-064;C-066,PBO alias and Zeta-cypermethrin capitalization/hyphen only,class_pesticide_ingredients.xlsx
+Cyphenothrin,Imiprothrin,3,C-008;C-034;C-036,PBO alias and Zeta-cypermethrin capitalization/hyphen only,class_pesticide_ingredients.xlsx
+Piperonyl butoxide (PBO),Prallethrin,3,C-077;C-078;C-079,PBO alias and Zeta-cypermethrin capitalization/hyphen only,class_pesticide_ingredients.xlsx
+Pyrethrins,페퍼민트오일,3,C-092;C-093;C-095,PBO alias and Zeta-cypermethrin capitalization/hyphen only,class_pesticide_ingredients.xlsx
+Deltamethrin,Piperonyl butoxide (PBO),2,C-024;C-025,PBO alias and Zeta-cypermethrin capitalization/hyphen only,class_pesticide_ingredients.xlsx
+Imiprothrin,Zeta-cypermethrin,2,C-035;C-037,PBO alias and Zeta-cypermethrin capitalization/hyphen only,class_pesticide_ingredients.xlsx
+Lambda-cyhalothrin,Piperonyl butoxide (PBO),2,C-044;C-045,PBO alias and Zeta-cypermethrin capitalization/hyphen only,class_pesticide_ingredients.xlsx
+Permethrin,Prallethrin,1,C-067,PBO alias and Zeta-cypermethrin capitalization/hyphen only,class_pesticide_ingredients.xlsx

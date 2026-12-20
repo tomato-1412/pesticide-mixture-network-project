@@ -10,6 +10,17 @@ from openpyxl import load_workbook
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "data/source/class_pesticide_ingredients.xlsx"
 OUTPUT = ROOT / "experiment/analysis/class_pair_screen.csv"
+NORMALIZED_OUTPUT = ROOT / "experiment/analysis/class_pair_screen_normalized.csv"
+
+
+def normalized_name(name: str) -> str:
+    """Merge only explicit spelling variants seen in this workbook."""
+    aliases = {
+        "PBO": "Piperonyl butoxide (PBO)",
+        "Zeta cypermethrin": "Zeta-cypermethrin",
+        "Zeta-Cypermethrin": "Zeta-cypermethrin",
+    }
+    return aliases.get(name, name)
 
 
 def main() -> None:
@@ -29,7 +40,17 @@ def main() -> None:
         writer.writerow(("ingredient_1", "ingredient_2", "co_listed_cases", "case_ids", "source_file"))
         for pair, case_ids in sorted(pairs.items(), key=lambda item: (-len(item[1]), item[0])):
             writer.writerow((*pair, len(case_ids), ";".join(case_ids), SOURCE.name))
-    print(f"{len(rows)-1} cases; {sum(map(len, pairs.values()))} two-ingredient cases; {len(pairs)} literal pairs")
+    normalized_pairs: dict[tuple[str, str], list[str]] = defaultdict(list)
+    for pair, case_ids in pairs.items():
+        normalized_pairs[tuple(sorted(map(normalized_name, pair)))].extend(case_ids)
+    with NORMALIZED_OUTPUT.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+        writer.writerow(("ingredient_1", "ingredient_2", "co_listed_cases", "case_ids", "normalization_rule", "source_file"))
+        for pair, case_ids in sorted(normalized_pairs.items(), key=lambda item: (-len(item[1]), item[0])):
+            writer.writerow((*pair, len(case_ids), ";".join(sorted(case_ids)),
+                             "PBO alias and Zeta-cypermethrin capitalization/hyphen only", SOURCE.name))
+    print(f"{len(rows)-1} cases; {sum(map(len, pairs.values()))} two-ingredient cases; "
+          f"{len(pairs)} literal pairs; {len(normalized_pairs)} normalized pairs")
 
 
 if __name__ == "__main__":
