@@ -1,6 +1,6 @@
 ﻿# Outcome-focused database refresh (2026-12-20)
 
-This file records **newly retrieved evidence**, not a report draft. Row-level data are in `../../data/database/selected_outcome_evidence.csv` (NEW01–NEW12). The important change is that “no evidence” was being used for several different gaps. There *is* additional functional and real-use evidence. What remains unmeasured is usually **the interaction in the same organism, dose, and endpoint as the proposed health claim**.
+This file records **newly retrieved evidence**, not a report draft. Row-level data are in `../../data/database/selected_outcome_evidence.csv` (NEW01–NEW14). The important change is that “no evidence” was being used for several different gaps. There *is* additional functional and real-use evidence. What remains unmeasured is usually **the interaction in the same organism, dose, and endpoint as the proposed health claim**.
 
 ## What changed for A
 
@@ -12,6 +12,12 @@ This file records **newly retrieved evidence**, not a report draft. Row-level da
 
 - **An exact-pair experiment separates interaction from PBO's own toxicity.** [Giddings et al. 2016](https://doi.org/10.1002/etc.3373) tested pyrethrins+PBO in freshwater amphipods. Below 4 µg/L PBO did not enhance pyrethrin toxicity. At 4–15 µg/L, the authors' additive analysis attributed a 1.4–1.6-fold LC50 decrease to genuine synergism, while PBO's direct toxicity contributed additional mixture toxicity up to 3.2-fold. This makes “PBO is a synergist” a **dose- and reference-dependent** conclusion. The study is neither a mosquito nor human exposure model.
 - **There are exact-ingredient human product studies, but no component-only comparator.** In a [randomized, assessor-blind head-lice product trial](https://doi.org/10.1186/1471-5945-10-6), 10/40 assessed children (25.0%) were louse-free after the pyrethrins+PBO product, and 4/44 assigned children (9.1%) reported at least one treatment-related adverse event; none was serious. Product schedules differed. In a [permethrin-resistant scabies series](https://doi.org/10.1080/09546634.2023.2242539), 27/34 (79.4%) improved after a **0.165% pyrethrins + 1.65% PBO foam** and 5/34 (14.7%) reported burning. These results are **not mutually comparable efficacy estimates**: indication, population, product concentration, route and schedule differ. They show that same-ingredient products have real human efficacy and tolerability data, which is more informative for a product decision than repeating EPA surveillance ratios. Neither study proves that PBO added benefit or caused a symptom.
+
+## Subsequent component-neural additions (NEW13–NEW14)
+
+NEW13 (Wang 2024, DOI 10.1016/j.envres.2024.119267) reports natural-pyrethrins-only SH-SY5Y injury, oxidative and mitochondrial changes, DNA damage, and zebrafish neural-development mRNA changes. NEW14 (Gao 2026, DOI 10.1016/j.neuro.2026.103518) reports Pyrethrin-II-only HT-22 ROS, JNK/p38 and mitochondrial responses, with NAC/JNK interventions. Both were added from PubMed XML abstracts and DOI/PMID metadata on 2026-12-20; exact figure values were not checked. These are selected-component neural studies, not PBO mixtures. Kakko 2000 is the separate paired rat synaptosome result. Neither mRNA change nor DNA damage establishes inherited mutation.
+
+The original 96-record exact-pair screen and twelve selected records predate these two component-specific additions. The fourteen-row table is a targeted combined evidence set; 14 is not the result of the 96-record search alone. No separate NEW13/14 search query or search date was retained, so none is asserted. Their inclusion follows the stated component-neural rule; source locations are in the evidence CSV.
 
 ## Decision for the next report
 

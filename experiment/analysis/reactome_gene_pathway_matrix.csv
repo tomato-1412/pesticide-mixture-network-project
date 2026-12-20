@@ -1,0 +1,14 @@
+reactome_stable_id,pathway_name,CES1,CES2,CYP3A4,GABRA1,GABRB3,SCN1A,SCN8A
+R-HSA-1236394,Signaling by ERBB4,0,0,0,1,1,0,0
+R-HSA-2022377,Metabolism of Angiotensinogen to Angiotensins,1,0,0,0,0,0,0
+R-HSA-211945,Phase I - Functionalization of compounds,1,1,1,0,0,0,0
+R-HSA-211981,Xenobiotics,0,0,1,0,0,0,0
+R-HSA-445095,Interaction between L1 and Ankyrins,0,0,0,0,0,1,1
+R-HSA-5423646,Aflatoxin activation and detoxification,0,0,1,0,0,0,0
+R-HSA-5576892,Phase 0 - rapid depolarisation,0,0,0,0,0,1,1
+R-HSA-5578768,Physiological factors,1,0,0,0,0,0,0
+R-HSA-9027307,Biosynthesis of maresin-like SPMs,0,0,1,0,0,0,0
+R-HSA-9749641,Aspirin ADME,1,1,1,0,0,0,0
+R-HSA-9754706,Atorvastatin ADME,0,0,1,0,0,0,0
+R-HSA-9757110,Prednisone ADME,0,0,1,0,0,0,0
+R-HSA-977443,GABA receptor activation,0,0,0,1,1,0,0

@@ -1,0 +1,9 @@
+case_id,pyrethrins_percent,pbo_percent,pbo_to_pyrethrins_min,pbo_to_pyrethrins_max,ratio_status,note
+C-082,0.1,0.368,3.68,3.68,fixed,Percentage ratio is a mass ratio only if both percentages use the same mass basis
+C-083,0.1,0.4,4.0,4.0,fixed,Percentage ratio is a mass ratio only if both percentages use the same mass basis
+C-084,0.15,0.63,4.2,4.2,fixed,Percentage ratio is a mass ratio only if both percentages use the same mass basis
+C-085,0.15 - 0.18,0.63 - 0.68,3.5,4.533,possible bounds from printed ranges,Percentage ratio is a mass ratio only if both percentages use the same mass basis
+C-086,0.15~0.2,0.35~0.63,1.75,4.2,possible bounds from printed ranges,Percentage ratio is a mass ratio only if both percentages use the same mass basis
+C-087,0.18,0.68,3.778,3.778,fixed,Percentage ratio is a mass ratio only if both percentages use the same mass basis
+C-089,0.2,0.35,1.75,1.75,fixed,Percentage ratio is a mass ratio only if both percentages use the same mass basis
+C-090,0.2,0.368,1.84,1.84,fixed,Percentage ratio is a mass ratio only if both percentages use the same mass basis

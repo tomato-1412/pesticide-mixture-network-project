@@ -62,6 +62,7 @@ def check() -> None:
         assert int(item["reactome_human_pathways"]) == path_counts[item["uniprot_accession"]]
         assert int(item["uniprot_disease_comment_count"]) >= 0
     assert len({item["evidence_id"] for item in outcomes}) == len(outcomes)
+    assert {item["evidence_id"] for item in outcomes} == {f"NEW{i:02}" for i in range(1, 15)}
     claim_ids = {item["claim_id"] for item in ledger}
     assert len(claim_ids) == len(ledger)
     for item in ledger:
@@ -104,6 +105,22 @@ def check() -> None:
     assert sum(item["candidate_origin"] == "class_workbook" for item in candidates) == 9
     shared_go = rows("../experiment/analysis/go_shared_processes.csv")
     assert len(shared_go) == 16
+    numeric = rows("database/outcome_numeric_evidence.csv")
+    assert len(numeric) >= 29
+    assert {"NEW13", "NEW14"} <= {item["evidence_id"] for item in numeric}
+    for item in numeric:
+        assert item["DOI"] and item["source_location"] and item["missing_or_unit_note"] is not None
+        if item["value"] != "NA":
+            assert item["value_unit"] != "NA", item
+    network = rows("../experiment/analysis/pair_network_summary.csv")
+    assert len(network) == 9 and sum(int(x["cases"]) for x in network) == 29
+    assert sum(int(x["cases"]) for x in network if x["contains_pbo"] == "true") == 15
+    ratios = rows("../experiment/analysis/pyrethrins_pbo_product_ratios.csv")
+    assert len(ratios) == 8
+    matrix = rows("../experiment/analysis/reactome_gene_pathway_matrix.csv")
+    assert len(matrix) == 13
+    findings = rows("../experiment/analysis/integrated_research_findings.csv")
+    assert len({x["claim_id"] for x in findings}) == len(findings) >= 9
     subgroups = rows("literature/epa_2004_subgroup_extract.csv")
     symptoms = rows("literature/epa_2004_table6_symptoms.csv")
     assert len(subgroups) == 3 and len(symptoms) == 20

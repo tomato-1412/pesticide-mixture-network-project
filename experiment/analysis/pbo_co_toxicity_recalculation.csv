@@ -1,5 +1,5 @@
-pbo_dose,time,endpoint,pyrethrins_mean_percent,pbo_mean_percent,mixture_mean_percent,simple_sum_percent,paper_factor,recomputed_factor,comparison
-2 ug per insect,1 h,knockdown,46.7,6.7,10.0,53.4,-81.2,-81.3,rounding agreement
-2 ug per insect,24 h,mortality,8.9,6.7,26.7,15.6,71.2,71.2,rounding agreement
-10 ug per insect,1 h,knockdown,46.7,21.7,21.7,68.4,-115.0,-68.3,discrepancy
-10 ug per insect,24 h,mortality,8.9,65.0,80.0,73.9,8.2,8.3,rounding agreement
+pbo_dose,time,endpoint,pyrethrins_mean_percent,pbo_mean_percent,mixture_mean_percent,simple_sum_percent,paper_factor,recomputed_factor,comparison,mixture_minus_simple_sum_percentage_points
+2 ug per insect,1 h,knockdown,46.7,6.7,10.0,53.4,-81.2,-81.3,rounding agreement,-43.4
+2 ug per insect,24 h,mortality,8.9,6.7,26.7,15.6,71.2,71.2,rounding agreement,11.1
+10 ug per insect,1 h,knockdown,46.7,21.7,21.7,68.4,-115.0,-68.3,discrepancy,-46.7
+10 ug per insect,24 h,mortality,8.9,65.0,80.0,73.9,8.2,8.3,rounding agreement,6.1

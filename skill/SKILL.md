@@ -7,11 +7,11 @@ description: Evidence and writing guide for the selected insecticide-mixture rep
 
 ## Scientific question
 
-When two selected insecticide ingredients are combined, does the measured response depart from the single-agent expectation, through which plausible biological route, and what does that mean for a health-relevant decision?
+When two selected insecticide ingredients are combined, does the measured response depart from the single-agent expectation, through which plausible biological route, and which neural-health effect is therefore possible?
 
 The researcher selected two lines of inquiry, comprising three combinations: **deltamethrin + fipronil and permethrin + fipronil (A)**, and **pyrethrins + piperonyl butoxide (PBO; B)**. A comes from a published neural-cell screen, not the supplied product workbook. B is co-listed in eight workbook cases. Explain these distinct selection routes briefly. Do not present them as a newly computed all-pair toxicity ranking. The report's center is the **interaction and its implications**, not a catalogue of IDs, genes, database queries, or data-quality checks.
 
-For each line, make the argument **selection reason → observed binary effect relative to individual ingredients → plausible, labelled mechanism → health-relevant outcome to test → conditional priority/selection/exclusion decision**. An evidence-backed possibility is a valid conclusion; a proven human mixture diagnosis is not required. State the useful inference first and the decisive transfer limit once.
+For each line, make the argument **selection reason → observed binary effect relative to individual ingredients → plausible, labelled mechanism → health-relevant outcome to test → one practical follow-up test**. An evidence-backed possibility is a valid conclusion; a proven human mixture diagnosis is not required. State the useful inference first and the decisive transfer limit once.
 
 ## Author and deliverable
 
@@ -31,7 +31,7 @@ The course limit is **20 rendered pages including cover and references**. Use on
 
 **Direct binary measurements are the strongest claims.** Keep organism/model, dose or ratio, time, endpoint, interaction reference, and source near each pivotal number. A single-agent assay, Reactome annotation, or functional group does not establish the binary mechanism. A gene-disease association does not mean mixture-induced mutation. Mark disease-related possibilities as hypotheses without repeating that caveat in every section. Verify pivotal numbers against original papers/source tables, not an old DOCX or AI summary. Cite each central claim near its statement and include only cited bibliography entries.
 
-The files are **reference material, not a required reading hierarchy**: `data/claim_ledger.csv`, `data/literature/`, `data/database/`, `experiment/analysis/`, and `experiment/figures/`. `skill/REPORT_BRIEF.md` contains a short claim map. The 7-gene/21-pathway map, EPA reconciliation, normalization count, and psychiatric screen belong in the report **only where they change an inference or answer a challenge**; none requires a full section, table or figure merely because a file exists. The cardiac Reactome NaV record does not establish a neural pathway or a common measured NaV–GABA-A pathway.
+Use experiment/analysis/integrated_research_findings.csv as the current result index and data/database/outcome_numeric_evidence.csv for one-endpoint-per-row values and source-review flags. The files are **reference material, not a required reading hierarchy**: `data/claim_ledger.csv`, `data/literature/`, `data/database/`, `experiment/analysis/`, and `experiment/figures/`. `skill/REPORT_BRIEF.md` contains a short claim map. The 7-gene/21-pathway map, EPA reconciliation, normalization count, and psychiatric screen belong in the report **only where they change an inference or answer a challenge**; none requires a full section, table or figure merely because a file exists. The cardiac Reactome NaV record does not establish a neural pathway or a common measured NaV–GABA-A pathway.
 
 Use tables and figures when they clarify **interaction, mechanism, or decision**. Preferred core displays: an A mixture-result display with CI clearly distinct from BMD10, and a B table/chart showing component-alone and mixture outcomes by dose and time. The existing Figure A is BMD10, **not a CI plot**. Do not include all prepared images to meet a count. Place images in reading order with one adjacent caption and avoid repeating plotted numbers in prose.
 

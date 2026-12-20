@@ -1,0 +1,10 @@
+ingredient_1,ingredient_2,cases,share_of_29_percent,contains_pbo,pbo_partner,case_ids,interpretation
+Piperonyl butoxide (PBO),Pyrethrins,8,27.6,true,Pyrethrins,C-082;C-083;C-084;C-085;C-086;C-087;C-089;C-090,workbook listing frequency; not population exposure
+Prallethrin,d-Phenothrin,5,17.2,false,NA,C-009;C-062;C-063;C-064;C-066,workbook listing frequency; not population exposure
+Cyphenothrin,Imiprothrin,3,10.3,false,NA,C-008;C-034;C-036,workbook listing frequency; not population exposure
+Piperonyl butoxide (PBO),Prallethrin,3,10.3,true,Prallethrin,C-077;C-078;C-079,workbook listing frequency; not population exposure
+Pyrethrins,페퍼민트오일,3,10.3,false,NA,C-092;C-093;C-095,workbook listing frequency; not population exposure
+Deltamethrin,Piperonyl butoxide (PBO),2,6.9,true,Deltamethrin,C-024;C-025,workbook listing frequency; not population exposure
+Imiprothrin,Zeta-cypermethrin,2,6.9,false,NA,C-035;C-037,workbook listing frequency; not population exposure
+Lambda-cyhalothrin,Piperonyl butoxide (PBO),2,6.9,true,Lambda-cyhalothrin,C-044;C-045,workbook listing frequency; not population exposure
+Permethrin,Prallethrin,1,3.4,false,NA,C-067,workbook listing frequency; not population exposure
