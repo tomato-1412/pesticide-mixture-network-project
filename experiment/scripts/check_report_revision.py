@@ -1,0 +1,71 @@
+"""Check known final-revision errors; emit source-linked coverage review aids."""
+import csv
+import re
+import sys
+from pathlib import Path
+from docx import Document
+from check_report_content import all_visible_text
+
+ROOT = Path(__file__).resolve().parents[2]
+
+def rows(path):
+    with (ROOT / path).open(encoding="utf-8-sig", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+def check(path):
+    doc = Document(path)
+    text = all_visible_text(path)
+    failures = []
+    if re.search(r"positive values indicate synergy|negative values indicate antagonism", text, re.I):
+        failures.append("Norris classification requires the inclusive +/-20 additive band, not sign alone")
+    for table in doc.tables:
+        for row in table.rows:
+            value = " | ".join(c.text for c in row.cells)
+            if re.search(r"(?<![\d.])\+?8\.3(?!\d)", value) and re.search(r"\b(?:slightly\s+)?synergistic\b", value, re.I):
+                failures.append("Norris +8.3 is additive, not synergistic")
+    if re.search(r"\[\s*(?:Figure|Fig\.)\s*\d+\s*:", text, re.I):
+        failures.append("Bracketed figure placeholder remains")
+
+    # Inspect caption-local drawing relationships, including paragraphs in tables.
+    paragraphs = list(doc.element.body.iter('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}p'))
+    def ptext(p):
+        return ''.join(n.text or '' for n in p.iter() if n.tag.endswith('}t'))
+    def caption(p):
+        return re.match(r'^\s*(?:Figure|Fig\.)\s*(\d+)\s*[:.\u2013-]', ptext(p), re.I)
+    def images(p):
+        return [n for n in p.iter() if n.tag.endswith('}blip')]
+    for i, p in enumerate(paragraphs):
+        match = caption(p)
+        if not match:
+            continue
+        nearby = images(p)
+        for direction in (-1, 1):
+            for distance in range(1, 4):
+                j = i + direction * distance
+                if not 0 <= j < len(paragraphs) or caption(paragraphs[j]):
+                    break
+                nearby += images(paragraphs[j])
+        if not nearby:
+            failures.append(f"Figure {match.group(1)} caption has no nearby image; inspect placement")
+        for image in nearby:
+            rid = image.get('{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed')
+            if not rid or rid not in doc.part.rels or doc.part.rels[rid].is_external:
+                failures.append(f"Figure {match.group(1)} has a missing or external image relationship")
+
+    refs = rows('data/literature/verified_references.csv')
+    known = {r['doi'].lower() for r in refs}
+    for doi in set(re.findall(r'10\.\d{4,9}/[^\s<>"\]]+', text)):
+        if doi.rstrip('.,;)').lower() not in known:
+            print('REVIEW: DOI not matched to reference master:', doi)
+    for row in rows('experiment/report_input/findings.csv'):
+        terms = [row['source_id'], row['value']]
+        present = any(t not in {'NA', 'reported', '0'} and t.lower() in text.lower() for t in terms)
+        print(f"REVIEW {row['finding_id']} ({row['priority']}): {'candidate text match' if present else 'inspect coverage'}; {row['endpoint']}; source {row['source_path']}")
+    print('REVIEW: match author-year/numbered citations to references manually; DOI matching alone is incomplete.')
+    print('REVIEW: BMD10 display needs all five source conditions and comparator limits; verify FIG_A or table, including fipronil 0.35-3.10.')
+    for failure in failures:
+        print('FAIL:', failure)
+    return 1 if failures else 0
+
+if __name__ == '__main__':
+    raise SystemExit(check(Path(sys.argv[1])))

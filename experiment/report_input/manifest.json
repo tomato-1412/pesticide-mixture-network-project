@@ -6,6 +6,7 @@
   "tables": "experiment/report_input/table_index.csv",
   "references": "data/literature/verified_references.csv",
   "institutional_references": "data/literature/institutional_references.csv",
+  "revision_notes": "experiment/report_input/REVISION_NOTES.md",
   "required_question_ids": [
     "selection",
     "database_link",
@@ -44,6 +45,9 @@
     "FIG_G"
   ],
   "source_sha256": {
+    "data/database/focus_assay_audit.csv": "731ccfe7630da8855b41431204fc8d083612a9eb0916bb122f485a4aaad037d9",
+    "data/database/reactome_selected_gene_pathways.csv": "875f9cfbf4120e3332992808a10811ab6d3fce136beede92d58847109e28f300",
+    "data/database/selected_chemical_crosswalk.csv": "19e0b2141ee9b518bbff6fa9c84efb34bcadc13b89e5b7c0268b7ca042f52ba2",
     "data/database/selected_outcome_evidence.csv": "49dfd4b2227073e20fe06f7c341448d3f14b4fb13ad1bd981c7e3b77f66856c8",
     "data/literature/hirano_2023_bmd10.csv": "83201e5dc1b5cec3695e090ce5a7b8405c6b9fc2d4c38ea5853e94365af4354c",
     "data/literature/hirano_2023_ci_classification.csv": "7686ff3053f1c76634dba5831a52bafd3195b63b813c442f298520cad274143f",
@@ -57,7 +61,7 @@
     "experiment/analysis/epa_reconciliation.md": "a93290decc59add964f87d05f4c0caeed04447b5ecfc9e628bf119bdcbf5eaa9",
     "experiment/analysis/epa_subgroup_analysis.csv": "c1b55afcabd434cec3bf7834bda3947ad2ca9692796a5f423cb8622422b9a74f",
     "experiment/analysis/pair_network_summary.csv": "b5d410301a2888a0df3d9c319ec13c4456b447d0eeb4ee489750728d34d64456",
-    "experiment/analysis/pbo_co_toxicity_recalculation.csv": "91045432ea25f1edc828eaefe34996863429152176fc4cf7b7a3b1452febcd72",
+    "experiment/analysis/pbo_co_toxicity_recalculation.csv": "0d46d4446d408f534a363583185d78003689413d5d56cbd72ee840eb9342ff1e",
     "experiment/analysis/psychiatric_evidence_audit.md": "1b3038a35588e98d2a68da057f5693173df7450c03f212b4b137c23f0a859cbf",
     "experiment/analysis/reactome_gene_pathway_matrix.csv": "362e67803411fc954335d33769785769b3a888f7ec6055f3db41b7b9c20e44b6",
     "experiment/analysis/report_gene_pathway_table.csv": "9ee65fd05d7da361735304fcd19a52d4597e27ac13335e633923e66e243192fd",
@@ -69,7 +73,8 @@
     "experiment/figures/figure_f_interaction_conditions.png": "1625b1fd6032937bc920bcbfed6d4ea3f776f3cac572fd07049cde60faeb287a",
     "experiment/figures/figure_g_rat_atpase.png": "26523cc0ce0e5845cd303e9e98e6e7edac9db27f95503112875e62f7b2fd8782",
     "experiment/figures/figure_h_class_pair_frequency.png": "1fda40f3c17814637a08add43cbb9f6e0eb6390f55e07dd2acd26e6a12e2c48a",
-    "experiment/input/pyrethrins_pbo_primary_endpoints.csv": "20e23acbd4983076a13a67c559f830ed367d91c3edd855060b4d22d7a5e31969"
+    "experiment/input/pyrethrins_pbo_primary_endpoints.csv": "20e23acbd4983076a13a67c559f830ed367d91c3edd855060b4d22d7a5e31969",
+    "experiment/report_input/REVISION_NOTES.md": "e16b7b180b563ed63028f09d417db662a33808f6a6f1eb426073382dfc3a89e0"
   },
   "note": "Indexes point to curated sources; Solar selects and explains results. Figures are recommendations, not prewritten report prose."
 }

@@ -141,7 +141,10 @@ def main():
     assert not ((by_gene["SCN1A"] | by_gene["SCN8A"]) & (by_gene["GABRA1"] | by_gene["GABRB3"]))
     write("experiment/analysis/reactome_gene_pathway_matrix.csv", list(matrix[0]), matrix)
 
+    from mixture_rules import co_toxicity_class
     factors = read("experiment/analysis/pbo_co_toxicity_recalculation.csv")
+    for row in factors:
+        row["interaction_category"] = co_toxicity_class(row["recomputed_factor"])
     for x in factors:
         x["mixture_minus_simple_sum_percentage_points"] = round(float(x["mixture_mean_percent"]) - float(x["simple_sum_percent"]), 1)
     write("experiment/analysis/pbo_co_toxicity_recalculation.csv", list(factors[0]), factors)

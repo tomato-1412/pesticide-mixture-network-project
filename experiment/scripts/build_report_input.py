@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+from mixture_rules import co_toxicity_class
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -70,7 +71,7 @@ def main():
             row["pbo_dose"] + "; mixture " + row["mixture_mean_percent"] + "% versus simple sum " + row["simple_sum_percent"] + "%",
             "screening rule, not p-value; printed 10 µg/1 h value -115 disagrees with -68.3 recalculation",
             "10.3390/insects12020154", "Tables 1-2 PBO rows", "experiment/input/pyrethrins_pbo_primary_endpoints.csv",
-            "dose/time-specific; do not merge with separate LD50 experiment", "FIG_F", "TAB_NORRIS"))
+            co_toxicity_class(row["recomputed_factor"]) + "; F > 20 synergistic; F < -20 antagonistic; -20 <= F <= 20 additive; screening, not significance; separate from LD50", "FIG_F", "TAB_NORRIS"))
     results += [
         finding("F05L", "mixture_effect", "B", "core", "published_observation", "Aedes aegypti", "24 h mortality LD50", "1.53 to 0.30", "ng pyrethrins/mg insect", "pyrethrins alone versus pyrethrins + 2 µg PBO", "reported intervals 1.0-3.3 and 0.19-0.44", "10.3390/insects12020154", "Table 3", "data/literature/norris_bloomquist_2021_original.pdf", "separate dose-response design", "NA", "NA"),
         finding("F05G", "mixture_effect", "B", "core", "published_observation", "Hyalella azteca", "synergistic LC50 component", "1.4-1.6", "fold decrease", "4-15 µg/L PBO with pyrethrins", "below 4 µg/L no enhancement; PBO direct toxicity is separate", "10.1002/etc.3373", "abstract", "data/database/selected_outcome_evidence.csv", "waterborne amphipod model; distinguish interaction from PBO direct toxicity", "NA", "NA"),
@@ -81,6 +82,13 @@ def main():
         finding("F07M", "psychiatric_context", "both", "supporting", "published_observation", "6455 US adults", "depressive symptoms association", "1.28", "weighted odds ratio", "top versus bottom urinary 3-PBA tertile", "95% CI 1.00-1.63; nonspecific pyrethroid metabolite, observational", "PMID:35904735", "psychiatric evidence audit", "experiment/analysis/psychiatric_evidence_audit.md", "not selected-pair causation or individual susceptibility measurement", "NA", "NA"),
         finding("F07G", "psychiatric_context", "A", "supporting", "mechanistic_context", "human genetic samples", "GABRA1/GABRB3 psychiatric association", "reported", "qualitative", "inherited genetic variation", "no chemical exposure; not induced mutation", "PMID:14706423;PMID:24755890", "psychiatric evidence audit", "experiment/analysis/psychiatric_evidence_audit.md", "reason to examine behavioral endpoints, not mixture diagnosis", "FIG_E", "NA"),
     ]
+    for row in results:
+        if row["finding_id"] in {"F03B", "F03C"}:
+            row["comparator"] = "fipronil alone BMD10 0.47 uM; BMDL10 0.35; BMDU10 3.10; full five-condition table in source"
+        if row["finding_id"] == "F05G":
+            row["uncertainty"] += "; direct PBO toxicity contributes additional mixture toxicity up to 3.2-fold; do not add or multiply the fold values"
+        if row["finding_id"] == "F06R":
+            row["interpretation_scope"] += "; NEW13 ATP/mitochondrial changes; NEW14 ROS and JNK/p38, partial NAC reversal and JNK-inhibitor attenuation; no PBO coexposure"
     write("findings.csv", FIELDS, results)
 
     figures = [
@@ -102,14 +110,16 @@ def main():
         ("TAB_PAIR", "experiment/analysis/pair_network_summary.csv", "ingredient_1;ingredient_2;cases", "F01A;F01B", "optional"),
         ("TAB_DB", "experiment/analysis/cross_database_link_map.csv", "ingredient;pubchem_cid;molecule_chembl_id;activity_id;assay_chembl_id;target_or_gene", "F02A", "supporting"),
         ("TAB_PATHWAY", "experiment/analysis/report_gene_pathway_table.csv", "Module;Gene / UniProt protein name / accession;Verified pathway or assay;Interpretation for report", "F02A;F02B", "supporting"),
-        ("TAB_NORRIS", "experiment/analysis/pbo_co_toxicity_recalculation.csv", "pbo_dose;time;endpoint;recomputed_factor;mixture_minus_simple_sum_percentage_points", "F05N1;F05N2;F05N3;F05N4", "supporting"),
+        ("TAB_NORRIS", "experiment/analysis/pbo_co_toxicity_recalculation.csv", "pbo_dose;time;endpoint;recomputed_factor;interaction_category;mixture_minus_simple_sum_percentage_points", "F05N1;F05N2;F05N3;F05N4", "supporting"),
         ("TAB_EPA", "experiment/analysis/epa_subgroup_analysis.csv", "population;with_pbo_moderate_percent;without_pbo_moderate_percent", "F07P;F07I", "optional"),
     ]
     table_fields = ("table_id", "path", "columns", "finding_ids", "priority")
     write("table_index.csv", table_fields, [dict(zip(table_fields, r)) for r in tables])
 
     source_paths = sorted({r["source_path"] for r in results} | {r[1] for r in figures} |
-                          {r[1] for r in tables} | {"data/literature/verified_references.csv", "data/literature/institutional_references.csv"})
+                          {r[1] for r in tables} | {"data/literature/verified_references.csv", "data/literature/institutional_references.csv",
+                          "experiment/report_input/REVISION_NOTES.md", "data/database/focus_assay_audit.csv",
+                          "data/database/selected_chemical_crosswalk.csv", "data/database/reactome_selected_gene_pathways.csv"})
     def sha(p):
         content = (ROOT / p).read_bytes()
         if Path(p).suffix.lower() in {".csv", ".md", ".json", ".py"}:
@@ -122,6 +132,7 @@ def main():
         "tables": "experiment/report_input/table_index.csv",
         "references": "data/literature/verified_references.csv",
         "institutional_references": "data/literature/institutional_references.csv",
+        "revision_notes": "experiment/report_input/REVISION_NOTES.md",
         "required_question_ids": ["selection", "database_link", "mixture_effect", "neural_bridge", "human_context", "individual_difference"],
         "priority_finding_ids": [r["finding_id"] for r in results if r["priority"] == "core"],
         "recommended_figure_ids": ["FIG_B", "FIG_E", "FIG_F", "FIG_G"],

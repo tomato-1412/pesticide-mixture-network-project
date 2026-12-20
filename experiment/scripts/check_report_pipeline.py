@@ -86,6 +86,7 @@ def main():
         "expected_pdf": str(expected_pdf),
     }
     commands = {
+        "revision": [sys.executable, str(ROOT / "experiment/scripts/check_report_revision.py"), str(args.docx)],
         "input": [sys.executable, str(ROOT / "experiment/scripts/check_report_input.py")],
         "content": [sys.executable, str(ROOT / "experiment/scripts/check_report_content.py"), str(args.docx)],
         "visual": [sys.executable, str(ROOT / "experiment/scripts/check_report_visuals.py"), str(args.docx), "--rendered-pdf", str(args.pdf)],
@@ -128,7 +129,7 @@ def main():
     print(f"{result['overall']}: {qa_path}")
     for name, value in checks.items():
         print(f"{name}: {'PASS' if value['pass'] else 'FAIL'}")
-        if not value["pass"] and value.get("output"):
+        if (not value["pass"] or name == "revision") and value.get("output"):
             print(value["output"])
     if not auto_pass:
         print("NEXT: Correct the listed failures in the DOCX or source inputs, export a new PDF from the corrected DOCX, and rerun this command. Do not submit.")

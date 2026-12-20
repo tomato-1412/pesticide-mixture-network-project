@@ -81,6 +81,16 @@ def check():
     assert next(r for r in findings if r["finding_id"] == "F07M")["question_id"] == "psychiatric_context"
     assert next(r for r in findings if r["finding_id"] == "F07I")["question_id"] == "individual_difference"
     assert {"TAB_DB", "TAB_PATHWAY"} <= table_ids
+    from mixture_rules import co_toxicity_class
+    assert [co_toxicity_class(x) for x in (-20.01, -20, 20, 20.01)] == ["antagonistic", "additive", "additive", "synergistic"]
+    factors = rows("experiment/analysis/pbo_co_toxicity_recalculation.csv")
+    assert [float(r["recomputed_factor"]) for r in factors] == [-81.3, 71.2, -68.3, 8.3]
+    assert [r["interaction_category"] for r in factors] == ["antagonistic", "synergistic", "antagonistic", "additive"]
+    bmd = rows("data/literature/hirano_2023_bmd10.csv")
+    expected = [(9.20,1.03,25.06),(5.62,0.83,24.43),(0.47,0.35,3.10),(0.41,0.31,0.90),(0.38,0.29,0.96)]
+    assert [tuple(float(r[k]) for k in ("bmd10_uM","bmdl10_uM","bmdu10_uM")) for r in bmd] == expected
+    paths = rows("data/database/reactome_selected_gene_pathways.csv")
+    assert len(paths) == 21 and len({r["uniprot_accession"] for r in paths}) == 7
     print(f"Report input valid: {len(findings)} findings, {len(figures)} figures, {len(tables)} table options, {len(references)} references")
 
 

@@ -4,6 +4,8 @@ Solar Pro4 writes and revises the **English** final report. Draft the title, bod
 
 ## Keep the report focused
 
+Read the source-linked [current revision notes](../experiment/report_input/REVISION_NOTES.md) when selecting and checking evidence. Apply them within the existing concise report, not as extra chapters.
+
 Answer the selected mixture question with a small number of decisive comparisons. Use only the data, figures and references needed to explain the result and its limits. The five 20-point grading areas are **review criteria, not five chapters or a quota of findings**. The complete PDF, including cover and references, must be at most 20 pages.
 
 | Grading area | Final review question |
