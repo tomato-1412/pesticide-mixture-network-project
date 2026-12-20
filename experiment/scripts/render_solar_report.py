@@ -1,0 +1,171 @@
+"""Assemble Solar-authored Markdown and report IDs into DOCX and a Word-rendered PDF.
+
+Usage: python experiment/scripts/render_solar_report.py solar-authored.md --output report/final.docx
+Directives on their own line: {{figure:FIG_B}}, {{table:TAB_NORRIS}}.
+Citations in text: [@10.3390/insects12020154]. The renderer never writes research prose.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import re
+from pathlib import Path
+
+from docx import Document
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.shared import Cm, Pt
+from pypdf import PdfReader
+
+ROOT = Path(__file__).resolve().parents[2]
+MANIFEST = ROOT / "experiment/report_input/manifest.json"
+FIGURE = re.compile(r"^\{\{figure:(FIG_[A-Z])\}\}$")
+TABLE = re.compile(r"^\{\{table:(TAB_[A-Z]+)\}\}$")
+CITE = re.compile(r"\[@(10\.[^\]]+)\]")
+
+
+def rows(path):
+    with (ROOT / path).open(encoding="utf-8-sig", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def render(source: Path, output: Path, pdf: Path | None, smoke_test=False):
+    from check_report_input import check
+    check()
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    figures = {r["figure_id"]: r for r in rows(manifest["figures"])}
+    tables = {r["table_id"]: r for r in rows(manifest["tables"])}
+    references = {r["doi"].lower(): r for r in rows(manifest["references"])}
+    content = source.read_text(encoding="utf-8-sig")
+    if not smoke_test and "Author: Solar Pro4" not in content:
+        raise ValueError("Solar-authored input must contain Author: Solar Pro4")
+    if not re.search(r"^# .+", content, re.M):
+        raise ValueError("Solar-authored input needs a report title as '# ...'")
+    used_refs = []
+
+    def cite(match):
+        doi = match.group(1).lower()
+        if doi not in references:
+            raise ValueError(f"DOI absent from verified references: {doi}")
+        if doi not in used_refs:
+            used_refs.append(doi)
+        r = references[doi]
+        first = r["authors_full"].split(";")[0].split()[-1]
+        return f"({first} et al., {r['publication_year']})" if ";" in r["authors_full"] else f"({first}, {r['publication_year']})"
+
+    doc = Document()
+    section = doc.sections[0]
+    section.page_width, section.page_height = Cm(21), Cm(29.7)
+    section.top_margin, section.bottom_margin = Cm(2), Cm(1.5)
+    section.left_margin = section.right_margin = Cm(3)
+    normal = doc.styles["Normal"]
+    normal.font.name, normal.font.size = "Batang", Pt(11)
+    normal.paragraph_format.line_spacing = 1.6
+    normal.paragraph_format.space_after = Pt(5)
+    for style in ("Title", "Heading 1", "Heading 2", "Heading 3"):
+        doc.styles[style].font.name = "Batang"
+    used_figures = []
+    used_tables = []
+    paragraphs = []
+
+    def flush():
+        if paragraphs:
+            doc.add_paragraph(CITE.sub(cite, " ".join(paragraphs)))
+            paragraphs.clear()
+
+    for raw in content.splitlines():
+        line = raw.strip()
+        if not line:
+            flush()
+            continue
+        m = FIGURE.fullmatch(line)
+        if m:
+            flush()
+            fid = m.group(1)
+            if fid not in figures:
+                raise ValueError(f"Unknown figure ID: {fid}")
+            item = figures[fid]
+            doc.add_picture(str(ROOT / item["path"]), width=Cm(15))
+            caption = doc.add_paragraph(f"Figure {len(used_figures)+1}. {item['caption_facts']}. {item['caption_limit']}.")
+            caption.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            used_figures.append(fid)
+            continue
+        m = TABLE.fullmatch(line)
+        if m:
+            flush()
+            tid = m.group(1)
+            if tid not in tables:
+                raise ValueError(f"Unknown table ID: {tid}")
+            item = tables[tid]
+            columns = item["columns"].split(";")
+            values = rows(item["path"])
+            tab = doc.add_table(rows=1, cols=len(columns))
+            tab.style = "Table Grid"
+            for cell, name in zip(tab.rows[0].cells, columns):
+                cell.text = name.replace("_", " ")
+            for value in values:
+                for cell, name in zip(tab.add_row().cells, columns):
+                    cell.text = value[name]
+            used_tables.append(tid)
+            continue
+        if line.startswith("# "):
+            flush()
+            doc.add_paragraph(CITE.sub(cite, line[2:]), style="Title")
+        elif line.startswith("## "):
+            flush()
+            doc.add_paragraph(CITE.sub(cite, line[3:]), style="Heading 1")
+        elif line.startswith("### "):
+            flush()
+            doc.add_paragraph(CITE.sub(cite, line[4:]), style="Heading 2")
+        elif line.startswith("- "):
+            flush()
+            doc.add_paragraph(CITE.sub(cite, line[2:]), style="List Bullet")
+        else:
+            paragraphs.append(line)
+    flush()
+    if not used_figures and not smoke_test:
+        raise ValueError("No analysis figure selected; use relevant figure IDs from the manifest")
+    if used_refs:
+        doc.add_paragraph("References", style="Heading 1")
+        for doi in used_refs:
+            r = references[doi]
+            citation = f"{r['authors_full'].replace(';', ',')}. ({r['publication_year']}). {r['title']}. {r['journal']}, {r['volume']}({r['issue']}), {r['pages_or_article']}. https://doi.org/{r['doi']}"
+            doc.add_paragraph(citation)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    doc.save(output)
+    count = None
+    if pdf:
+        import win32com.client
+        word = win32com.client.DispatchEx("Word.Application")
+        word.Visible = False
+        try:
+            opened = word.Documents.Open(str(output.resolve()), ReadOnly=True)
+            try:
+                opened.ExportAsFixedFormat(str(pdf.resolve()), 17)
+            finally:
+                opened.Close(False)
+        finally:
+            word.Quit()
+        count = len(PdfReader(str(pdf), strict=False).pages)
+        if count > 20:
+            raise RuntimeError(f"Rendered PDF has {count} pages (limit 20): {pdf}")
+        print(f"Rendered {count} PDF pages: {pdf}")
+    print(f"Assembled {output}: {len(used_figures)} figures, {len(used_tables)} tables, {len(used_refs)} verified references")
+    qa = {"schema_version": "1.0", "source_markdown": str(source.resolve()),
+          "source_sha256": hashlib.sha256(content.encode("utf-8")).hexdigest(),
+          "docx": str(output.resolve()), "pdf": str(pdf.resolve()) if pdf else None,
+          "pdf_pages": count, "figure_ids": used_figures, "table_ids": used_tables,
+          "reference_dois": used_refs, "renderer_smoke_test": smoke_test}
+    output.with_suffix(".qa.json").write_text(json.dumps(qa, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("solar_markdown", type=Path)
+    parser.add_argument("--output", type=Path, default=ROOT / "report/selected_mixture_decision_report.docx")
+    parser.add_argument("--pdf", type=Path)
+    parser.add_argument("--smoke-test", action="store_true", help="Allow a clearly labelled renderer test fixture without author attribution")
+    args = parser.parse_args()
+    render(args.solar_markdown, args.output, args.pdf, args.smoke_test)

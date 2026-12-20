@@ -80,6 +80,10 @@ def main() -> int:
         failures.append("Existing Figure A is BMD10, not a CI plot")
     if re.search(r"\b(?:gene mutation|genetic mutation)\b.{0,50}\b(?:caused|induced)\s+by\s+(?:the\s+)?mixture\b", flat, re.I):
         failures.append("Mixture-induced mutation claim needs direct evidence")
+    if re.search(r"fipronil[- ]heavy|fipronil[- ]rich", flat, re.I):
+        failures.append("Khan 1:6.79 and 1:4.84 are deltamethrin-heavy in fipronil:deltamethrin order")
+    if re.search(r"\bEPSP\b.{0,80}\b4\.81\b|\b4\.81\b.{0,80}\bEPSP\b", flat, re.I | re.S):
+        failures.append("Su 2025 reports sEPSC frequency, not EPSP frequency")
 
     print(f"Checked {path}: {len(doc.paragraphs)} paragraphs, {len(doc.tables)} tables, {len(doc.inline_shapes)} inline images")
     for issue in failures:

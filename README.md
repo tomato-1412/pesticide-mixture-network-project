@@ -7,14 +7,35 @@ The researcher selected two lines: **deltamethrin or permethrin + fipronil** (li
 | Required folder | Purpose |
 |---|---|
 | `data/` | Supplied workbook, selected database extracts, original papers/source extracts, claim ledger. |
-| `experiment/` | Pair screen, endpoint calculations, source comparisons, analyses, scripts and optional figures based on `data/`. |
-| `skill/` | Instructions Solar Pro4 must read to write the report; start with [SKILL.md](skill/SKILL.md) and [REPORT_BRIEF.md](skill/REPORT_BRIEF.md). |
+| `experiment/` | Analysis, reproducible figures and the [single report input manifest](experiment/report_input/manifest.json). |
+| `skill/` | Short [Solar Pro4 writing contract](skill/SKILL.md) and course criteria. |
 | `report/` | Final DOCX/PDF written by Solar Pro4, at most 20 rendered pages. |
 
 The [course criteria](skill/ASSIGNMENT_CRITERIA.md) require Solar Pro4 to read the skill and the data/experiment materials when writing the final report. **Solar Pro4 alone authors or revises the report. The cover credits “Author: Solar Pro4,”** the model that actually writes it. Earlier generated reports are outputs to replace, not sources.
 
-Key source paths: `data/source/class_pesticide_ingredients.xlsx` and `experiment/analysis/selection_and_database_linking.md` document pair selection; `data/literature/hirano_2023_fulltext_audit.md` and `data/literature/norris_bloomquist_2021_original.pdf` support the direct mixture findings; `experiment/input/pyrethrins_pbo_primary_endpoints.csv` and `experiment/analysis/pbo_co_toxicity_recalculation.csv` support B endpoint comparison. The new `data/database/selected_outcome_evidence.csv` and `experiment/analysis/outcome_evidence_refresh.md` add functional neural, exact-pair additive, and real-use human product evidence with explicit transfer limits. The other `data/database/` and `experiment/analysis/` audits are supporting context, not a required inventory for the report. `experiment/figures/` contains optional source-bound visual assets; select only those that clarify the argument.
+For report writing, start with [the manifest](experiment/report_input/manifest.json) and [its short usage guide](experiment/report_input/README.md). It selects current findings, figures, optional tables and verified references. The underlying research files remain available for source checks and regeneration. Older analysis pages and the committed DOCX are history, not alternate report inputs.
 
-Report checks: `python experiment/scripts/check_report_content.py report/selected_mixture_decision_report.docx` and `python experiment/scripts/check_report_visuals.py report/selected_mixture_decision_report.docx --rendered-pdf report/selected_mixture_decision_report.pdf`. These checks do not replace source verification or manual review of the rendered pages.
+## Reproduce and validate
 
-Current result index: [integrated findings](experiment/analysis/integrated_research_findings.csv), [numeric endpoints](data/database/outcome_numeric_evidence.csv), and [audit and reproduction commands](experiment/analysis/FINAL_AUDIT_2026-12-20.md). The latest analysis adds the normalized pair network, eight product ratios, a Reactome gene-by-pathway matrix, and the four mosquito simple-sum differences. Rebuild these local outputs with `python experiment/scripts/build_final_findings.py`.
+Python 3.14.7 was used with the pinned packages in [requirements-report.txt](experiment/requirements-report.txt). PDF rendering uses Microsoft Word 16 on Windows via `pywin32`. Run from the repository root:
+
+```powershell
+python experiment/scripts/build_selection_screen.py
+python experiment/scripts/build_connection_tables.py
+python experiment/scripts/build_final_findings.py
+python experiment/scripts/build_report_figures.py
+python experiment/scripts/build_report_input.py
+python experiment/scripts/check_data_integrity.py
+python experiment/scripts/check_report_input.py
+```
+
+After Solar Pro4 authors the English Markdown, assemble it without altering its prose:
+
+```powershell
+python experiment/scripts/render_solar_report.py path/to/solar-authored.md --output report/selected_mixture_decision_report.docx --pdf report/selected_mixture_decision_report.pdf
+python experiment/scripts/check_report_content.py report/selected_mixture_decision_report.docx
+python experiment/scripts/check_report_visuals.py report/selected_mixture_decision_report.docx --rendered-pdf report/selected_mixture_decision_report.pdf
+python experiment/scripts/check_report_pipeline.py report/selected_mixture_decision_report.docx report/selected_mixture_decision_report.pdf
+```
+
+The renderer writes a `.qa.json` assembly record beside the DOCX; the last command writes a separate `.validation.json` with pass/fail evidence. No current report is certified by this pipeline until Solar Pro4 supplies new prose and the rendered pages are inspected. The source-linked analyses remain in `data/` and `experiment/analysis/`.

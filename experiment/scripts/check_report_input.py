@@ -1,0 +1,83 @@
+"""Validate the report manifest and every source, result, figure and table link."""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[2]
+MANIFEST = ROOT / "experiment/report_input/manifest.json"
+KINDS = {"original_analysis", "published_observation", "mechanistic_context", "hypothesis"}
+PRIORITIES = {"core", "supporting", "optional"}
+
+
+def rows(path):
+    with (ROOT / path).open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        result = list(reader)
+        assert reader.fieldnames and all(None not in r for r in result), path
+        return result
+
+
+def check():
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    assert manifest["schema_version"] == "1.0"
+    findings = rows(manifest["findings"])
+    figures = rows(manifest["figures"])
+    tables = rows(manifest["tables"])
+    references = rows(manifest["references"])
+    fids = {r["finding_id"] for r in findings}
+    image_ids = {r["figure_id"] for r in figures}
+    table_ids = {r["table_id"] for r in tables}
+    assert len(fids) == len(findings) and len(image_ids) == len(figures) and len(table_ids) == len(tables)
+    assert set(manifest["required_core_finding_ids"]) == {r["finding_id"] for r in findings if r["priority"] == "core"}
+    assert set(manifest["required_question_ids"]) <= {r["question_id"] for r in findings}
+    assert set(manifest["recommended_figure_ids"]) <= image_ids
+    dois = {r["doi"].lower() for r in references}
+    outcome_ids = {r["evidence_id"] for r in rows("data/database/selected_outcome_evidence.csv")}
+    for r in findings:
+        assert r["priority"] in PRIORITIES and r["evidence_type"] in KINDS, r
+        assert all(r[k] for k in ("model", "endpoint", "value", "unit", "comparator", "uncertainty", "source_id", "source_location", "source_path", "interpretation_scope")), r["finding_id"]
+        assert (ROOT / r["source_path"]).is_file(), r["finding_id"]
+        assert r["figure_id"] == "NA" or r["figure_id"] in image_ids, r["finding_id"]
+        assert r["table_id"] == "NA" or r["table_id"] in table_ids, r["finding_id"]
+        for source in r["source_id"].split(";"):
+            if source.startswith("10."):
+                assert source.lower() in dois, (r["finding_id"], source)
+            if source.startswith("NEW"):
+                assert source in outcome_ids, (r["finding_id"], source)
+        if r["value"] == "NA":
+            assert r["uncertainty"] != "NA", r["finding_id"]
+    for r in figures:
+        assert r["priority"] in PRIORITIES and set(r["finding_ids"].split(";")) <= fids
+        assert (ROOT / r["generator"]).is_file(), r["figure_id"]
+        with Image.open(ROOT / r["path"]) as img:
+            assert min(img.size) >= 800, (r["figure_id"], img.size)
+        assert r["caption_facts"] and r["caption_limit"]
+    for r in tables:
+        assert r["priority"] in PRIORITIES and set(r["finding_ids"].split(";")) <= fids
+        with (ROOT / r["path"]).open(encoding="utf-8-sig", newline="") as stream:
+            columns = csv.DictReader(stream).fieldnames
+        assert set(r["columns"].split(";")) <= set(columns), (r["table_id"], r["columns"])
+    for path, expected in manifest["source_sha256"].items():
+        assert (ROOT / path).is_file(), path
+        content = (ROOT / path).read_bytes()
+        if Path(path).suffix.lower() in {".csv", ".md", ".json", ".py"}:
+            content = content.replace(b"\r\n", b"\n")
+        assert hashlib.sha256(content).hexdigest() == expected, f"stale input hash: {path}"
+    assert next(r for r in findings if r["finding_id"] == "F04A")["endpoint"] == "sEPSC frequency"
+    assert "deltamethrin-heavy" in next(r for r in findings if r["finding_id"] == "F03K2")["interpretation_scope"]
+    print(f"Report input valid: {len(findings)} findings, {len(figures)} figures, {len(tables)} table options, {len(references)} references")
+
+
+if __name__ == "__main__":
+    try:
+        check()
+    except (AssertionError, KeyError, OSError, ValueError) as error:
+        print(f"REPORT INPUT FAIL: {error}", file=sys.stderr)
+        raise SystemExit(1)
