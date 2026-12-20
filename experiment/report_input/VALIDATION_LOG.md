@@ -13,3 +13,7 @@ Base repository HEAD before this pipeline work: `2a085673132c44180a19d3438c13778
 | Clean checkout | Detached worktree at commit `2ae990d39f94a9868660651b97b5b1d54a6680d8`: `check_report_input.py`, `build_report_input.py`, `check_report_input.py` | PASS before and after rebuild. Generated text differs only by Windows working-tree line endings; normalized content is identical. Test worktree was removed. |
 
 The earlier 32-page, zero-figure DOCX supplied outside the repository is a failed prior output, not a renderer test fixture or a source for findings. No final report was authored or modified by Codex. Source-value and scientific-meaning review remains a manual gate after rendering.
+
+## 2026-12-20 input refinement
+
+The rebuilt package contains 26 findings, eight figure options, five table options and five institutional source records alongside 24 verified papers. `build_report_input.py` and `check_report_input.py` passed. A technical Markdown fixture confirmed that the renderer makes a distinct title page and resolves EPA and ChEMBL citations; `check_report_content.py` found no cover failure and correctly reported the fixture's absent scientific content. A new Solar-authored final report has not been generated in this refinement.

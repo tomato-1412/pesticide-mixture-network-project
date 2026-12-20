@@ -46,8 +46,12 @@ def main() -> int:
     failures = []
 
     # Empty spacer paragraphs on a cover must not hide a visible author credit.
-    first_page_text = "\n".join(p.text for p in doc.paragraphs if p.text.strip())
-    first_page_text = "\n".join(first_page_text.splitlines()[:12])
+    page_break_index = next((i for i, p in enumerate(doc.paragraphs[:8]) if 'w:type="page"' in p._p.xml), None)
+    first_page_text = "\n".join(p.text for p in doc.paragraphs[:page_break_index]) if page_break_index is not None else ""
+    if page_break_index is None or not re.search(r"\bDate\s*:\s*\d{4}-\d{2}-\d{2}\b", first_page_text):
+        failures.append("Missing separate title page with an actual date")
+    if page_break_index is not None and not any(p.style.name == "Title" and p.text.strip() for p in doc.paragraphs[:page_break_index]):
+        failures.append("Title page needs a visible report title")
     if not re.search(r"\bAuthor\s*:\s*Solar\s+Pro4\b", first_page_text, re.I):
         failures.append("Cover must credit the actual authoring model: Author: Solar Pro4")
     if HANGUL.search(text):
@@ -85,9 +89,26 @@ def main() -> int:
     if re.search(r"\bEPSP\b.{0,80}\b4\.81\b|\b4\.81\b.{0,80}\bEPSP\b", flat, re.I | re.S):
         failures.append("Su 2025 reports sEPSC frequency, not EPSP frequency")
 
+    # Surface omissions for scientific review without forcing an exact sentence or order.
+    review_patterns = {
+        "F01A/F01B pair selection counts": r"\b29\b.*\b15\b|\b15\b.*\b29\b",
+        "F02A assay-level database join": r"\b(?:CHEMBL3073011|12563718|CHEMBL1613886|5066653)\b",
+        "F03B/F03C BMD10 estimates": r"\b0\.41\b.*\b0\.38\b|\b0\.38\b.*\b0\.41\b",
+        "F03K ratio and strain dependence": r"\b(?:3\.88|0\.39)\b.*\b(?:1\.11|0\.38)\b|\b(?:1\.11|0\.38)\b.*\b(?:3\.88|0\.39)\b",
+        "F04A sEPSC result": r"\b(?:sEPSC|spontaneous excitatory postsynaptic current)\b.*\b4\.81\b|\b4\.81\b.*\b(?:sEPSC|spontaneous excitatory postsynaptic current)\b",
+        "F04C fipronil human poisoning": r"\bfipronil\b.*\b(?:self.poisoning|poisoning|seizure)\b",
+        "F05N1/F05N2 opposing endpoints": r"\b(?:81\.3|81\.2)\b.*\b71\.2\b|\b71\.2\b.*\b(?:81\.3|81\.2)\b",
+        "F05G interaction versus PBO toxicity": r"\bGiddings\b.*\b(?:PBO|piperonyl butoxide)\b|\b(?:PBO|piperonyl butoxide)\b.*\bGiddings\b",
+        "F06K ATPase comparison": r"\b85\b.*\b(?:40|50)\b|\b(?:40|50)\b.*\b85\b",
+        "F07I population-level outcome differences": r"\b25\.3\b.*\b15\.2\b|\b15\.2\b.*\b25\.3\b",
+    }
+    reviews = [label for label, pattern in review_patterns.items() if not re.search(pattern, flat, re.I | re.S)]
+
     print(f"Checked {path}: {len(doc.paragraphs)} paragraphs, {len(doc.tables)} tables, {len(doc.inline_shapes)} inline images")
     for issue in failures:
         print("FAIL:", issue)
+    for issue in reviews:
+        print("REVIEW: core finding may be absent:", issue)
     if failures:
         return 1
     print("Core content checks passed. Verify all pivotal claims against original sources.")

@@ -12,6 +12,7 @@ import csv
 import hashlib
 import json
 import re
+from datetime import date
 from pathlib import Path
 
 from docx import Document
@@ -24,7 +25,7 @@ MANIFEST = ROOT / "experiment/report_input/manifest.json"
 FIGURE = re.compile(r"^\{\{figure:(FIG_[A-Z])\}\}$")
 TABLE = re.compile(r"^\{\{table:(TAB_[A-Z]+)\}\}$")
 FIGURE_IDS = re.compile(r"\bFIG_([A-Z])\b")
-CITE = re.compile(r"\[@(10\.[^\]]+)\]")
+CITE = re.compile(r"\[@(10\.[^\]]+|EPA_2004|PUBCHEM|CHEMBL|UNIPROT|REACTOME)\]", re.I)
 SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9])")
 MD_TABLE_SEPARATOR = re.compile(r"^\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?$" )
 
@@ -42,11 +43,13 @@ def render(source: Path, output: Path, pdf: Path | None, smoke_test=False):
     recommended_figures = set(manifest["recommended_figure_ids"])
     tables = {r["table_id"]: r for r in rows(manifest["tables"])}
     references = {r["doi"].lower(): r for r in rows(manifest["references"])}
+    institutions = {r["source_id"].lower(): r for r in rows(manifest["institutional_references"])}
     content = source.read_text(encoding="utf-8-sig")
     if not smoke_test and "Author: Solar Pro4" not in content:
         raise ValueError("Solar-authored input must contain Author: Solar Pro4")
     if not re.search(r"^# .+", content, re.M):
         raise ValueError("Solar-authored input needs a report title as '# ...'")
+    title = re.search(r"^# (.+)$", content, re.M).group(1).strip()
     repeated = repeated_sentences(content)
     if repeated:
         print("REVIEW: repeated sentence(s) found in Solar-authored input:")
@@ -64,8 +67,13 @@ def render(source: Path, output: Path, pdf: Path | None, smoke_test=False):
 
     def cite(match):
         doi = match.group(1).lower()
+        if doi in institutions:
+            if doi not in used_refs:
+                used_refs.append(doi)
+            item = institutions[doi]
+            return f"({item['organization']}, {item['year']})"
         if doi not in references:
-            raise ValueError(f"DOI absent from verified references: {doi}")
+            raise ValueError(f"Citation absent from verified references: {doi}")
         if doi not in used_refs:
             used_refs.append(doi)
         r = references[doi]
@@ -80,11 +88,18 @@ def render(source: Path, output: Path, pdf: Path | None, smoke_test=False):
     section.top_margin, section.bottom_margin = Cm(1.5), Cm(1.5)
     section.left_margin = section.right_margin = Cm(2)
     normal = doc.styles["Normal"]
-    normal.font.name, normal.font.size = "Batang", Pt(10)
-    normal.paragraph_format.line_spacing = 1.15
+    normal.font.name, normal.font.size = "Batang", Pt(11)
+    normal.paragraph_format.line_spacing = 1.6
     normal.paragraph_format.space_after = Pt(3)
     for style in ("Title", "Heading 1", "Heading 2", "Heading 3"):
         doc.styles[style].font.name = "Batang"
+    cover_title = doc.add_paragraph(title, style="Title")
+    cover_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    cover_author = doc.add_paragraph("Author: Solar Pro4")
+    cover_author.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    cover_date = doc.add_paragraph(f"Date: {date.today().isoformat()}")
+    cover_date.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    doc.add_page_break()
     used_figures = []
     used_tables = []
     paragraphs = []
@@ -100,6 +115,8 @@ def render(source: Path, output: Path, pdf: Path | None, smoke_test=False):
         raw = lines[index]
         index += 1
         line = raw.strip()
+        if line == f"# {title}" or re.match(r"^(?:Author|Date)\s*:", line, re.I):
+            continue
         if not line:
             flush()
             continue
@@ -200,8 +217,12 @@ def render(source: Path, output: Path, pdf: Path | None, smoke_test=False):
     if used_refs:
         doc.add_paragraph("References", style="Heading 1")
         for doi in used_refs:
-            r = references[doi]
-            citation = f"{r['authors_full'].replace(';', ',')}. ({r['publication_year']}). {r['title']}. {r['journal']}, {r['volume']}({r['issue']}), {r['pages_or_article']}. https://doi.org/{r['doi']}"
+            if doi in institutions:
+                r = institutions[doi]
+                citation = f"{r['organization']}. ({r['year']}). {r['title']}. {r['url']}"
+            else:
+                r = references[doi]
+                citation = f"{r['authors_full'].replace(';', ',')}. ({r['publication_year']}). {r['title']}. {r['journal']}, {r['volume']}({r['issue']}), {r['pages_or_article']}. https://doi.org/{r['doi']}"
             doc.add_paragraph(citation)
     output.parent.mkdir(parents=True, exist_ok=True)
     doc.save(output)
@@ -222,12 +243,12 @@ def render(source: Path, output: Path, pdf: Path | None, smoke_test=False):
         if count > 20:
             raise RuntimeError(f"Rendered PDF has {count} pages (limit 20): {pdf}")
         print(f"Rendered {count} PDF pages: {pdf}")
-    print(f"Assembled {output}: {len(used_figures)} figures, {len(used_tables)} tables, {len(used_refs)} verified references")
+    print(f"Assembled {output}: {len(used_figures)} figures, {len(used_tables)} tables, {len(used_refs)} source references")
     qa = {"schema_version": "1.0", "source_markdown": str(source.resolve()),
           "source_sha256": hashlib.sha256(content.encode("utf-8")).hexdigest(),
           "docx": str(output.resolve()), "pdf": str(pdf.resolve()) if pdf else None,
           "pdf_pages": count, "figure_ids": used_figures, "table_ids": used_tables,
-          "reference_dois": used_refs, "repeated_sentence_review": repeated,
+          "reference_ids": used_refs, "repeated_sentence_review": repeated,
           "renderer_smoke_test": smoke_test}
     output.with_suffix(".qa.json").write_text(json.dumps(qa, indent=2) + "\n", encoding="utf-8")
 

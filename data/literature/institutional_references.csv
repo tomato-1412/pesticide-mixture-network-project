@@ -1,0 +1,6 @@
+source_id,organization,title,year,url,scope
+EPA_2004,US Environmental Protection Agency,Review of Piperonyl butoxide Incident Reports,2004,https://archive.epa.gov/pesticides/chemicalsearch/chemical/foia/web/pdf/067501/067501-2004-05-10a.pdf,Poison-center product-group review with unresolved denominator conflict
+PUBCHEM,National Center for Biotechnology Information,PubChem Compound,n.d.,https://pubchem.ncbi.nlm.nih.gov/,Chemical identity and structures; cite specific CID in text
+CHEMBL,European Bioinformatics Institute,ChEMBL Database,n.d.,https://www.ebi.ac.uk/chembl/,Molecule and assay records; cite specific activity and assay IDs in text
+UNIPROT,UniProt Consortium,UniProtKB,n.d.,https://www.uniprot.org/,Protein annotations; cite accession in text
+REACTOME,Reactome,Reactome Pathway Database,n.d.,https://reactome.org/,Protein-to-pathway annotation; cite pathway ID in text

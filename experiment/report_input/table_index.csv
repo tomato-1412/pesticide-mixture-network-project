@@ -1,5 +1,6 @@
 table_id,path,columns,finding_ids,priority
 TAB_PAIR,experiment/analysis/pair_network_summary.csv,ingredient_1;ingredient_2;cases,F01A;F01B,optional
-TAB_DB,experiment/analysis/cross_database_link_map.csv,ingredient;cas;pubchem_cid;molecule_chembl_id;link_role,F02A,supporting
+TAB_DB,experiment/analysis/cross_database_link_map.csv,ingredient;pubchem_cid;molecule_chembl_id;activity_id;assay_chembl_id;target_or_gene,F02A,supporting
+TAB_PATHWAY,experiment/analysis/report_gene_pathway_table.csv,Module;Gene / UniProt protein name / accession;Verified pathway or assay;Interpretation for report,F02A;F02B,supporting
 TAB_NORRIS,experiment/analysis/pbo_co_toxicity_recalculation.csv,pbo_dose;time;endpoint;recomputed_factor;mixture_minus_simple_sum_percentage_points,F05N1;F05N2;F05N3;F05N4,supporting
-TAB_EPA,experiment/analysis/epa_subgroup_analysis.csv,population;with_pbo_moderate_percent;without_pbo_moderate_percent,F07P,optional
+TAB_EPA,experiment/analysis/epa_subgroup_analysis.csv,population;with_pbo_moderate_percent;without_pbo_moderate_percent,F07P;F07I,optional

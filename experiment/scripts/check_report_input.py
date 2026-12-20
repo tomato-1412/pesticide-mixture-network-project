@@ -31,6 +31,7 @@ def check():
     figures = rows(manifest["figures"])
     tables = rows(manifest["tables"])
     references = rows(manifest["references"])
+    institutions = rows(manifest["institutional_references"])
     fids = {r["finding_id"] for r in findings}
     image_ids = {r["figure_id"] for r in figures}
     table_ids = {r["table_id"] for r in tables}
@@ -39,6 +40,8 @@ def check():
     assert set(manifest["required_question_ids"]) <= {r["question_id"] for r in findings}
     assert set(manifest["recommended_figure_ids"]) <= image_ids
     dois = {r["doi"].lower() for r in references}
+    assert {r["source_id"] for r in institutions} >= {"EPA_2004", "PUBCHEM", "CHEMBL", "UNIPROT", "REACTOME"}
+    assert all(r["organization"] and r["title"] and r["year"] and r["url"].startswith("https://") for r in institutions)
     outcome_ids = {r["evidence_id"] for r in rows("data/database/selected_outcome_evidence.csv")}
     for r in findings:
         assert r["priority"] in PRIORITIES and r["evidence_type"] in KINDS, r
@@ -74,6 +77,9 @@ def check():
     assert "deltamethrin-heavy" in next(r for r in findings if r["finding_id"] == "F03K2")["interpretation_scope"]
     assert "F03A" not in next(r for r in figures if r["figure_id"] == "FIG_A")["finding_ids"]
     assert "F05L" not in next(r for r in figures if r["figure_id"] == "FIG_B")["finding_ids"]
+    assert next(r for r in findings if r["finding_id"] == "F07M")["question_id"] == "psychiatric_context"
+    assert next(r for r in findings if r["finding_id"] == "F07I")["question_id"] == "individual_difference"
+    assert {"TAB_DB", "TAB_PATHWAY"} <= table_ids
     print(f"Report input valid: {len(findings)} findings, {len(figures)} figures, {len(tables)} table options, {len(references)} references")
 
 

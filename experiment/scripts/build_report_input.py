@@ -53,7 +53,7 @@ def main():
         finding("F03C", "mixture_effect", "A", "core", "published_observation", "mouse Neuro-2a", "deltamethrin + fipronil BMD10", bmd["Deltamethrin + Fipronil"]["bmd10_uM"], "µM", "fipronil alone 0.47 µM", "0.29-0.96 BMDL10-BMDU10; overlaps fipronil interval", "10.1016/j.tox.2023.153687", "Table 2", "data/literature/hirano_2023_bmd10.csv", "dose estimate, not CI", "FIG_A", "NA"),
     ]
     for i, row in enumerate(khan, 1):
-        results.append(finding(f"F03K{i}", "mixture_effect", "A", "supporting", "published_observation",
+        results.append(finding(f"F03K{i}", "mixture_effect", "A", "core", "published_observation",
             "housefly " + row["strain"], "48 h mortality CI", row["combination_index"], "unitless",
             row["mixture_order"] + " " + row["active_ingredient_ratio"], "ratio order is first:second named component",
             "10.1371/journal.pone.0060929", row["source_location"], "data/literature/khan_2013_ratio_ci.csv",
@@ -61,7 +61,7 @@ def main():
     results += [
         finding("F04A", "neural_bridge", "A", "core", "published_observation", "mouse hippocampal slices", "sEPSC frequency", "4.81", "fold control", "5 µM permethrin alone versus control", "not EPSP; no fipronil", "10.1038/s42003-025-09037-0", "Fig. 8a-b", "data/database/selected_outcome_evidence.csv", "component neural-function evidence", "NA", "NA"),
         finding("F04B", "neural_bridge", "A", "supporting", "published_observation", "mouse hippocampal slices", "peak sodium current", "-583.6 versus -316.2", "pA as printed", "5 µM permethrin versus control", "source calls it density but prints pA; no conversion", "10.1038/s42003-025-09037-0", "Fig. 7i", "data/database/selected_outcome_evidence.csv", "component-only; not pair seizure", "NA", "NA"),
-        finding("F04C", "neural_bridge", "A", "supporting", "published_observation", "human self-poisoning", "acute seizure phenotype", "reported", "qualitative", "fipronil alone", "seven intentional poisonings; not routine paired exposure", "10.1081/clt-200041784", "case-series abstract", "data/literature/verified_references.csv", "clinical context, not pair diagnosis", "NA", "NA"),
+        finding("F04C", "human_context", "A", "core", "published_observation", "human self-poisoning", "acute seizure phenotype", "reported", "qualitative", "fipronil alone", "seven intentional poisonings; not routine paired exposure", "10.1081/clt-200041784", "case-series abstract", "data/literature/verified_references.csv", "clinical context, not pair diagnosis", "NA", "NA"),
     ]
     for i, row in enumerate(factors, 1):
         results.append(finding(f"F05N{i}", "mixture_effect", "B", "core", "original_analysis", "Aedes aegypti",
@@ -72,12 +72,13 @@ def main():
             "dose/time-specific; do not merge with separate LD50 experiment", "FIG_F", "TAB_NORRIS"))
     results += [
         finding("F05L", "mixture_effect", "B", "core", "published_observation", "Aedes aegypti", "24 h mortality LD50", "1.53 to 0.30", "ng pyrethrins/mg insect", "pyrethrins alone versus pyrethrins + 2 µg PBO", "reported intervals 1.0-3.3 and 0.19-0.44", "10.3390/insects12020154", "Table 3", "data/literature/norris_bloomquist_2021_original.pdf", "separate dose-response design", "NA", "NA"),
-        finding("F05G", "mixture_effect", "B", "supporting", "published_observation", "Hyalella azteca", "synergistic LC50 component", "1.4-1.6", "fold decrease", "4-15 µg/L PBO with pyrethrins", "below 4 µg/L no enhancement; PBO direct toxicity is separate", "10.1002/etc.3373", "abstract", "data/database/selected_outcome_evidence.csv", "waterborne amphipod model", "NA", "NA"),
+        finding("F05G", "mixture_effect", "B", "core", "published_observation", "Hyalella azteca", "synergistic LC50 component", "1.4-1.6", "fold decrease", "4-15 µg/L PBO with pyrethrins", "below 4 µg/L no enhancement; PBO direct toxicity is separate", "10.1002/etc.3373", "abstract", "data/database/selected_outcome_evidence.csv", "waterborne amphipod model; distinguish interaction from PBO direct toxicity", "NA", "NA"),
         finding("F06K", "neural_bridge", "B", "core", "published_observation", "rat cerebral synaptosomes", "total ATPase inhibition", "~85 versus 40-50", "% inhibition", "100 µM pyrethrin + 400 µM PBO versus 100 µM pyrethrin alone", "Results says 40%; abstract says 50%; PBO-alone effect complicates additivity", "10.1016/S0045-6535(99)00264-7", "Results p.303 Fig. 1-3 and abstract", "data/literature/kakko_2000_atpase_extract.csv", "paired mammalian neural tissue, not formal additivity test", "FIG_G", "NA"),
         finding("F06R", "neural_bridge", "B", "supporting", "published_observation", "SH-SY5Y/zebrafish and HT-22", "ROS/MAPK/mitochondrial response", "reported", "qualitative", "pyrethrins or Pyrethrin II alone", "NEW13/14 abstracts; no PBO or inherited-mutation result", "NEW13;NEW14", "source_location fields", "data/database/selected_outcome_evidence.csv", "component-only pathway context", "NA", "NA"),
         finding("F07P", "human_context", "B", "core", "published_observation", "US poison-center reports", "EPA product-group comparison", "NA", "NA", "pyrethrins+PBO versus pyrethrins-only", "product-group denominators conflict; no verified pooled ratio", "EPA_2004", "Tables 1-6", "experiment/analysis/epa_reconciliation.md", "source-labelled subgroup/symptom context only", "FIG_C", "TAB_EPA"),
-        finding("F07M", "individual_difference", "both", "core", "published_observation", "6455 US adults", "depressive symptoms association", "1.28", "weighted odds ratio", "top versus bottom urinary 3-PBA tertile", "95% CI 1.00-1.63; nonspecific pyrethroid metabolite, observational", "PMID:35904735", "psychiatric evidence audit", "experiment/analysis/psychiatric_evidence_audit.md", "not selected-pair causation or individual susceptibility measurement", "NA", "NA"),
-        finding("F07G", "individual_difference", "A", "supporting", "mechanistic_context", "human genetic samples", "GABRA1/GABRB3 psychiatric association", "reported", "qualitative", "inherited genetic variation", "no chemical exposure; not induced mutation", "PMID:14706423;PMID:24755890", "psychiatric evidence audit", "experiment/analysis/psychiatric_evidence_audit.md", "reason to examine behavioral endpoints, not mixture diagnosis", "FIG_E", "NA"),
+        finding("F07I", "individual_difference", "B", "core", "original_analysis", "US poison-center reports", "moderate-or-worse outcome by population", "25.3 versus 15.2; 13.5 versus 13.0; 5.93 versus 4.56", "% with versus without PBO", "occupational adults/older children; nonoccupational adults/older children; children under six", "unadjusted product-group comparison; inconsistent pooled denominators", "EPA_2004", "Tables 1-5 subgroup calculations", "experiment/analysis/epa_subgroup_analysis.csv", "population and exposure setting differ; not individual susceptibility or causal mixture effect", "FIG_C", "TAB_EPA"),
+        finding("F07M", "psychiatric_context", "both", "supporting", "published_observation", "6455 US adults", "depressive symptoms association", "1.28", "weighted odds ratio", "top versus bottom urinary 3-PBA tertile", "95% CI 1.00-1.63; nonspecific pyrethroid metabolite, observational", "PMID:35904735", "psychiatric evidence audit", "experiment/analysis/psychiatric_evidence_audit.md", "not selected-pair causation or individual susceptibility measurement", "NA", "NA"),
+        finding("F07G", "psychiatric_context", "A", "supporting", "mechanistic_context", "human genetic samples", "GABRA1/GABRB3 psychiatric association", "reported", "qualitative", "inherited genetic variation", "no chemical exposure; not induced mutation", "PMID:14706423;PMID:24755890", "psychiatric evidence audit", "experiment/analysis/psychiatric_evidence_audit.md", "reason to examine behavioral endpoints, not mixture diagnosis", "FIG_E", "NA"),
     ]
     write("findings.csv", FIELDS, results)
 
@@ -96,15 +97,16 @@ def main():
 
     tables = [
         ("TAB_PAIR", "experiment/analysis/pair_network_summary.csv", "ingredient_1;ingredient_2;cases", "F01A;F01B", "optional"),
-        ("TAB_DB", "experiment/analysis/cross_database_link_map.csv", "ingredient;cas;pubchem_cid;molecule_chembl_id;link_role", "F02A", "supporting"),
+        ("TAB_DB", "experiment/analysis/cross_database_link_map.csv", "ingredient;pubchem_cid;molecule_chembl_id;activity_id;assay_chembl_id;target_or_gene", "F02A", "supporting"),
+        ("TAB_PATHWAY", "experiment/analysis/report_gene_pathway_table.csv", "Module;Gene / UniProt protein name / accession;Verified pathway or assay;Interpretation for report", "F02A;F02B", "supporting"),
         ("TAB_NORRIS", "experiment/analysis/pbo_co_toxicity_recalculation.csv", "pbo_dose;time;endpoint;recomputed_factor;mixture_minus_simple_sum_percentage_points", "F05N1;F05N2;F05N3;F05N4", "supporting"),
-        ("TAB_EPA", "experiment/analysis/epa_subgroup_analysis.csv", "population;with_pbo_moderate_percent;without_pbo_moderate_percent", "F07P", "optional"),
+        ("TAB_EPA", "experiment/analysis/epa_subgroup_analysis.csv", "population;with_pbo_moderate_percent;without_pbo_moderate_percent", "F07P;F07I", "optional"),
     ]
     table_fields = ("table_id", "path", "columns", "finding_ids", "priority")
     write("table_index.csv", table_fields, [dict(zip(table_fields, r)) for r in tables])
 
     source_paths = sorted({r["source_path"] for r in results} | {r[1] for r in figures} |
-                          {r[1] for r in tables} | {"data/literature/verified_references.csv"})
+                          {r[1] for r in tables} | {"data/literature/verified_references.csv", "data/literature/institutional_references.csv"})
     def sha(p):
         content = (ROOT / p).read_bytes()
         if Path(p).suffix.lower() in {".csv", ".md", ".json", ".py"}:
@@ -116,6 +118,7 @@ def main():
         "figures": "experiment/report_input/figure_index.csv",
         "tables": "experiment/report_input/table_index.csv",
         "references": "data/literature/verified_references.csv",
+        "institutional_references": "data/literature/institutional_references.csv",
         "required_question_ids": ["selection", "database_link", "mixture_effect", "neural_bridge", "human_context", "individual_difference"],
         "required_core_finding_ids": [r["finding_id"] for r in results if r["priority"] == "core"],
         "recommended_figure_ids": ["FIG_B", "FIG_E", "FIG_F", "FIG_G"],
