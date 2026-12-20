@@ -55,7 +55,8 @@ def main():
     for i, row in enumerate(khan, 1):
         results.append(finding(f"F03K{i}", "mixture_effect", "A", "core", "published_observation",
             "housefly " + row["strain"], "48 h mortality CI", row["combination_index"], "unitless",
-            row["mixture_order"] + " " + row["active_ingredient_ratio"], "ratio order is first:second named component",
+            row["mixture_order"] + " " + row["active_ingredient_ratio"],
+            "ratio order is first:second named component; source interaction category: " + row["interaction_category"],
             "10.1371/journal.pone.0060929", row["source_location"], "data/literature/khan_2013_ratio_ci.csv",
             "1:6.79 and 1:4.84 are deltamethrin-heavy when ordered fipronil:deltamethrin", "FIG_F", "NA"))
     results += [

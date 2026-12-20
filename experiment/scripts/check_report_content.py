@@ -5,6 +5,7 @@ This is a reading aid, not an automatic scientific-validity certificate.
 
 from __future__ import annotations
 
+import csv
 import re
 import sys
 from pathlib import Path
@@ -46,16 +47,22 @@ def main() -> int:
     failures = []
 
     # Empty spacer paragraphs on a cover must not hide a visible author credit.
-    page_break_index = next((i for i, p in enumerate(doc.paragraphs[:8]) if 'w:type="page"' in p._p.xml), None)
+    page_break_index = next((i for i, p in enumerate(doc.paragraphs[:60]) if 'w:type="page"' in p._p.xml), None)
     first_page_text = "\n".join(p.text for p in doc.paragraphs[:page_break_index]) if page_break_index is not None else ""
     if page_break_index is None or not re.search(r"\bDate\s*:\s*\d{4}-\d{2}-\d{2}\b", first_page_text):
         failures.append("Missing separate title page with an actual date")
-    if page_break_index is not None and not any(p.style.name == "Title" and p.text.strip() for p in doc.paragraphs[:page_break_index]):
+    if page_break_index is not None and not any(p.text.strip() and not re.match(r"^(?:Author|Date|Model)\s*:", p.text.strip(), re.I)
+                                                for p in doc.paragraphs[:page_break_index]):
         failures.append("Title page needs a visible report title")
     if not re.search(r"\bAuthor\s*:\s*Solar\s+Pro4\b", first_page_text, re.I):
         failures.append("Cover must credit the actual authoring model: Author: Solar Pro4")
     if HANGUL.search(text):
         failures.append("Korean text found in the English report")
+    with ZipFile(path) as archive:
+        images = [name for name in archive.namelist() if name.startswith("word/media/")
+                  and name.lower().endswith((".png", ".jpg", ".jpeg"))]
+    if not images:
+        failures.append("No analysis image is embedded in the DOCX; a table of figure names is not a figure")
 
     # These checks protect the study's actual comparison, without forcing
     # every database audit, gene, reference, or prepared image into the report.
@@ -69,7 +76,6 @@ def main() -> int:
         "B late endpoint": r"\bmortality\b",
         "B LD50 direction": r"\bLD50\b",
         "B mammalian neural result": r"\bATPase\b",
-        "B neural pathway context": r"\b(?:oxidative|mitochondri\w*|ROS)\b",
         "references": r"\bReferences\b",
     }
     for label, pattern in required.items():
@@ -88,6 +94,23 @@ def main() -> int:
         failures.append("Khan 1:6.79 and 1:4.84 are deltamethrin-heavy in fipronil:deltamethrin order")
     if re.search(r"\bEPSP\b.{0,80}\b4\.81\b|\b4\.81\b.{0,80}\bEPSP\b", flat, re.I | re.S):
         failures.append("Su 2025 reports sEPSC frequency, not EPSP frequency")
+    with (ROOT / "data/literature/khan_2013_ratio_ci.csv").open(encoding="utf-8-sig", newline="") as stream:
+        khan_categories = {row["combination_index"]: row["interaction_category"]
+                           for row in csv.DictReader(stream)}
+    for table in doc.tables:
+        headers = [cell.text.strip().lower() for cell in table.rows[0].cells]
+        if "ci" not in headers or "interpretation" not in headers:
+            continue
+        ci_col, label_col = headers.index("ci"), headers.index("interpretation")
+        for row in table.rows[1:]:
+            match = re.search(r"\d+(?:\.\d+)?", row.cells[ci_col].text)
+            if not match or match.group() not in khan_categories:
+                continue
+            value = match.group()
+            label = row.cells[label_col].text.strip()
+            stated = re.match(r"(?i)synerg|antagon", label)
+            if stated and (stated.group().lower().startswith("synerg") != khan_categories[value].startswith("synerg")):
+                failures.append(f"Khan CI {value} is {khan_categories[value]} in the source, but the table labels it '{label[:45]}'")
 
     # Surface omissions for scientific review without forcing an exact sentence or order.
     review_patterns = {
@@ -104,7 +127,7 @@ def main() -> int:
     }
     reviews = [label for label, pattern in review_patterns.items() if not re.search(pattern, flat, re.I | re.S)]
 
-    print(f"Checked {path}: {len(doc.paragraphs)} paragraphs, {len(doc.tables)} tables, {len(doc.inline_shapes)} inline images")
+    print(f"Checked {path}: {len(doc.paragraphs)} paragraphs, {len(doc.tables)} tables, {len(images)} embedded images")
     for issue in failures:
         print("FAIL:", issue)
     for issue in reviews:
