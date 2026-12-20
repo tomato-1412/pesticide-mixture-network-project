@@ -74,7 +74,7 @@
     "experiment/figures/figure_g_rat_atpase.png": "26523cc0ce0e5845cd303e9e98e6e7edac9db27f95503112875e62f7b2fd8782",
     "experiment/figures/figure_h_class_pair_frequency.png": "1fda40f3c17814637a08add43cbb9f6e0eb6390f55e07dd2acd26e6a12e2c48a",
     "experiment/input/pyrethrins_pbo_primary_endpoints.csv": "20e23acbd4983076a13a67c559f830ed367d91c3edd855060b4d22d7a5e31969",
-    "experiment/report_input/REVISION_NOTES.md": "e16b7b180b563ed63028f09d417db662a33808f6a6f1eb426073382dfc3a89e0"
+    "experiment/report_input/REVISION_NOTES.md": "f62822e28b9404437de8579cf964f69b02887b62088bb58b1822357f7527325c"
   },
   "note": "Indexes point to curated sources; Solar selects and explains results. Figures are recommendations, not prewritten report prose."
 }

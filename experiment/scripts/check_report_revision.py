@@ -18,6 +18,16 @@ def check(path):
     failures = []
     if re.search(r"positive values indicate synergy|negative values indicate antagonism", text, re.I):
         failures.append("Norris classification requires the inclusive +/-20 additive band, not sign alone")
+    if re.search(r"fipronil[- ]heavy", text, re.I):
+        failures.append("Khan 1:6.79 and 1:4.84 fipronil:deltamethrin ratios are deltamethrin-heavy")
+    if re.search(r"at least as potent as fipronil alone", text, re.I):
+        failures.append("Overlapping BMD10 intervals do not establish equivalence or superiority")
+    if re.search(r"potency decrease", text, re.I):
+        failures.append("Lower LD50 means increased insecticidal potency in this assay")
+    if re.search(r"five public databases", text, re.I) and not re.search(r"\b(?:QuickGO|Gene Ontology)\b", text, re.I):
+        failures.append("Five databases claimed but only four named; identify the fifth source or correct the count")
+    if re.search(r"single defined activity", text, re.I):
+        failures.append("ChEMBL audit contains multiple assays; describe the selected activity record")
     for table in doc.tables:
         for row in table.rows:
             value = " | ".join(c.text for c in row.cells)
@@ -63,6 +73,9 @@ def check(path):
         print(f"REVIEW {row['finding_id']} ({row['priority']}): {'candidate text match' if present else 'inspect coverage'}; {row['endpoint']}; source {row['source_path']}")
     print('REVIEW: match author-year/numbered citations to references manually; DOI matching alone is incomplete.')
     print('REVIEW: BMD10 display needs all five source conditions and comparator limits; verify FIG_A or table, including fipronil 0.35-3.10.')
+    print('REVIEW: match each figure caption to the actual plotted labels; FIG_E covers NaV/GABA-A and GO context, not a PBO/CYP3A4 plot.')
+    print('REVIEW: distinguish this report\'s table numbers from cited source table numbers; check every local Table reference, especially Table 3.')
+    print('REVIEW: keep EPA table headers together and verify the LD50, ATPase, database and human-health interpretations against revision notes.')
     for failure in failures:
         print('FAIL:', failure)
     return 1 if failures else 0
