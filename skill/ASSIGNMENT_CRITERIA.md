@@ -13,4 +13,4 @@ This file records the evaluation requirements supplied by the researcher. The or
 
 The selected extracts are in `data/database/` and `data/source/`; the database connection map, comparisons, decision analyses, and figure assets are in `experiment/`. The report must explain which source records were extracted, how they were linked, what the analyses show, and the limits of each inference.
 
-Project-specific scientific scope, source hierarchy, and formatting preferences are in `REPORT_BRIEF.md` and `SKILL.md` in this folder; they are separate from the folder requirements above.
+Project-specific scientific scope, evidence interpretation, and formatting preferences are in `REPORT_BRIEF.md` and `SKILL.md` in this folder; they are separate from the folder requirements above.

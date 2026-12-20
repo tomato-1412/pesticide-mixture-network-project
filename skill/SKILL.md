@@ -15,7 +15,7 @@ The skill ID and GitHub repository slug are historical. **The research scope is 
 
 The **final report must be written in English by Solar Pro4**, use the committed skill/data/experiment inputs and the requirements in `skill/ASSIGNMENT_CRITERIA.md`, and be **no more than 20 pages**. Create the final **editable DOCX** at `report/selected_mixture_decision_report.docx`. An optional PDF may be saved in the same folder. Copy the final file to any separate submission location requested by the instructor. Terminal prose, a plan, or a data summary is not the deliverable. The request to use this skill for report writing authorizes creating the file without another approval step. Before replying, reopen or extract it and verify both selected axes, database sources and joins, figures, evidence chain, and decisions. Link the created file in the final reply and state its saved path.
 
-Use Hancom Office Hangul (한컴오피스 한글) formatting: **바탕 (Batang) font, 11 pt body text, 160% body line spacing, and Hangul default page margins**. Apply equivalent settings in DOCX. Inspect rendered pages and tables.
+Use Hancom Office Hangul (한컴오피스 한글) formatting: **바탕 (Batang) font, 11 pt body text, 160% body line spacing, A4 portrait paper, and Hangul-style margins (top 20 mm, bottom 15 mm, left/right 30 mm)**. Apply equivalent settings in DOCX. Inspect rendered pages and tables.
 
 ## Available project materials
 

@@ -124,33 +124,46 @@ def human_product_outcome_figure() -> None:
 
 
 def evidence_chain_figure() -> None:
-    """A compact, non-quantitative map that labels the inference boundary."""
-    fig, ax = plt.subplots(figsize=(9.4, 4.4), layout="constrained")
-    ax.set_xlim(0, 4)
-    ax.set_ylim(-0.1, 2.35)
+    """Portrait-friendly comparison with a visible inference boundary."""
+    fig, ax = plt.subplots(figsize=(6.2, 5.1), layout="constrained")
+    ax.set_xlim(0, 6.2)
+    ax.set_ylim(0, 5.1)
     ax.axis("off")
-    headings = ["Why selected", "Observed mixture effect", "Plausible health concern", "Decision"]
-    for i, heading in enumerate(headings):
-        ax.text(i + 0.48, 2.18, heading, ha="center", va="center", weight="bold", fontsize=10)
-    cells = [
-        ["A: two 1:1\nneural-cell pairs", "Neuro-2a viability\nCI < 1", "Seizure-like concern\n(fipronil case series)", "Prioritize pair-specific\nneural function tests"],
-        ["B: 8 class cases\nwith pyrethrins + PBO", "24-h mosquito death ↑\n1-h knockdown ↓", "Respiratory / skin concern\n(EPA product reports)", "Compare 1:4 formulation\nefficacy and exposure"],
+    columns = [
+        (1.55, "A  Deltamethrin/Permethrin + Fipronil", [
+            "SELECTED\nTwo 1:1 neural-cell pairs",
+            "MEASURED\nNeuro-2a viability CI < 1",
+            "HEALTH POSSIBILITY\nSeizure-like toxicity\n(fipronil cases)",
+            "DECISION\nTest pair neural function",
+        ]),
+        (4.65, "B  Pyrethrins + PBO", [
+            "SELECTED\nEight class product cases",
+            "MEASURED\n24-h death ↑; 1-h knockdown ↓",
+            "HEALTH POSSIBILITY\nRespiratory / skin symptoms\n(EPA product reports)",
+            "DECISION\nCompare actual 1:4 formulation",
+        ]),
     ]
-    for row_index, (label, y) in enumerate([("A", 1.48), ("B", 0.45)]):
-        ax.text(-0.02, y + 0.25, label, ha="left", va="center", fontsize=13, weight="bold")
-        for col, cell in enumerate(cells[row_index]):
-            face = ["#e7eef5", "#dcebd9", "#fff0d8", "#e8e4f0"][col]
-            box = FancyBboxPatch((col + 0.08, y), 0.82, 0.58, boxstyle="round,pad=0.02,rounding_size=0.05",
-                                 facecolor=face, edgecolor="#57606a", linewidth=1)
+    fills = ["#e7eef5", "#dcebd9", "#fff0d8", "#e8e4f0"]
+    stages = [3.76, 2.78, 1.80, 0.82]
+    for center, heading, cells in columns:
+        ax.text(center, 4.68, heading, ha="center", va="center", weight="bold", fontsize=10.2)
+        for index, (y, content) in enumerate(zip(stages, cells)):
+            box = FancyBboxPatch((center - 1.32, y), 2.64, 0.68,
+                                 boxstyle="round,pad=0.015,rounding_size=0.07",
+                                 facecolor=fills[index], edgecolor="#57606a", linewidth=1)
             ax.add_patch(box)
-            ax.text(col + 0.49, y + 0.29, cell, ha="center", va="center", fontsize=8.7)
-            if col < 3:
-                arrow = FancyArrowPatch((col + 0.91, y + 0.29), (col + 1.07, y + 0.29),
-                                        arrowstyle="-|>", mutation_scale=11, linewidth=1.4,
-                                        linestyle="--" if col == 1 else "-", color="#495057")
+            ax.text(center, y + 0.34, content, ha="center", va="center", fontsize=9.6)
+            if index < 3:
+                arrow = FancyArrowPatch((center, y - 0.03), (center, stages[index + 1] + 0.71),
+                                        arrowstyle="-|>", mutation_scale=13, linewidth=1.5,
+                                        linestyle="--" if index == 1 else "-",
+                                        color="#a35f17" if index == 1 else "#495057")
                 ax.add_patch(arrow)
-    ax.text(2.0, 0.10, "Dashed arrows mark a supported possibility, not a measured human mixture outcome.",
-            ha="center", va="center", fontsize=8.7, color="#4d4d4d")
+                if index == 1:
+                    ax.text(center + 0.50, y - 0.17, "inferred", ha="left", va="center",
+                            fontsize=7.7, color="#a35f17")
+    ax.text(3.1, 0.27, "Orange dashed steps mark a supported health possibility.",
+            ha="center", va="center", fontsize=9, color="#4d4d4d")
     fig.savefig(OUT / "figure_d_evidence_to_decision.png", dpi=300, facecolor="white")
     plt.close(fig)
 

@@ -1,4 +1,4 @@
-setting,component_ratio,measured_or_listed_quantity,interpretation
+Setting,Ratio,Quantity,Interpretation
 Hirano neural-cell mixtures,1:1 nominal molar,1-100 µM of each component / 24 h,Cell exposure; not a product dose
 Class case C-083 pyrethrins + PBO,1:4 product mass,0.1% pyrethrins / 0.4% PBO,Ingredient percentages; delivered dose unknown
 Norris mosquito test at 2 µg PBO,about 1:1250 applied mass,about 1.6 ng pyrethrins / 2 µg PBO per insect,1-h knockdown and 24-h mortality
