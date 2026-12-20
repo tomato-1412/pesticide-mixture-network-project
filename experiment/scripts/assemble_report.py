@@ -144,7 +144,15 @@ def add_table(document, block):
             paragraph.paragraph_format.keep_with_next = index < len(rows) - 1
             run = paragraph.add_run(value)
             run.bold = index == 0
-            run.font.size = Pt(10)
+            run.font.size = Pt(9 if len(rows[0]) >= 6 else 10)
+    if block.get("note"):
+        note = document.add_paragraph(block["note"], style="Caption")
+        note.paragraph_format.keep_together = True
+        note.paragraph_format.space_before = Pt(2)
+        note.paragraph_format.space_after = Pt(8)
+        for run in note.runs:
+            run.italic = True
+            run.font.size = Pt(9)
 
 
 def build_document(payload, layout):

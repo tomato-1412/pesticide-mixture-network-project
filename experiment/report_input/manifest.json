@@ -77,7 +77,7 @@
     "experiment/figures/figure_h_class_pair_frequency.png": "a21bdbfcb5d8f917a28d2b32e45b9ae53b1122288d337214a99645dff4ea9a39",
     "experiment/input/pyrethrins_pbo_primary_endpoints.csv": "20e23acbd4983076a13a67c559f830ed367d91c3edd855060b4d22d7a5e31969",
     "experiment/report_input/REVISION_NOTES.md": "95dab6ac704708a529eaefa848298af389e39171e580c0a68811d573b2f4a247",
-    "experiment/report_input/report_layout.json": "0218fa9d7ad0900770cc2034a5e35d1cb6c1105f3f786f7dae66f3ffbdcdf3fd"
+    "experiment/report_input/report_layout.json": "b8ca8507c62df87c1a5fe80c9015f0e1125bb8178db6ca34b1dea5f1d10951c4"
   },
   "note": "Indexes point to curated sources; Solar authors prose. The layout fixes six figures and five tables in one order; all required displays are assembled from local sources."
 }
