@@ -1,23 +1,15 @@
-# Report input and renderer validation
+# Research input validation
 
-Base repository HEAD before this pipeline work: `2a085673132c44180a19d3438c1377898cbb10a0`. Source hashes are recorded in `manifest.json` with text line endings canonicalized to LF; this allows the same hash checks on a clean Windows checkout. The package was built with Python 3.14.7, dependencies pinned in `experiment/requirements-report.txt`, and Microsoft Word 16 for PDF export.
+The research inputs were last regenerated and checked on 2026-12-20. The commands below validate the source material that Solar Pro4 may use while writing the final DOCX directly; they do not create or approve a report.
 
-| Step | Command or method | Result |
+| Step | Command | Recorded result |
 |---|---|---|
-| Analysis | `build_selection_screen.py`, `build_connection_tables.py`, `build_final_findings.py`, `build_report_figures.py` | PASS: 111 workbook cases, 29 two-ingredient cases, 9 normalized pairs, 35 numeric evidence rows, 13 Reactome IDs and seven rebuilt A–G images. |
-| Package | `python experiment/scripts/build_report_input.py` | PASS: 25 atomic findings, eight figure options, four table options and a source-hash manifest. |
-| Input validation | `python experiment/scripts/check_report_input.py` | PASS: core IDs, source paths/hashes, DOI/NEW references, table columns and image dimensions resolved. |
-| Renderer smoke test | Clearly labelled technical fixture in the OS temporary directory; `render_solar_report.py ... --smoke-test` | PASS: one embedded figure, one indexed table, one verified citation; Microsoft Word produced a two-page PDF. The fixture is **not** a Solar-authored report. |
-| Final report content | `check_report_pipeline.py` on the technical fixture | Expected FAIL: no scientific body. Other input, figure and PDF-page checks passed. |
-| Final Solar report | New Solar-authored Markdown → DOCX/PDF with this pipeline | NOT RUN: Solar has not supplied a new manuscript after this pipeline was built. |
-| Clean checkout | Detached worktree at commit `2ae990d39f94a9868660651b97b5b1d54a6680d8`: `check_report_input.py`, `build_report_input.py`, `check_report_input.py` | PASS before and after rebuild. Generated text differs only by Windows working-tree line endings; normalized content is identical. Test worktree was removed. |
+| Pair selection | `python experiment/scripts/build_selection_screen.py` | 111 source cases, 29 two-ingredient cases, nine normalized pairs. |
+| Database connections | `python experiment/scripts/build_connection_tables.py` | 21 Reactome rows and 13 pathway IDs. |
+| Evidence summary | `python experiment/scripts/build_final_findings.py` | 35 numeric evidence rows. |
+| Prepared figures | `python experiment/scripts/build_report_figures.py` | Seven figures regenerated from source-bound inputs. |
+| Report input package | `python experiment/scripts/build_report_input.py` | 26 findings, eight figure options, five table options. |
+| Source integrity | `python experiment/scripts/check_data_integrity.py` | Passed. |
+| Report input integrity | `python experiment/scripts/check_report_input.py` | Passed, including source paths, hashes and table columns. |
 
-The earlier 32-page, zero-figure DOCX supplied outside the repository is a failed prior output, not a renderer test fixture or a source for findings. No final report was authored or modified by Codex. Source-value and scientific-meaning review remains a manual gate after rendering.
-
-## 2026-12-20 input refinement
-
-The rebuilt package contains 26 findings, eight figure options, five table options and five institutional source records alongside 24 verified papers. `build_report_input.py` and `check_report_input.py` passed. A technical Markdown fixture confirmed that the renderer makes a distinct title page and resolves EPA and ChEMBL citations; `check_report_content.py` found no cover failure and correctly reported the fixture's absent scientific content. A new Solar-authored final report has not been generated in this refinement.
-
-## Automatic finalization check
-
-`finalize_solar_report.py` passed a technical fixture through rendering, content, visual, input and page-limit checks, then published its DOCX/PDF and validation records to a temporary output directory. The 2026-12-20 Solar draft was also tested: direct rendering made 23 pages, and the new finalizer correctly stops before replacing final files because the draft contains placeholder database IDs and a duplicated manual reference section. Solar must revise that draft and rerun the finalizer; this technical fixture is not a final scientific report.
+The report itself must be created and revised by Solar Pro4 in `report/`. No final DOCX is present in this repository revision. Earlier renderer experiments are retained in Git history, not as the current workflow.

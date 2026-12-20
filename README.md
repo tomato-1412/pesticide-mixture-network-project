@@ -9,15 +9,15 @@ The researcher selected two lines: **deltamethrin or permethrin + fipronil** (li
 | `data/` | Supplied workbook, selected database extracts, original papers/source extracts, claim ledger. |
 | `experiment/` | Analysis, reproducible figures and the [single report input manifest](experiment/report_input/manifest.json). |
 | `skill/` | Short [Solar Pro4 writing contract](skill/SKILL.md) and course criteria. |
-| `report/` | Final DOCX/PDF written by Solar Pro4, at most 20 rendered pages. |
+| `report/` | Final DOCX written and revised by Solar Pro4; optional PDF export; at most 20 pages. |
 
 The [course criteria](skill/ASSIGNMENT_CRITERIA.md) require Solar Pro4 to read the skill and the data/experiment materials when writing the final report. **Solar Pro4 alone authors or revises the report. The cover credits “Author: Solar Pro4,”** the model that actually writes it. Earlier generated reports are outputs to replace, not sources.
 
-For report writing, start with [the manifest](experiment/report_input/manifest.json) and [its short usage guide](experiment/report_input/README.md). It selects current findings, figures, optional tables, verified papers and institutional sources. The renderer creates a separate first-page title cover with the current date. The underlying research files remain available for source checks and regeneration. Earlier reports remain in Git history, not as current report inputs.
+For report writing, start with [the manifest](experiment/report_input/manifest.json) and [its short usage guide](experiment/report_input/README.md). It selects current findings, figures, optional tables, verified papers and institutional sources. Solar Pro4 creates and revises the DOCX directly, including a separate first-page title cover. The underlying research files remain available for source checks and regeneration. Earlier reports remain in Git history, not as current report inputs.
 
 ## Reproduce and validate
 
-Python 3.14.7 was used with the pinned packages in [requirements-report.txt](experiment/requirements-report.txt). PDF rendering uses Microsoft Word on Windows or an installed LibreOffice on other systems. Run from the repository root:
+Python 3.14.7 was used with the pinned packages in [requirements-report.txt](experiment/requirements-report.txt). The following commands regenerate the research inputs from the repository root; they are not required for Solar to create the DOCX:
 
 ```powershell
 python experiment/scripts/build_selection_screen.py
@@ -29,10 +29,4 @@ python experiment/scripts/check_data_integrity.py
 python experiment/scripts/check_report_input.py
 ```
 
-Solar Pro4 writes `report_draft.md` in the repository root and then runs the complete rendering and validation step itself:
-
-```powershell
-python experiment/scripts/finalize_solar_report.py report_draft.md
-```
-
-The command writes `.qa.json` and `.validation.json` records beside the DOCX after the checks pass. If a check fails, Solar revises and reruns the draft; the existing final files are retained. No current report is certified by this pipeline until Solar Pro4 supplies new prose and the rendered pages are inspected. The source-linked analyses remain in `data/` and `experiment/analysis/`.
+The report-writing step is direct DOCX creation and revision in `report/`; it does not require a Markdown draft or a rendering command. The source-linked analyses remain in `data/` and `experiment/analysis/`. Optional repository checks can help inspect a completed DOCX, but the final pages and scientific claims still need direct review.
