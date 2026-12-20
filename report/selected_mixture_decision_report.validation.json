@@ -1,14 +1,14 @@
 {
   "schema_version": "1.2",
-  "docx": "C:\\Users\\DS\\datamining\\pesticide-mixture-network-project\\report\\selected_mixture_decision_report.docx",
-  "docx_sha256": "3cf57f4d1c63ec9de2b3e91119a7af8d8ed27ffeda084aa3d35996adf34002aa",
-  "pdf": "C:\\Users\\DS\\datamining\\pesticide-mixture-network-project\\report\\selected_mixture_decision_report.pdf",
-  "pdf_sha256": "480658c1be7974267d2a127390c30ec6651db78fe7833f7f0ad2bd80773bb1af",
+  "docx": "C:\\Users\\DS\\dmb\\pesticide-mixture-network-project\\report\\selected_mixture_decision_report.docx",
+  "docx_sha256": "9af252b6138d054e68a0b37fd52e9ea2d8a66ab70e9d0dd9538fa5a9f67c3929",
+  "pdf": "C:\\Users\\DS\\dmb\\pesticide-mixture-network-project\\report\\selected_mixture_decision_report.pdf",
+  "pdf_sha256": "b4557b3c3fe962a8802a982f94b1a8f5f6d27b12f33c401126fe9f743f52fbe4",
   "checks": {
     "repository_location": {
       "pass": true,
-      "expected_docx": "C:\\Users\\DS\\datamining\\pesticide-mixture-network-project\\report\\selected_mixture_decision_report.docx",
-      "expected_pdf": "C:\\Users\\DS\\datamining\\pesticide-mixture-network-project\\report\\selected_mixture_decision_report.pdf"
+      "expected_docx": "C:\\Users\\DS\\dmb\\pesticide-mixture-network-project\\report\\selected_mixture_decision_report.docx",
+      "expected_pdf": "C:\\Users\\DS\\dmb\\pesticide-mixture-network-project\\report\\selected_mixture_decision_report.pdf"
     },
     "deliverables": {
       "pass": true,
@@ -23,17 +23,17 @@
       "exit_code": 0,
       "command": [
         "C:\\Python314\\python.exe",
-        "C:\\Users\\DS\\datamining\\pesticide-mixture-network-project\\experiment\\scripts\\check_report_revision.py",
-        "report\\selected_mixture_decision_report.docx"
+        "C:\\Users\\DS\\dmb\\pesticide-mixture-network-project\\experiment\\scripts\\check_report_revision.py",
+        "C:\\Users\\DS\\dmb\\pesticide-mixture-network-project\\report\\selected_mixture_decision_report.docx"
       ],
-      "output": "REVIEW F01A (core): candidate text match; two-ingredient cases; source data/source/class_pesticide_ingredients.xlsx\nREVIEW F01B (core): candidate text match; PBO co-listed cases; source experiment/analysis/pair_network_summary.csv\nREVIEW F02A (core): candidate text match; qualified identity-to-pathway map; source experiment/analysis/cross_database_link_map.csv\nREVIEW F02B (supporting): candidate text match; NaV and GABA-A shared pathway IDs; source experiment/analysis/reactome_gene_pathway_matrix.csv\nREVIEW F03A (core): candidate text match; 24 h viability CI; source data/literature/hirano_2023_ci_classification.csv\nREVIEW F03B (core): candidate text match; permethrin + fipronil BMD10; source data/literature/hirano_2023_bmd10.csv\nREVIEW F03C (core): candidate text match; deltamethrin + fipronil BMD10; source data/literature/hirano_2023_bmd10.csv\nREVIEW F03K1 (core): candidate text match; 48 h mortality CI; source data/literature/khan_2013_ratio_ci.csv\nREVIEW F03K2 (core): candidate text match; 48 h mortality CI; source data/literature/khan_2013_ratio_ci.csv\nREVIEW F03K3 (core): candidate text match; 48 h mortality CI; source data/literature/khan_2013_ratio_ci.csv\nREVIEW F03K4 (core): candidate text match; 48 h mortality CI; source data/literature/khan_2013_ratio_ci.csv\nREVIEW F04A (core): candidate text match; sEPSC frequency; source data/database/selected_outcome_evidence.csv\nREVIEW F04B (supporting): candidate text match; peak sodium current; source data/database/selected_outcome_evidence.csv\nREVIEW F04C (core): candidate text match; acute seizure phenotype; source data/literature/verified_references.csv\nREVIEW F05N1 (core): candidate text match; knockdown at 1 h; source experiment/input/pyrethrins_pbo_primary_endpoints.csv\nREVIEW F05N2 (core): candidate text match; mortality at 24 h; source experiment/input/pyrethrins_pbo_primary_endpoints.csv\nREVIEW F05N3 (core): candidate text match; knockdown at 1 h; source experiment/input/pyrethrins_pbo_primary_endpoints.csv\nREVIEW F05N4 (core): candidate text match; mortality at 24 h; source experiment/input/pyrethrins_pbo_primary_endpoints.csv\nREVIEW F05L (core): candidate text match; 24 h mortality LD50; source data/literature/norris_bloomquist_2021_original.pdf\nREVIEW F05G (core): candidate text match; synergistic LC50 component; source data/database/selected_outcome_evidence.csv\nREVIEW F06K (core): candidate text match; total ATPase inhibition; source data/literature/kakko_2000_atpase_extract.csv\nREVIEW F06R (supporting): inspect coverage; ROS/MAPK/mitochondrial response; source data/database/selected_outcome_evidence.csv\nREVIEW F07P (core): inspect coverage; EPA product-group comparison; source experiment/analysis/epa_reconciliation.md\nREVIEW F07I (core): inspect coverage; moderate-or-worse outcome by population; source experiment/analysis/epa_subgroup_analysis.csv\nREVIEW F07M (supporting): candidate text match; depressive symptoms association; source experiment/analysis/psychiatric_evidence_audit.md\nREVIEW F07G (supporting): inspect coverage; GABRA1/GABRB3 psychiatric association; source experiment/analysis/psychiatric_evidence_audit.md\nREVIEW: match author-year/numbered citations to references manually; DOI matching alone is incomplete.\nREVIEW: BMD10 display needs all five source conditions and comparator limits; verify FIG_A or table, including fipronil 0.35-3.10.\nREVIEW: match each figure caption to the actual plotted labels; FIG_E covers NaV/GABA-A and GO context, not a PBO/CYP3A4 plot.\nREVIEW: distinguish this report's table numbers from cited source table numbers; check every local Table reference, especially Table 3.\nREVIEW: keep EPA table headers together and verify the LD50, ATPase, database and human-health interpretations against revision notes."
+      "output": "REVIEW F01A (core): candidate text match; two-ingredient cases; source data/source/class_pesticide_ingredients.xlsx\nREVIEW F01B (core): candidate text match; PBO co-listed cases; source experiment/analysis/pair_network_summary.csv\nREVIEW F02A (core): candidate text match; qualified identity-to-pathway map; source experiment/analysis/cross_database_link_map.csv\nREVIEW F02B (supporting): candidate text match; NaV and GABA-A shared pathway IDs; source experiment/analysis/reactome_gene_pathway_matrix.csv\nREVIEW F03A (core): candidate text match; 24 h viability CI; source data/literature/hirano_2023_ci_classification.csv\nREVIEW F03B (core): candidate text match; permethrin + fipronil BMD10; source data/literature/hirano_2023_bmd10.csv\nREVIEW F03C (core): candidate text match; deltamethrin + fipronil BMD10; source data/literature/hirano_2023_bmd10.csv\nREVIEW F03K1 (core): candidate text match; 48 h mortality CI; source data/literature/khan_2013_ratio_ci.csv\nREVIEW F03K2 (core): candidate text match; 48 h mortality CI; source data/literature/khan_2013_ratio_ci.csv\nREVIEW F03K3 (core): candidate text match; 48 h mortality CI; source data/literature/khan_2013_ratio_ci.csv\nREVIEW F03K4 (core): candidate text match; 48 h mortality CI; source data/literature/khan_2013_ratio_ci.csv\nREVIEW F04A (core): candidate text match; sEPSC frequency; source data/database/selected_outcome_evidence.csv\nREVIEW F04B (supporting): inspect coverage; peak sodium current; source data/database/selected_outcome_evidence.csv\nREVIEW F04C (core): inspect coverage; acute seizure phenotype; source data/literature/verified_references.csv\nREVIEW F05N1 (core): candidate text match; knockdown at 1 h; source experiment/input/pyrethrins_pbo_primary_endpoints.csv\nREVIEW F05N2 (core): candidate text match; mortality at 24 h; source experiment/input/pyrethrins_pbo_primary_endpoints.csv\nREVIEW F05N3 (core): candidate text match; knockdown at 1 h; source experiment/input/pyrethrins_pbo_primary_endpoints.csv\nREVIEW F05N4 (core): candidate text match; mortality at 24 h; source experiment/input/pyrethrins_pbo_primary_endpoints.csv\nREVIEW F05L (core): candidate text match; 24 h mortality LD50; source data/literature/norris_bloomquist_2021_original.pdf\nREVIEW F05G (core): candidate text match; synergistic LC50 component; source data/database/selected_outcome_evidence.csv\nREVIEW F06K (core): candidate text match; total ATPase inhibition; source data/literature/kakko_2000_atpase_extract.csv\nREVIEW F06R (supporting): inspect coverage; ROS/MAPK/mitochondrial response; source data/database/selected_outcome_evidence.csv\nREVIEW F07P (core): inspect coverage; EPA product-group comparison; source experiment/analysis/epa_reconciliation.md\nREVIEW F07I (core): inspect coverage; moderate-or-worse outcome by population; source experiment/analysis/epa_subgroup_analysis.csv\nREVIEW F07M (supporting): candidate text match; depressive symptoms association; source experiment/analysis/psychiatric_evidence_audit.md\nREVIEW F07G (supporting): inspect coverage; GABRA1/GABRB3 psychiatric association; source experiment/analysis/psychiatric_evidence_audit.md\nREVIEW: match author-year/numbered citations to references manually; DOI matching alone is incomplete.\nREVIEW: BMD10 display needs all five source conditions and comparator limits; verify FIG_A or table, including fipronil 0.35-3.10.\nREVIEW: match each figure caption to the actual plotted labels; FIG_E covers NaV/GABA-A and GO context, not a PBO/CYP3A4 plot.\nREVIEW: distinguish this report's table numbers from cited source table numbers; check every local Table reference, especially Table 3.\nREVIEW: keep EPA table headers together and verify the LD50, ATPase, database and human-health interpretations against revision notes."
     },
     "input": {
       "pass": true,
       "exit_code": 0,
       "command": [
         "C:\\Python314\\python.exe",
-        "C:\\Users\\DS\\datamining\\pesticide-mixture-network-project\\experiment\\scripts\\check_report_input.py"
+        "C:\\Users\\DS\\dmb\\pesticide-mixture-network-project\\experiment\\scripts\\check_report_input.py"
       ],
       "output": "Report input valid: 26 findings, 8 figures, 6 table options, 24 references"
     },
@@ -42,31 +42,31 @@
       "exit_code": 0,
       "command": [
         "C:\\Python314\\python.exe",
-        "C:\\Users\\DS\\datamining\\pesticide-mixture-network-project\\experiment\\scripts\\check_report_content.py",
-        "report\\selected_mixture_decision_report.docx"
+        "C:\\Users\\DS\\dmb\\pesticide-mixture-network-project\\experiment\\scripts\\check_report_content.py",
+        "C:\\Users\\DS\\dmb\\pesticide-mixture-network-project\\report\\selected_mixture_decision_report.docx"
       ],
-      "output": "Checked report\\selected_mixture_decision_report.docx: 102 paragraphs, 5 tables, 6 embedded images\nCore content checks passed. Verify all pivotal claims against original sources."
+      "output": "Checked C:\\Users\\DS\\dmb\\pesticide-mixture-network-project\\report\\selected_mixture_decision_report.docx: 62 paragraphs, 5 tables, 6 embedded images\nCore content checks passed. Verify all pivotal claims against original sources."
     },
     "visual": {
       "pass": true,
       "exit_code": 0,
       "command": [
         "C:\\Python314\\python.exe",
-        "C:\\Users\\DS\\datamining\\pesticide-mixture-network-project\\experiment\\scripts\\check_report_visuals.py",
-        "report\\selected_mixture_decision_report.docx",
+        "C:\\Users\\DS\\dmb\\pesticide-mixture-network-project\\experiment\\scripts\\check_report_visuals.py",
+        "C:\\Users\\DS\\dmb\\pesticide-mixture-network-project\\report\\selected_mixture_decision_report.docx",
         "--rendered-pdf",
-        "report\\selected_mixture_decision_report.pdf"
+        "C:\\Users\\DS\\dmb\\pesticide-mixture-network-project\\report\\selected_mixture_decision_report.pdf"
       ],
-      "output": "File: report\\selected_mixture_decision_report.docx\nEmbedded image files: 6; editable tables: 5; table columns: [5, 8, 6, 4, 3]\nParagraphs over 120 words: [(18, 142), (56, 127), (64, 144)]\nRendered PDF pages: 17 (maximum 20)\nRendered PDF image objects: 6\nREVIEW: inspect tables wider than four columns for readability\nREVIEW: inspect paragraphs over 120 words for readability\nVisual structure check passed.\nManual page-by-page review still required: confirm the Solar Pro4 cover, legible tables and figures, captions kept with images, no stranded table rows or headings, and no mostly empty pages."
+      "output": "File: C:\\Users\\DS\\dmb\\pesticide-mixture-network-project\\report\\selected_mixture_decision_report.docx\nEmbedded image files: 6; editable tables: 5; table columns: [5, 8, 6, 4, 3]\nParagraphs over 120 words: [(6, 252), (8, 218), (12, 342), (15, 391), (20, 397), (28, 579), (32, 275), (35, 262), (40, 583), (44, 509), (46, 343)]\nRendered PDF pages: 17 (maximum 20)\nRendered PDF image objects: 6\nREVIEW: inspect tables wider than four columns for readability\nREVIEW: inspect paragraphs over 120 words for readability\nVisual structure check passed.\nManual page-by-page review still required: confirm the Solar Pro4 cover, legible tables and figures, captions kept with images, no stranded table rows or headings, and no mostly empty pages."
     },
     "structure": {
       "pass": true,
       "exit_code": 0,
       "command": [
         "C:\\Python314\\python.exe",
-        "C:\\Users\\DS\\datamining\\pesticide-mixture-network-project\\experiment\\scripts\\check_report_structure.py",
-        "report\\selected_mixture_decision_report.docx",
-        "report\\selected_mixture_decision_report.pdf"
+        "C:\\Users\\DS\\dmb\\pesticide-mixture-network-project\\experiment\\scripts\\check_report_structure.py",
+        "C:\\Users\\DS\\dmb\\pesticide-mixture-network-project\\report\\selected_mixture_decision_report.docx",
+        "C:\\Users\\DS\\dmb\\pesticide-mixture-network-project\\report\\selected_mixture_decision_report.pdf"
       ],
       "output": "Fixed DOCX/PDF structure and source displays passed."
     },
@@ -82,7 +82,7 @@
     }
   },
   "overall": "PASS",
-  "review_file": "C:\\Users\\DS\\datamining\\pesticide-mixture-network-project\\report\\selected_mixture_decision_report.review.json",
+  "review_file": "C:\\Users\\DS\\dmb\\pesticide-mixture-network-project\\report\\selected_mixture_decision_report.review.json",
   "review_problems": [],
   "rubric_review": {
     "database_diversity": {
