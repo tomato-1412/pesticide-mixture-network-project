@@ -41,3 +41,11 @@ The command checks document structure, English text in **both** files, embedded 
 Check review evidence against the actual report before marking PASS. The figure and table numbers, their topics, page placement, and descriptions must match the final PDF. Do not claim a database-link table or solid links in FIG_E if the displayed item does not show them. A valid hash only proves which files were reviewed; it does not make a false review statement true.
 
 A separately generated checklist, even one marked all PASS, does not replace this command or the source-to-report review. Use the delivered PDF and its matching DOCX when recording evidence.
+
+## Solar self-check loop
+
+Work from the repository root. If `report/` has no final DOCX/PDF, create them in this task before running the pipeline. After each DOCX revision, export a new PDF from that exact DOCX, then run the pipeline above. Read every `FAIL:` line in its output and the `checks` and `review_problems` fields in the generated `report/selected_mixture_decision_report.validation.json`. Correct the report at the cited source boundary, export again, and rerun. Do not edit a source CSV, the validator, or the review JSON to hide a report error.
+
+Before marking the review complete, compare the recurring source and display risks in [current revision notes](../experiment/report_input/REVISION_NOTES.md) with the actual final pages. Check the model, condition, comparator, unit, direction, figure or table, citation, and inference limit of each pivotal claim. Keep each entire figure and caption on one PDF page.
+
+Inspect every rendered PDF page, including cover and references. Compare DOCX and PDF text, figure count, captions and page placement; an older PDF is not the final export even if it is under 20 pages. Check the five grading areas against the real pages. Only then record concise, truthful source-to-page evidence in `report/selected_mixture_decision_report.review.json`, including the exact current DOCX/PDF hashes. Rerun the pipeline and finish only on `PASS`. If a check cannot run, report the concrete blocker and the checks completed; do not claim `PASS`.

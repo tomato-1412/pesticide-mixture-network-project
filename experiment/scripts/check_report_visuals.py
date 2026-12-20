@@ -14,6 +14,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 PAGE_LIMIT = 20
 MIN_PDF_FIGURES = 4
 HANGUL = re.compile(r"[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7FF]")
+FIGURE_CAPTION = re.compile(r"(?m)^\s*(?:Figure|Fig\.)\s+(\d+)\s*(?:[.:\u2013-]|\(\s*source\s*:)", re.I)
 
 
 def pdf_pages(path: Path):
@@ -85,7 +86,7 @@ def main() -> int:
         if pdf_image_count < MIN_PDF_FIGURES:
             issues.append(f"rendered PDF has {pdf_image_count} image objects; at least {MIN_PDF_FIGURES} required analysis figures must appear after export")
         for page_number, (page_text, image_count) in enumerate(pdf_data, 1):
-            figure_captions = re.findall(r"(?m)^\s*Figure\s+\d+\s*[.]", page_text, re.I)
+            figure_captions = FIGURE_CAPTION.findall(page_text)
             if figure_captions and not image_count:
                 issues.append(f"PDF page {page_number} has a figure caption but no figure image; keep the caption with its image")
             if image_count and not figure_captions:
@@ -97,7 +98,7 @@ def main() -> int:
         pdf_text = [value for value, _ in pdf_data]
         normalized_pages = [re.sub(r"\s+", " ", value).casefold() for value in pdf_text]
         for paragraph in document.paragraphs:
-            caption = re.match(r"\s*Figure\s+(\d+)\s*[.]", paragraph.text, re.I)
+            caption = FIGURE_CAPTION.match(paragraph.text)
             if not caption or len(paragraph.text) < 140:
                 continue
             start = re.sub(r"\s+", " ", paragraph.text[:70]).casefold()

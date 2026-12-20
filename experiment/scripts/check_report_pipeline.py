@@ -9,9 +9,10 @@ import re
 import subprocess
 import sys
 from pathlib import Path
-from zipfile import ZipFile
+from zipfile import BadZipFile, ZipFile
 
 from pypdf import PdfReader
+from pypdf.errors import PdfReadError
 from docx import Document
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -114,6 +115,24 @@ def main():
         "expected_docx": str(expected_docx),
         "expected_pdf": str(expected_pdf),
     }
+    docx_exists = args.docx.is_file()
+    pdf_exists = args.pdf.is_file()
+    export_is_current = False
+    if docx_exists and pdf_exists:
+        try:
+            export_is_current = args.pdf.stat().st_mtime_ns >= args.docx.stat().st_mtime_ns
+        except OSError:
+            pass
+    checks["deliverables"] = {
+        "pass": docx_exists and pdf_exists,
+        "output": "" if docx_exists and pdf_exists else
+        "Create the final DOCX and export its PDF in report/ before running final validation",
+    }
+    checks["export_order"] = {
+        "pass": export_is_current,
+        "output": "" if export_is_current
+        else "PDF is missing or older than the DOCX; export a new PDF from the final DOCX",
+    }
     commands = {
         "revision": [sys.executable, str(ROOT / "experiment/scripts/check_report_revision.py"), str(args.docx)],
         "input": [sys.executable, str(ROOT / "experiment/scripts/check_report_input.py")],
@@ -121,23 +140,38 @@ def main():
         "visual": [sys.executable, str(ROOT / "experiment/scripts/check_report_visuals.py"), str(args.docx), "--rendered-pdf", str(args.pdf)],
     }
     for label, command in commands.items():
+        if (label in {"revision", "content"} and not docx_exists) or (label == "visual" and not (docx_exists and pdf_exists)):
+            checks[label] = {"pass": False, "exit_code": None, "command": command,
+                             "output": "Skipped until the required DOCX/PDF exists"}
+            continue
         result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace")
         checks[label] = {"pass": result.returncode == 0, "exit_code": result.returncode,
                          "command": command, "output": (result.stdout + result.stderr).strip()}
-    if args.docx.is_file():
-        with ZipFile(args.docx) as archive:
-            image_count = sum(name.startswith("word/media/") and name.lower().endswith((".png", ".jpg", ".jpeg")) for name in archive.namelist())
-        checks["embedded_images"] = {"pass": image_count >= 4, "actual": image_count, "expected": "the four required analysis figures; content check verifies their source hashes"}
+    if docx_exists:
+        try:
+            with ZipFile(args.docx) as archive:
+                image_count = sum(name.startswith("word/media/") and name.lower().endswith((".png", ".jpg", ".jpeg")) for name in archive.namelist())
+        except (BadZipFile, OSError) as error:
+            checks["embedded_images"] = {"pass": False, "actual": "DOCX unreadable",
+                                         "output": f"Recreate the DOCX; it could not be read: {error}"}
+        else:
+            checks["embedded_images"] = {"pass": image_count >= 4, "actual": image_count,
+                                         "expected": "the four required analysis figures; content check verifies their source hashes"}
     else:
         checks["embedded_images"] = {"pass": False, "actual": "DOCX missing"}
-    if args.pdf.is_file():
-        pages = len(PdfReader(str(args.pdf), strict=False).pages)
-        checks["page_limit"] = {"pass": pages <= 20, "actual": pages, "maximum": 20}
+    if pdf_exists:
+        try:
+            pages = len(PdfReader(str(args.pdf), strict=False).pages)
+        except (PdfReadError, OSError, ValueError) as error:
+            checks["page_limit"] = {"pass": False, "actual": "PDF unreadable",
+                                    "output": f"Export the PDF again; it could not be read: {error}"}
+        else:
+            checks["page_limit"] = {"pass": pages <= 20, "actual": pages, "maximum": 20}
     else:
         checks["page_limit"] = {"pass": False, "actual": "PDF missing"}
     auto_pass = all(v["pass"] for v in checks.values())
-    docx_hash = sha(args.docx) if args.docx.is_file() else None
-    pdf_hash = sha(args.pdf) if args.pdf.is_file() else None
+    docx_hash = sha(args.docx) if docx_exists else None
+    pdf_hash = sha(args.pdf) if pdf_exists else None
     review_pass, review_problems = (
         check_review(review_path, docx_hash, pdf_hash, args.docx)
         if auto_pass else (False, ["Fix all automated failures, export PDF again, then complete rubric review"])
@@ -161,7 +195,7 @@ def main():
         if (not value["pass"] or name == "revision") and value.get("output"):
             print(value["output"])
     if not auto_pass:
-        print("NEXT: Correct the listed failures in the DOCX or source inputs, export a new PDF from the corrected DOCX, and rerun this command. Do not submit.")
+        print("NEXT: Correct the listed report failures, export a new PDF from the final DOCX, and rerun this command. Do not submit.")
     else:
         for problem in review_problems:
             print("REVIEW:", problem)

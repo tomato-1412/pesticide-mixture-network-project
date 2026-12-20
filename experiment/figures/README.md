@@ -1,8 +1,8 @@
 # 보고서 그림 사용 안내 (Solar 포함)
 
-그림은 **혼합으로 무엇이 달라졌고, 그 변화가 어떤 신경계 가능성을 제기하는지** 보여줄 때 사용한다. 이 폴더의 PNG 8개는 선택 가능한 자료이며 전부 넣을 의무는 없다. A–G는 `python experiment/scripts/build_report_figures.py`, H는 `python experiment/scripts/build_final_findings.py`로 보관된 자료에서 재생성할 수 있다. 본문에는 선택한 그림의 종·실험계·용량·시간·출처를 독자가 확인할 수 있게 적는다. [신경 영향 가능성 종합 분석](../analysis/neural_possibility_synthesis.md)이 그림의 연결 근거다.
+그림은 **혼합으로 무엇이 달라졌고, 그 변화가 어떤 신경계 가능성을 제기하는지** 보여줄 때 사용한다. 최종 보고서에는 B·E·F·G 네 그림을 넣고, 나머지 네 그림은 논지에 별도로 기여할 때만 선택한다. A–G는 `python experiment/scripts/build_report_figures.py`, H는 `python experiment/scripts/build_final_findings.py`로 보관된 자료에서 재생성할 수 있다. 본문에는 선택한 그림의 종·실험계·용량·시간·출처를 독자가 확인할 수 있게 적는다. [신경 영향 가능성 종합 분석](../analysis/neural_possibility_synthesis.md)이 그림의 연결 근거다.
 
-우선 A의 실제 CI 결과와 B의 성분 단독·혼합물 1시간/24시간 종말점을 독자가 구분하게 한다. 현재 `figure_a_bmd10.png`는 CI를 그린 그림이 아니다. 이를 CI 결과처럼 설명하지 않는다. B는 `figure_b_mosquito_endpoints.png`를 사용할 때 PBO 단독값까지 보이도록 하고, 2 µg와 10 µg 결과 및 원문 공동독성 계수를 짧은 표로 보완한다. EPA 그림 C, 경로 그림 E, 결정 그림 D는 별도 분석에 꼭 기여할 때만 쓴다. 본문에서 A→B 순서로 배치하고 표·그림 번호도 실제 등장 순서에 맞춘다.
+우선 A의 실제 CI 결과와 B의 성분 단독·혼합물 1시간/24시간 종말점을 독자가 구분하게 한다. 현재 `figure_a_bmd10.png`는 CI를 그린 그림이 아니다. 이를 CI 결과처럼 설명하지 않는다. B는 `figure_b_mosquito_endpoints.png`를 사용할 때 PBO 단독값까지 보이도록 한다. 2 µg와 10 µg 공동독성 계수는 필수 그림 F에서 설명하고, 정확한 수치가 더 필요할 때만 짧은 표로 보완한다. EPA 그림 C와 결정 그림 D는 별도 분석에 꼭 기여할 때만 쓴다. 선택 그림 A를 쓰면 B보다 앞에 배치하고, 모든 표·그림 번호는 실제 등장 순서에 맞춘다.
 
 | 파일 | 그림이 보여주는 것 | 필수 캡션과 출처 | 그림이 증명하지 않는 것 |
 |---|---|---|---|

@@ -15,6 +15,8 @@ Set the DOCX **Normal style to Batang (바탕), 11 pt** before writing. Apply Ba
 
 Embed the four distinct analysis figures FIG_B, FIG_E, FIG_F and FIG_G from [FIGURE_GALLERY.md](FIGURE_GALLERY.md) as legible PNGs with accurate numbered captions near their discussion. These four are required; other prepared figures are optional. A list of figure filenames is not a figure. Use compact tables for precise values, not as the main way to tell the story. On A4 portrait, split a wide table instead of shrinking six or seven columns into unreadable text. Use clear heading styles, short paragraphs and a consistent citation style. Avoid placeholders, workflow instructions as report prose and repeated caveats.
 
+Number captions consistently as `Figure 1.` and `Table 1.` in the final report. Keep each caption next to the display it describes and use the same number in the surrounding prose and review evidence.
+
 Keep each figure and its complete caption on the same PDF page. Make captions brief: identify the plotted model, measures, source and the one limit needed to read the figure; put interpretation in Results. Check that labels remain readable at normal PDF viewing size. FIG_E shows GO annotations, an observed binary cell result, a separate human phenotype and dashed hypothesis links; it does not draw solid PubChem-to-Reactome joins. Describe database joins in prose or a separate accurate display. Keep shared limitations concise and remove reader-facing references to the repository, file names or report-writing process unless needed for reproducibility.
 
 Export the final DOCX to PDF, inspect the rendered pages and confirm the PDF has **20 pages or fewer**, including the title page and references. Save both final files in the repository's `report/` folder.
