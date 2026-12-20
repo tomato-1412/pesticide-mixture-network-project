@@ -23,8 +23,10 @@ ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "experiment/report_input/manifest.json"
 FIGURE = re.compile(r"^\{\{figure:(FIG_[A-Z])\}\}$")
 TABLE = re.compile(r"^\{\{table:(TAB_[A-Z]+)\}\}$")
+FIGURE_IDS = re.compile(r"\bFIG_([A-Z])\b")
 CITE = re.compile(r"\[@(10\.[^\]]+)\]")
 SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9])")
+MD_TABLE_SEPARATOR = re.compile(r"^\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?$" )
 
 
 def rows(path):
@@ -37,6 +39,7 @@ def render(source: Path, output: Path, pdf: Path | None, smoke_test=False):
     check()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     figures = {r["figure_id"]: r for r in rows(manifest["figures"])}
+    recommended_figures = set(manifest["recommended_figure_ids"])
     tables = {r["table_id"]: r for r in rows(manifest["tables"])}
     references = {r["doi"].lower(): r for r in rows(manifest["references"])}
     content = source.read_text(encoding="utf-8-sig")
@@ -50,6 +53,14 @@ def render(source: Path, output: Path, pdf: Path | None, smoke_test=False):
         for sentence, count in repeated:
             print(f"  {count}x: {sentence}")
     used_refs = []
+    author_year = re.compile(r"\b([A-Z][A-Za-z-]+)(?:\s+et al\.)?(?:\s*(?:&|and)\s*[A-Z][A-Za-z-]+)?\s*\((\d{4})\)")
+    for surname, year in author_year.findall(content):
+        matches = [doi for doi, item in references.items()
+                   if item["publication_year"] == year
+                   and surname.casefold() in {name.strip().split()[-1].casefold()
+                                              for name in item["authors_full"].split(";")}]
+        if len(matches) == 1 and matches[0] not in used_refs:
+            used_refs.append(matches[0])
 
     def cite(match):
         doi = match.group(1).lower()
@@ -66,27 +77,68 @@ def render(source: Path, output: Path, pdf: Path | None, smoke_test=False):
     doc = Document()
     section = doc.sections[0]
     section.page_width, section.page_height = Cm(21), Cm(29.7)
-    section.top_margin, section.bottom_margin = Cm(2), Cm(1.5)
-    section.left_margin = section.right_margin = Cm(3)
+    section.top_margin, section.bottom_margin = Cm(1.5), Cm(1.5)
+    section.left_margin = section.right_margin = Cm(2)
     normal = doc.styles["Normal"]
-    normal.font.name, normal.font.size = "Batang", Pt(11)
-    normal.paragraph_format.line_spacing = 1.6
-    normal.paragraph_format.space_after = Pt(5)
+    normal.font.name, normal.font.size = "Batang", Pt(10)
+    normal.paragraph_format.line_spacing = 1.15
+    normal.paragraph_format.space_after = Pt(3)
     for style in ("Title", "Heading 1", "Heading 2", "Heading 3"):
         doc.styles[style].font.name = "Batang"
     used_figures = []
     used_tables = []
     paragraphs = []
+    lines = content.splitlines()
+    index = 0
 
     def flush():
         if paragraphs:
             doc.add_paragraph(CITE.sub(cite, " ".join(paragraphs)))
             paragraphs.clear()
 
-    for raw in content.splitlines():
+    while index < len(lines):
+        raw = lines[index]
+        index += 1
         line = raw.strip()
         if not line:
             flush()
+            continue
+        if line.startswith("|") and index < len(lines) and MD_TABLE_SEPARATOR.fullmatch(lines[index].strip()):
+            flush()
+            header = [c.strip() for c in line.strip("|").split("|")]
+            index += 1
+            data_rows = []
+            while index < len(lines) and lines[index].strip().startswith("|"):
+                data_rows.append([c.strip() for c in lines[index].strip().strip("|").split("|")])
+                index += 1
+            table = doc.add_table(rows=1, cols=len(header))
+            table.style = "Table Grid"
+            for cell, value in zip(table.rows[0].cells, header):
+                cell.text = re.sub(r"\*\*(.*?)\*\*", r"\1", value)
+            for values in data_rows:
+                if len(values) != len(header):
+                    raise ValueError(f"Markdown table row has {len(values)} cells; expected {len(header)}")
+                for cell, value in zip(table.add_row().cells, values):
+                    cell.text = re.sub(r"\*\*(.*?)\*\*", r"\1", value)
+            used_tables.append("markdown")
+            continue
+        if line == "---":
+            flush()
+            continue
+        if line.startswith("> "):
+            flush()
+            paragraph = doc.add_paragraph(CITE.sub(cite, line[2:]))
+            paragraph.style = "Quote"
+            continue
+        if re.match(r"^\d+\.\s+", line):
+            flush()
+            paragraph = doc.add_paragraph(re.sub(r"^\d+\.\s+", "", line))
+            paragraph.style = "List Number"
+            continue
+        if line.startswith("**") and line.endswith("**") and len(line) > 4:
+            flush()
+            paragraph = doc.add_paragraph()
+            paragraph.add_run(line[2:-2]).bold = True
             continue
         m = FIGURE.fullmatch(line)
         if m:
@@ -95,11 +147,14 @@ def render(source: Path, output: Path, pdf: Path | None, smoke_test=False):
             if fid not in figures:
                 raise ValueError(f"Unknown figure ID: {fid}")
             item = figures[fid]
-            doc.add_picture(str(ROOT / item["path"]), width=Cm(15))
+            doc.add_picture(str(ROOT / item["path"]), width=Cm(12))
             caption = doc.add_paragraph(f"Figure {len(used_figures)+1}. {item['caption_facts']}. {item['caption_limit']}.")
             caption.alignment = WD_ALIGN_PARAGRAPH.CENTER
             used_figures.append(fid)
             continue
+        figure_ids = ["FIG_" + letter for letter in FIGURE_IDS.findall(line)]
+        if figure_ids:
+            line = FIGURE_IDS.sub("", line)
         m = TABLE.fullmatch(line)
         if m:
             flush()
@@ -131,7 +186,14 @@ def render(source: Path, output: Path, pdf: Path | None, smoke_test=False):
             flush()
             doc.add_paragraph(CITE.sub(cite, line[2:]), style="List Bullet")
         else:
-            paragraphs.append(line)
+            paragraphs.append(re.sub(r"\*\*(.*?)\*\*", r"\1", line))
+        for fid in figure_ids:
+            if fid not in used_figures and fid in figures and fid in recommended_figures:
+                item = figures[fid]
+                doc.add_picture(str(ROOT / item["path"]), width=Cm(12))
+                caption = doc.add_paragraph(f"Figure {len(used_figures)+1}. {item['caption_facts']}. {item['caption_limit']}.")
+                caption.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                used_figures.append(fid)
     flush()
     if not used_figures and not smoke_test:
         raise ValueError("No analysis figure selected; use relevant figure IDs from the manifest")
