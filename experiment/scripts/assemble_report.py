@@ -125,9 +125,9 @@ def add_table(document, block):
     width_map = {
         3: (88, 38, 38),
         4: (32, 75, 16, 41),
-        5: (38, 38, 18, 20, 50),
-        6: (22, 22, 24, 28, 42, 52),
-        8: (25, 20, 18, 24, 24, 24, 30, 42),
+        5: (30, 34, 16, 18, 66),
+        6: (18, 18, 24, 24, 38, 42),
+        8: (23, 20, 16, 20, 20, 18, 24, 23),
     }
     widths = width_map.get(len(rows[0]), tuple(174 // len(rows[0]) for _ in rows[0]))
     for column, width in zip(table.columns, widths, strict=True):
@@ -144,7 +144,7 @@ def add_table(document, block):
             paragraph.paragraph_format.keep_with_next = index < len(rows) - 1
             run = paragraph.add_run(value)
             run.bold = index == 0
-            run.font.size = Pt(9 if len(rows[0]) >= 6 else 10)
+            run.font.size = Pt(8.5 if len(rows[0]) >= 6 else 10)
     if block.get("note"):
         note = document.add_paragraph(block["note"], style="Caption")
         note.paragraph_format.keep_together = True

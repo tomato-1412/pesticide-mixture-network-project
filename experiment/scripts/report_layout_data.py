@@ -30,7 +30,9 @@ def table_rows(block):
                 (r["ingredient"], r["cas"], r["pubchem_cid"], r["molecule_chembl_id"],
                  f'{r["activity_id"] or "none"} / {r["assay_chembl_id"] or "none"}',
                  "33 nM IC50" if r["activity_id"] == "12563718" else ("501.2 nM screen" if r["activity_id"] == "5066653" else "not reported"),
-                 r["assay_system"] or "not reported", "exact identity" if r["identity_join"] == "exact_inchikey" else "extract/class context")
+                 {"recombinant_human_GABA-A_EBOB_binding": "human GABA-A binding",
+                  "human_CYP3A4_inhibitors_and_substrates_screen": "CYP3A4 screen"}.get(r["assay_system"], r["assay_system"] or "not reported"),
+                 "exact identity" if r["identity_join"] == "exact_inchikey" else "extract/class context")
                 for r in rows
             ))
         case "TAB_PATHWAY":
@@ -54,7 +56,7 @@ def table_rows(block):
                 grouped.setdefault(gene, {"gene": gene, "uniprot": "", "paths": [], "go": []})["go"] = values
             return (("Protein", "UniProt", "Function", "Related chemical(s)", "Representative Reactome pathways", "Representative GO processes"), *(
                 (item["gene"], item["uniprot"], functions.get(item["gene"], "Protein annotation"), chemicals[item["gene"]],
-                 "; ".join(dict.fromkeys(item["paths"][:3])), "; ".join(dict.fromkeys(item["go"][:3])))
+                 "; ".join(dict.fromkeys(item["paths"][:2])), "; ".join(dict.fromkeys(item["go"][:2])))
                 for item in sorted(grouped.values(), key=lambda x: x["gene"])
             ))
         case "TAB_KHAN":

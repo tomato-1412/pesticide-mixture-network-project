@@ -51,6 +51,15 @@ class ReportStructureTest(unittest.TestCase):
             for right in thumbs[index + 1:]:
                 self.assertGreater(image_rms(left, right), 8.0)
 
+    def test_report_tables_are_summarized_and_fit_a4_content_width(self):
+        from report_layout_data import table_rows
+        pathway = next(block for block in self.layout["body"] if block.get("id") == "TAB_PATHWAY")
+        self.assertEqual(len(table_rows(pathway)) - 1, 7)
+        widths = {3: (88, 38, 38), 4: (32, 75, 16, 41), 5: (30, 34, 16, 18, 66),
+                  6: (18, 18, 24, 24, 38, 42), 8: (23, 20, 16, 20, 20, 18, 24, 23)}
+        for block in (b for b in self.layout["body"] if b["type"] == "table"):
+            self.assertLessEqual(sum(widths[len(table_rows(block)[0])]), 164)
+
 
 if __name__ == "__main__":
     unittest.main()
