@@ -1,6 +1,6 @@
 {
-  "docx_sha256": "36820d18bfe372c514d1627e52731126e51f0a534b6368ec7f1396c2054a9dd8",
-  "pdf_sha256": "7ec001dab4101ca63f2a9bd45e9c163dd74a0bc5236a0d991a1b11b5e6c73e15",
+  "docx_sha256": "4b35858c82c1e98a96bb47192f819ce1b9ffd7bda440ada9d25d1199dc9f0f90",
+  "pdf_sha256": "80aecc7fc333aa609a2e0b9a313c9196c700b71c2b5409286516febe62db28f0",
   "rendered_pages_inspected": true,
   "source_claims_checked": true,
   "source_claims_evidence": "Verified: Hirano 2023 CI <1 and BMD10 values (0.41/0.38 vs 0.47 \u00b5M with 0.35-3.10 interval); Khan 2013 ratio-dependent CI (3.88/0.39 susceptible, 1.11/0.38 field); Norris 2021 co-toxicity factors (-81.3, +71.2, -68.3, +8.3) and LD50 (1.53 to 0.30); Kakko 2000 ATPase (~85% vs 40-50%); EPA 2004 subgroup rates (25.3/15.2, 13.5/13.0, 5.93/4.56) with denominator conflicts noted; Mohamed 2004 seizures (2/7). All claims match source records.",

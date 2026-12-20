@@ -1,9 +1,9 @@
 {
   "schema_version": "1.2",
   "docx": "C:\\Users\\DS\\datamining\\pesticide-mixture-network-project\\report\\selected_mixture_decision_report.docx",
-  "docx_sha256": "36820d18bfe372c514d1627e52731126e51f0a534b6368ec7f1396c2054a9dd8",
+  "docx_sha256": "4b35858c82c1e98a96bb47192f819ce1b9ffd7bda440ada9d25d1199dc9f0f90",
   "pdf": "C:\\Users\\DS\\datamining\\pesticide-mixture-network-project\\report\\selected_mixture_decision_report.pdf",
-  "pdf_sha256": "7ec001dab4101ca63f2a9bd45e9c163dd74a0bc5236a0d991a1b11b5e6c73e15",
+  "pdf_sha256": "80aecc7fc333aa609a2e0b9a313c9196c700b71c2b5409286516febe62db28f0",
   "checks": {
     "repository_location": {
       "pass": true,
@@ -45,7 +45,7 @@
         "C:\\Users\\DS\\datamining\\pesticide-mixture-network-project\\experiment\\scripts\\check_report_content.py",
         "report\\selected_mixture_decision_report.docx"
       ],
-      "output": "Checked report\\selected_mixture_decision_report.docx: 71 paragraphs, 5 tables, 6 embedded images\nCore content checks passed. Verify all pivotal claims against original sources."
+      "output": "Checked report\\selected_mixture_decision_report.docx: 102 paragraphs, 5 tables, 6 embedded images\nCore content checks passed. Verify all pivotal claims against original sources."
     },
     "visual": {
       "pass": true,
@@ -57,7 +57,7 @@
         "--rendered-pdf",
         "report\\selected_mixture_decision_report.pdf"
       ],
-      "output": "File: report\\selected_mixture_decision_report.docx\nEmbedded image files: 6; editable tables: 5; table columns: [5, 8, 6, 4, 3]\nParagraphs over 120 words: [(6, 153), (8, 161), (10, 211), (13, 139), (14, 137), (19, 235), (27, 132), (31, 123), (32, 122), (36, 136), (41, 127), (42, 172), (46, 128), (47, 145), (50, 132), (51, 129)]\nRendered PDF pages: 19 (maximum 20)\nRendered PDF image objects: 6\nREVIEW: inspect tables wider than four columns for readability\nREVIEW: inspect paragraphs over 120 words for readability\nVisual structure check passed.\nManual page-by-page review still required: confirm the Solar Pro4 cover, legible tables and figures, captions kept with images, no stranded table rows or headings, and no mostly empty pages."
+      "output": "File: report\\selected_mixture_decision_report.docx\nEmbedded image files: 6; editable tables: 5; table columns: [5, 8, 6, 4, 3]\nParagraphs over 120 words: [(18, 142), (56, 127), (64, 144)]\nRendered PDF pages: 17 (maximum 20)\nRendered PDF image objects: 6\nREVIEW: inspect tables wider than four columns for readability\nREVIEW: inspect paragraphs over 120 words for readability\nVisual structure check passed.\nManual page-by-page review still required: confirm the Solar Pro4 cover, legible tables and figures, captions kept with images, no stranded table rows or headings, and no mostly empty pages."
     },
     "structure": {
       "pass": true,
@@ -77,7 +77,7 @@
     },
     "page_limit": {
       "pass": true,
-      "actual": 19,
+      "actual": 17,
       "maximum": 20
     }
   },
