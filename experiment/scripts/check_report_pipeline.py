@@ -32,6 +32,7 @@ def review_template(docx_hash, pdf_hash):
         "pdf_sha256": pdf_hash,
         "rendered_pages_inspected": False,
         "source_claims_checked": False,
+        "source_claims_evidence": "",
         "pdf_exported_from_final_docx": False,
         "rubric": {key: {"question": question, "pass": False, "evidence": ""}
                    for key, question in RUBRIC_REVIEW.items()},
@@ -57,6 +58,8 @@ def check_review(path, docx_hash, pdf_hash):
     for field in ("rendered_pages_inspected", "source_claims_checked", "pdf_exported_from_final_docx"):
         if review.get(field) is not True:
             problems.append(f"Confirm {field} after checking the final files")
+    if not isinstance(review.get("source_claims_evidence"), str) or not review["source_claims_evidence"].strip():
+        problems.append("Record which report claims were compared with which source files, and correct every mismatch")
     rubric = review.get("rubric", {})
     if not isinstance(rubric, dict):
         return False, ["Review rubric must contain a JSON object"]
