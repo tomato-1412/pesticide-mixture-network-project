@@ -45,7 +45,9 @@ def main() -> int:
     flat = text.replace(",", "").replace("−", "-").replace("–", "-")
     failures = []
 
-    first_page_text = "\n".join(p.text for p in doc.paragraphs[:12])
+    # Empty spacer paragraphs on a cover must not hide a visible author credit.
+    first_page_text = "\n".join(p.text for p in doc.paragraphs if p.text.strip())
+    first_page_text = "\n".join(first_page_text.splitlines()[:12])
     if not re.search(r"\bAuthor\s*:\s*Solar\s+Pro4\b", first_page_text, re.I):
         failures.append("Cover must credit the actual authoring model: Author: Solar Pro4")
     if HANGUL.search(text):

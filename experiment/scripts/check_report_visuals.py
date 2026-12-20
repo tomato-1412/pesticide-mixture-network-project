@@ -68,8 +68,8 @@ def main() -> int:
 
     issues = []
     suggestions = []
-    if not images and not table_columns:
-        suggestions.append("consider a figure or table if it would clarify a comparison")
+    if len(images) < 4:
+        issues.append("fewer than four embedded analysis figures; see experiment/analysis/REPORT_VISUAL_REVISION_PLAN.md")
     if any(columns > 4 for columns in table_columns):
         suggestions.append("inspect tables wider than four columns for readability")
     if long_paragraphs:

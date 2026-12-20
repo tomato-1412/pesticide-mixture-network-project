@@ -17,3 +17,7 @@ This checks the repository against the grading image transcribed in `../../skill
 An untracked local PDF was supplied to the visual checker and has **19 pages**, within the 20-page limit. That check cannot establish whether the PDF came from the committed DOCX. The PDF is not part of the tracked repository. The final DOCX and any submitted PDF must be generated and inspected together by Solar Pro4.
 
 The data integrity checker passes on the current curated files. The remaining blocker is the **report revision and final render**, not a need to download full databases or add more decorative figures.
+
+## Newly supplied DOCX outside the repository
+
+The later file at `C:/Users/DS/datamining/report/selected_mixture_decision_report.docx` is distinct from the committed `report/` DOCX. Direct inspection found **zero embedded figures, ten tables, and 184 paragraphs**. It omits the prepared plots despite the visualization criterion; the 9-column Norris table is especially difficult to read on A4. The next Solar Pro4 revision should follow [the figure replacement plan](REPORT_VISUAL_REVISION_PLAN.md). The report visual checker now flags fewer than four embedded analysis figures. This criterion responds to the supplied grading image and the researcher's request for the prepared visual assets to be used.
