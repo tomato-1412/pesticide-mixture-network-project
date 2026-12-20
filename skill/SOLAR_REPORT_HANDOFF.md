@@ -2,6 +2,8 @@
 
 Solar Pro4 writes and revises the **English** final report. Draft the title, body, tables and captions in English from the start; do not reuse Korean text from a previous draft. Start from `experiment/report_input/manifest.json` and verify important claims in the linked source files. The DOCX outside this repository is a failed draft, not report input.
 
+Use a question-led title: **“How Do Selected Insecticide Mixtures Alter Measured Toxicity and What Neural Health Effects Are Plausible?”** Do not use the project name as the title.
+
 ## Keep the report focused
 
 Read the source-linked [current revision notes](../experiment/report_input/REVISION_NOTES.md) when selecting and checking evidence. Apply them within the existing concise report, not as extra chapters.
