@@ -13,7 +13,7 @@ Set the DOCX **Normal style to Batang (바탕), 11 pt** before writing. Apply Ba
 7. **Conclusion:** answer the research question directly and state what remains a possibility rather than a demonstrated human effect.
 8. **References:** use consistent citations with verified DOI or official source URL. Include only sources actually used in the report.
 
-The fixed layout inserts FIG_E, FIG_B, FIG_G and FIG_F in that order and two editable source-backed tables: Khan CI and EPA subgroup results. Do not add or substitute displays in this submission. A list of figure filenames is not a figure. Keep figures legible on A4 portrait, use clear heading styles and short paragraphs, and avoid placeholders, workflow instructions as report prose and repeated caveats.
+The fixed layout inserts six required figures (FIG_A, FIG_F, FIG_B, FIG_G, FIG_E and FIG_C) and five editable source-backed tables (workbook pair selection, chemical links, protein/pathway links, Khan CI and EPA subgroup results). Do not add or substitute displays in this submission. A list of figure filenames is not a figure. Keep figures legible on A4 portrait, use clear heading styles and short paragraphs, and avoid placeholders, workflow instructions as report prose and repeated caveats.
 
 The assembler supplies the exact numbered captions in `report_layout.json`: Figure 1–4 and Table 1–2. Use those numbers in the surrounding prose and review evidence.
 

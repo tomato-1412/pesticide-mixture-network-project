@@ -1,6 +1,6 @@
 # Prepared report figures
 
-These eight PNG files are committed under `experiment/figures/`. The final assembler embeds the fixed four directly from local files in the order FIG_E, FIG_B, FIG_G, FIG_F. The other four remain research assets and are not added to this submission. `experiment/report_input/figure_index.csv` gives source finding IDs, caption facts and interpretation limits for every image.
+These eight PNG files are committed under `experiment/figures/`. The final assembler embeds six required figures directly from local files in the order FIG_A, FIG_F, FIG_B, FIG_G, FIG_E, FIG_C. The remaining two are research assets outside the final layout. `experiment/report_input/figure_index.csv` gives source finding IDs, caption facts and interpretation limits for every image.
 
 ## Fixed final-report set: four distinct analyses
 
