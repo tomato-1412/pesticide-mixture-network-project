@@ -21,7 +21,7 @@ PBO [PubChem CID 5794](https://pubchem.ncbi.nlm.nih.gov/compound/5794) has an ex
 
 The authors define co-toxicity factor as `100 × (mixture − expected) / expected`, using `>20` for synergistic and `<-20` for antagonistic screening categories. This threshold classification is **not** a pair-specific p value against the expected sum. The 10-µg knockdown paper value `-115` is incompatible with its nonnegative component means and stated formula; the recomputed `-68.3` retains the antagonistic direction. Do not silently replace the printed value.
 
-Table 3 separately gives pyrethrins LD50 **1.53 ng/mg insect** (95% CI 1.0-3.3; N=290) and pyrethrins+2 µg PBO LD50 **0.30 ng/mg insect** (95% CI 0.19-0.44; N=210), a **5.1-fold ratio** for 24-h lethality. This is mosquito efficacy under the tested conditions, not a human neurotoxicity or disease measurement.
+Table 3 separately gives pyrethrins LD50 **1.53 ng/mg insect** (95% CI 1.0-3.3; N=290) and pyrethrins+2 µg PBO LD50 **0.30 ng/mg insect** (95% CI 0.19-0.44; N=210). The mixture LD50 is lower by a factor of **5.1**, indicating greater mosquito susceptibility (or approximately 5.1-fold greater lethal potency) at 24 h under the tested conditions. It does not mean that LD50 increased. This is mosquito efficacy under the tested conditions, not a human neurotoxicity or disease measurement.
 
 ## Separate rat neural experiment and mechanism limit
 

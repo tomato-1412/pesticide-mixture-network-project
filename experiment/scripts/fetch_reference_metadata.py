@@ -1,6 +1,9 @@
-"""Fetch the five pivotal journal citations from Crossref by exact DOI."""
+"""Verify cited journal metadata and PubMed links from Crossref and NCBI."""
 
 import csv
+import html
+import re
+from datetime import date
 from pathlib import Path
 
 import requests
@@ -8,31 +11,115 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "data/literature/verified_references.csv"
-DOIS = (
-    "10.1016/j.tox.2023.153687",
-    "10.3390/insects12020154",
-    "10.1371/journal.pone.0060929",
-    "10.1016/S0045-6535(99)00264-7",
-    "10.1016/j.fct.2009.03.015",
+REFERENCES = (
+    ("10.1016/j.tox.2023.153687", "38040083"),
+    ("10.3390/insects12020154", "33670293"),
+    ("10.1371/journal.pone.0060929", "23613758"),
+    ("10.1016/S0045-6535(99)00264-7", "10665420"),
+    ("10.1016/j.fct.2009.03.015", "19306908"),
+    ("10.1081/clt-200041784", "15641641"),
+    ("10.1016/s0006-3223(03)00689-9", "14706423"),
+    ("10.1038/npp.2014.92", "24755890"),
+    ("10.1007/s11356-022-22203-9", "35904735"),
+    ("10.1542/peds.2010-0133", "21300677"),
 )
+CROSSREF = "https://api.crossref.org/works/{}"
+PUBMED_SUMMARY = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
+
+
+def clean_title(value: str) -> str:
+    value = re.sub(r"<[^>]+>", "", value)
+    return re.sub(r"\s+", " ", html.unescape(value)).strip()
+
+
+def verify_pubmed_doi(pmid: str, doi: str) -> str:
+    response = requests.get(
+        PUBMED_SUMMARY,
+        params={"db": "pubmed", "id": pmid, "retmode": "json"},
+        timeout=30,
+    )
+    response.raise_for_status()
+    result = response.json()["result"]
+    record = result.get(pmid)
+    if not record or record.get("error"):
+        raise ValueError(f"PubMed record not found for PMID {pmid}")
+    linked_dois = {
+        item["value"].casefold()
+        for item in record.get("articleids", [])
+        if item.get("idtype") == "doi"
+    }
+    if doi.casefold() not in linked_dois:
+        raise ValueError(f"DOI {doi} does not match PubMed record {pmid}")
+    return f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"
+
+
+def publication_year(item: dict) -> str:
+    for key in ("published-print", "issued", "published"):
+        parts = item.get(key, {}).get("date-parts", [])
+        if parts and parts[0]:
+            return str(parts[0][0])
+    return ""
 
 
 def main() -> None:
+    rows = []
+    for doi, pmid in REFERENCES:
+        url = CROSSREF.format(doi)
+        response = requests.get(
+            url,
+            timeout=30,
+            headers={"Accept": "application/json"},
+        )
+        response.raise_for_status()
+        item = response.json()["message"]
+        pubmed_url = verify_pubmed_doi(pmid, doi)
+        authors = "; ".join(
+            " ".join(
+                part
+                for part in (author.get("given", "").strip(), author.get("family", "").strip())
+                if part
+            )
+            for author in item.get("author", [])
+        )
+        title = clean_title(item.get("title", [""])[0])
+        journal = item.get("container-title", [""])[0]
+        pages = item.get("page", item.get("article-number", ""))
+        rows.append(
+            (
+                doi,
+                pmid,
+                authors,
+                title,
+                journal,
+                item.get("volume", ""),
+                item.get("issue", ""),
+                pages,
+                publication_year(item),
+                f"Crossref: {url}; PubMed: {pubmed_url}",
+                date.today().isoformat(),
+            )
+        )
+        print(f"Verified DOI {doi} against PMID {pmid}")
+
     with OUTPUT.open("w", encoding="utf-8", newline="") as file:
         writer = csv.writer(file)
-        writer.writerow(("doi", "authors_family", "title", "journal", "volume", "pages_or_article",
-                         "publication_year", "metadata_source", "accessed_date"))
-        for doi in DOIS:
-            url = "https://api.crossref.org/works/" + doi
-            response = requests.get(url, timeout=30, headers={"Accept": "application/json"})
-            response.raise_for_status()
-            item = response.json()["message"]
-            year = item.get("published", {}).get("date-parts", [[None]])[0][0]
-            writer.writerow((doi, ";".join(a.get("family", "") for a in item.get("author", [])),
-                             item.get("title", [""])[0], item.get("container-title", [""])[0],
-                             item.get("volume", ""), item.get("page", item.get("article-number", "")),
-                             year, url, "2026-12-20"))
-            print(doi, item.get("title", [""])[0])
+        writer.writerow(
+            (
+                "doi",
+                "pmid",
+                "authors_full",
+                "title",
+                "journal",
+                "volume",
+                "issue",
+                "pages_or_article",
+                "publication_year",
+                "metadata_source",
+                "accessed_date",
+            )
+        )
+        writer.writerows(rows)
+    print(f"Saved {len(rows)} verified journal references to {OUTPUT}")
 
 
 if __name__ == "__main__":

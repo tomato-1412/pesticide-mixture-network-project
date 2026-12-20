@@ -1,5 +1,5 @@
-Module,Protein records,Verified pathway or assay,Interpretation for report
-Sodium-channel function,SCN1A/NaV1.1; SCN8A/NaV1.6,Reactome R-HSA-5576892 is cardiac rapid depolarisation; UniProt records neuronal roles,Pyrethroid neural-channel context; no pair target measurement
-GABA-A inhibition,GABRA1/alpha1; GABRB3/beta3,Reactome R-HSA-977443 GABA receptor activation; fipronil ChEMBL activity 12563718,Neural excitation hypothesis and acute seizure endpoint; pair mediation untested
-Ester metabolism,CES1; CES2,Reactome R-HSA-211945 Phase I functionalization,Enzyme context for ester structures; no exact-pair metabolism assay
-Xenobiotic oxidation,CYP3A4,Reactome R-HSA-211981 Xenobiotics; PBO activity 5066653 / assay CHEMBL1613886,Qualified PBO screen; no demonstrated cause of mosquito or human outcomes
+Module,Gene / UniProt protein name / accession,Verified pathway or assay,Interpretation for report
+Sodium-channel function,"SCN1A / Sodium channel protein type 1 subunit alpha / P35498; SCN8A / Sodium channel protein type 8 subunit alpha / Q9UQD0","Reactome R-HSA-5576892, cardiac rapid depolarisation; UniProt records neuronal roles","Pyrethroid neural-channel context; no pair target measurement"
+GABA-A inhibition,"GABRA1 / Gamma-aminobutyric acid receptor subunit alpha-1 / P14867; GABRB3 / Gamma-aminobutyric acid receptor subunit beta-3 / P28472","Reactome R-HSA-977443, GABA receptor activation; fipronil ChEMBL activity 12563718","Neural excitation hypothesis and acute seizure endpoint; pair mediation untested"
+Ester metabolism,"CES1 / Liver carboxylesterase 1 / P23141; CES2 / Cocaine esterase / O00748","Reactome R-HSA-211945, Phase I functionalization","Enzyme context for ester structures; no exact-pair metabolism assay"
+Xenobiotic oxidation,CYP3A4 / Cytochrome P450 3A4 / P08684,"Reactome R-HSA-211945, Phase I functionalization; R-HSA-211981, Xenobiotics; PBO activity 5066653 / assay CHEMBL1613886","Qualified PBO screen; no demonstrated cause of mosquito or human outcomes"
