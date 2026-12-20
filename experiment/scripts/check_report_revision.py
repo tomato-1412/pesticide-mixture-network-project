@@ -29,6 +29,12 @@ def check(path):
         failures.append("Five databases claimed but only four named; identify the fifth source or correct the count")
     if re.search(r"single defined activity", text, re.I):
         failures.append("ChEMBL audit contains multiple assays; describe the selected activity record")
+    if re.search(r"(?:reduced|decreased)\s+(?:peak\s+)?sodium current\s+from\s*[−-]583\.6.{0,35}(?:to|toward)\s*[−-]316\.2", text, re.I | re.S):
+        failures.append("Su 2025 reverses control and permethrin: control -316.2 pA, treated -583.6 pA")
+    if re.search(r"seizure(?:s|\s+phenotypes?)\s+in\s+(?:all\s+)?seven\s+(?:cases|patients)", text, re.I):
+        failures.append("Mohamed 2004 observed seizures in two of seven prospective patients")
+    if re.search(r"\bphenypyrazole\b", text, re.I):
+        failures.append("Chemical class typo: phenylpyrazole")
     for table in doc.tables:
         for row in table.rows:
             value = " | ".join(c.text for c in row.cells)
@@ -43,7 +49,7 @@ def check(path):
     def ptext(p):
         return ''.join(n.text or '' for n in p.iter() if n.tag.endswith('}t'))
     def caption(p):
-        return re.match(r'^\s*(?:Figure|Fig\.)\s*(\d+)\s*[:.\u2013-]', ptext(p), re.I)
+        return re.match(r'^\s*(?:Figure|Fig\.)\s*(\d+)\s*(?:[:.\u2013-]|\(\s*source\s*:)', ptext(p), re.I)
     def images(p):
         return [n for n in p.iter() if n.tag.endswith('}blip')]
     for i, p in enumerate(paragraphs):

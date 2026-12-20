@@ -98,7 +98,10 @@ def main() -> int:
         pdf_full_text = re.sub(r"-\s*\n\s*", "-", "\n".join(pdf_text))
         for pattern, message in ((r"fipronil[- ]heavy", "Khan ratio direction is reversed"),
                                  (r"at least as potent as fipronil alone", "BMD10 wording overstates overlapping intervals"),
-                                 (r"potency decrease", "LD50 potency direction is reversed")):
+                                 (r"potency decrease", "LD50 potency direction is reversed"),
+                                 (r"phenypyrazole", "chemical class is misspelled"),
+                                 (r"(?:reduced|decreased)\s+(?:peak\s+)?sodium current\s+from\s*[−-]583\.6.{0,35}(?:to|toward)\s*[−-]316\.2", "Su control and treated current are reversed"),
+                                 (r"seizure(?:s|\s+phenotypes?)\s+in\s+(?:all\s+)?seven\s+(?:cases|patients)", "Mohamed seizure count is overstated")):
             if re.search(pattern, pdf_full_text, re.I):
                 issues.append("rendered PDF: " + message)
         if sum(len(value.strip()) for value in pdf_text) < 100:

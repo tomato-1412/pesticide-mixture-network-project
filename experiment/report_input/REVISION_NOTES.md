@@ -1,5 +1,19 @@
 # Final revision priorities (2026-12-21)
 
+## Follow-up: the 17-page Solar report and its self-checklist
+
+The separate `review_checklist.pdf` claims 58/58 PASS, but the supplied 17-page report has a missing Figure 1 image, reverses Su's current comparison, and implies that all seven Mohamed poisoning patients seized. A self-written checklist is not evidence that the report passed the repository pipeline. Revise the existing report and export a new PDF; keep the hard 20-page limit and avoid expanding the study.
+
+- Su 2025: control **-316.2 pA**, 5 uM permethrin **-583.6 pA**; the current magnitude is greater under treatment. The paper labels this density while printing pA, so do not invent pA/pF. sEPSC frequency is 4.81-fold under permethrin alone.
+- Mohamed 2004: seven prospectively observed fipronil-only self-poisoning patients; **two had non-sustained generalized seizures**. Do not turn 2/7 into a population risk or a selected-pair outcome.
+- Norris: the treated mosquito group was assessed at 1 h for knockdown and 24 h for mortality. These are different endpoints; individual recovery or conversion was not tracked. The fixed-dose screen and the LD50 dose-response are separate designs.
+- Figure 1 uses `figure_a_bmd10.png`, or replace its caption with a legible five-condition table. A caption beginning `Figure 1 (source: ...)` still requires a nearby embedded image. Check the rendered PDF after placement, not just the image inventory.
+- Restore a concise *actual* PubChem CID → ChEMBL activity/assay → UniProt protein → Reactome pathway example from the existing crosswalk and pathway table, and cite the four official database sources from `institutional_references.csv`. Preserve exact joins versus class-level context, including the pyrethrins extract exception.
+- Keep the EPA occupational 25.3%/15.2% (determined outcomes 146/435), the other two subgroup contrasts, and the unresolved pooled-denominator conflict. Explain both directions in the Figure C symptom panel if it is shown. Osimitz is a qualified counterpoint; Li's rounded 95% lower bound of 1.00 does not justify a significance claim.
+- Keep A's NaV/GABA-A neural excitability hypothesis and B's PBO metabolism plus rat **total ATPase** context distinct in the conclusion. Neither proves a causal human seizure or psychiatric outcome. Split table headers and almost-empty pages need visual correction. The cover date must be `Date: YYYY-MM-DD` as already required.
+
+For the final review JSON, identify the **actual final DOCX/PDF hashes**, the page with each corrected result, and the source row or paper used. The five grading areas require evidence from the delivered document; the separate 58-item checklist does not replace this review.
+
 ## Follow-up on the 14-page report (2026-12-21)
 
 The latest locally supplied 14-page PDF improved the Norris classification, embedded six figures, restored the EPA plot, and included the BMD10 intervals. Edit the existing report concisely; no new study or extra chapter is needed. The supplied PDF differs in SHA-256 from the untracked PDF currently inside this repository, so Solar must check the actual DOCX/PDF pair it edits and export a fresh PDF.

@@ -35,3 +35,5 @@ python experiment/scripts/check_report_pipeline.py report/selected_mixture_decis
 ```
 
 The command checks document structure, English text in **both** files, embedded figures and the PDF page limit. **If it fails, correct the DOCX, export a new PDF, and run it again. Do not submit a failed report.** When automated checks pass, the command creates `report/selected_mixture_decision_report.review.json`. Inspect every rendered page and the five grading questions; revise weak sections and repeat the export and check. Mark each area `pass: true` with a brief evidence note only after checking it, and confirm the three final-file review fields. Rerun the command. Completion requires its final `PASS` for the exact DOCX/PDF hashes; any later change requires a new review.
+
+A separately generated checklist, even one marked all PASS, does not replace this command or the source-to-report review. Use the delivered PDF and its matching DOCX when recording evidence.
