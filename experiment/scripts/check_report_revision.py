@@ -98,6 +98,16 @@ def check(path):
 
     refs = rows('data/literature/verified_references.csv')
     known = {r['doi'].lower() for r in refs}
+    # Reconcile author-year citations in the body with the generated reference list.
+    reference_text = references.group('entries') if references else ''
+    ledger = {(r['authors_full'].split(';')[0].split()[-1], str(r['publication_year'])): r for r in refs}
+    body_text = text[:references.start()] if references else text
+    for surname, year in set(re.findall(r'\b([A-Z][A-Za-z-]{2,})\s+(20\d{2})\b', body_text)):
+        if (surname, year) in ledger and not re.search(rf'\b{re.escape(surname)}\b.*\b{year}\b', reference_text, re.I | re.S):
+            failures.append(f'Body citation {surname} {year} is absent from the generated reference list')
+    for surname, year in (('Freeborn', '2015'), ('Alloisio', '2015'), ('Wang', '2024'), ('Gao', '2026'), ('Osimitz', '2009')):
+        if re.search(rf'\b{surname}\s+{year}\b', body_text, re.I) and not re.search(rf'\b{surname}\b.*\b{year}\b', reference_text, re.I | re.S):
+            failures.append(f'Required cited source {surname} {year} is missing from References')
     for doi in set(re.findall(r'10\.\d{4,9}/[^\s<>"\]]+', text)):
         if doi.rstrip('.,;)').lower() not in known:
             print('REVIEW: DOI not matched to reference master:', doi)

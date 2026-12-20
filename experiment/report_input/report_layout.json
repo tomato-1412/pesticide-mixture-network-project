@@ -28,6 +28,6 @@
     {"type":"section","level":1,"heading":"Conclusion","slot":"conclusion"},
     {"type":"section","level":1,"heading":"References"}
   ],
-  "required_paper_dois":["10.1016/j.tox.2023.153687","10.1371/journal.pone.0060929","10.3390/insects12020154","10.1016/S0045-6535(99)00264-7"],
+  "required_paper_dois":["10.1016/j.tox.2023.153687","10.1371/journal.pone.0060929","10.3390/insects12020154","10.1016/S0045-6535(99)00264-7","10.1016/j.taap.2014.11.011","10.1016/j.neuro.2015.03.013","10.1016/j.envres.2024.119267","10.1016/j.neuro.2026.103518","10.1016/j.fct.2009.03.015"],
   "required_institutional_ids":["PUBCHEM","CHEMBL","UNIPROT","REACTOME","QUICKGO","EPA_2004"]
 }
