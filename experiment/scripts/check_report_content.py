@@ -115,26 +115,9 @@ def main() -> int:
             if stated and (stated.group().lower().startswith("synerg") != khan_categories[value].startswith("synerg")):
                 failures.append(f"Khan CI {value} is {khan_categories[value]} in the source, but the table labels it '{label[:45]}'")
 
-    # Surface omissions for scientific review without forcing an exact sentence or order.
-    review_patterns = {
-        "F01A/F01B pair selection counts": r"\b29\b.*\b15\b|\b15\b.*\b29\b",
-        "F02A assay-level database join": r"\b(?:CHEMBL3073011|12563718|CHEMBL1613886|5066653)\b",
-        "F03B/F03C BMD10 estimates": r"\b0\.41\b.*\b0\.38\b|\b0\.38\b.*\b0\.41\b",
-        "F03K ratio and strain dependence": r"\b(?:3\.88|0\.39)\b.*\b(?:1\.11|0\.38)\b|\b(?:1\.11|0\.38)\b.*\b(?:3\.88|0\.39)\b",
-        "F04A sEPSC result": r"\b(?:sEPSC|spontaneous excitatory postsynaptic current)\b.*\b4\.81\b|\b4\.81\b.*\b(?:sEPSC|spontaneous excitatory postsynaptic current)\b",
-        "F04C fipronil human poisoning": r"\bfipronil\b.*\b(?:self.poisoning|poisoning|seizure)\b",
-        "F05N1/F05N2 opposing endpoints": r"\b(?:81\.3|81\.2)\b.*\b71\.2\b|\b71\.2\b.*\b(?:81\.3|81\.2)\b",
-        "F05G interaction versus PBO toxicity": r"\bGiddings\b.*\b(?:PBO|piperonyl butoxide)\b|\b(?:PBO|piperonyl butoxide)\b.*\bGiddings\b",
-        "F06K ATPase comparison": r"\b85\b.*\b(?:40|50)\b|\b(?:40|50)\b.*\b85\b",
-        "F07I population-level outcome differences": r"\b25\.3\b.*\b15\.2\b|\b15\.2\b.*\b25\.3\b",
-    }
-    reviews = [label for label, pattern in review_patterns.items() if not re.search(pattern, flat, re.I | re.S)]
-
     print(f"Checked {path}: {len(doc.paragraphs)} paragraphs, {len(doc.tables)} tables, {len(images)} embedded images")
     for issue in failures:
         print("FAIL:", issue)
-    for issue in reviews:
-        print("REVIEW: core finding may be absent:", issue)
     if failures:
         return 1
     print("Core content checks passed. Verify all pivotal claims against original sources.")

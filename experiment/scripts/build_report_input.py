@@ -123,7 +123,7 @@ def main():
         "references": "data/literature/verified_references.csv",
         "institutional_references": "data/literature/institutional_references.csv",
         "required_question_ids": ["selection", "database_link", "mixture_effect", "neural_bridge", "human_context", "individual_difference"],
-        "required_core_finding_ids": [r["finding_id"] for r in results if r["priority"] == "core"],
+        "priority_finding_ids": [r["finding_id"] for r in results if r["priority"] == "core"],
         "recommended_figure_ids": ["FIG_B", "FIG_E", "FIG_F", "FIG_G"],
         "source_sha256": {p: sha(p) for p in source_paths},
         "note": "Indexes point to curated sources; Solar selects and explains results. Figures are recommendations, not prewritten report prose."

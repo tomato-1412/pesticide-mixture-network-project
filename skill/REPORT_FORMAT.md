@@ -15,6 +15,8 @@ Embed a small selection of relevant prepared figures as legible images with numb
 
 Export the final DOCX to PDF, inspect the rendered pages and confirm the PDF has **20 pages or fewer**, including the title page and references. Save both final files in the repository's `report/` folder.
 
+Run the pipeline in `SOLAR_REPORT_HANDOFF.md` after every final-file revision. If it reports `FAIL` or `REVIEW_REQUIRED`, correct the DOCX, export the PDF again when content changes, and rerun. Declare completion only after `PASS`.
+
 ## Required final review
 
 Before calling the report complete, open the final DOCX and its newly exported PDF and check all of these items. Revise the DOCX and re-export the PDF if any item fails.

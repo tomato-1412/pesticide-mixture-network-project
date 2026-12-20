@@ -1,6 +1,6 @@
 # Solar Pro4: final report handoff
 
-Solar Pro4 writes and revises the **English** final report. Start from `experiment/report_input/manifest.json` and verify important claims in the linked source files. The DOCX outside this repository is a failed draft, not report input.
+Solar Pro4 writes and revises the **English** final report. Draft the title, body, tables and captions in English from the start; do not reuse Korean text from a previous draft. Start from `experiment/report_input/manifest.json` and verify important claims in the linked source files. The DOCX outside this repository is a failed draft, not report input.
 
 ## Keep the report focused
 
@@ -26,4 +26,4 @@ Run from the repository root:
 python experiment/scripts/check_report_pipeline.py report/selected_mixture_decision_report.docx report/selected_mixture_decision_report.pdf
 ```
 
-The command checks document structure, English text in **both** files, embedded figures and the PDF page limit. It also prints the five grading questions for a final human review. An automated pass cannot establish scientific accuracy or figure legibility: inspect each rendered page and compare pivotal claims with the cited records before calling the report complete.
+The command checks document structure, English text in **both** files, embedded figures and the PDF page limit. **If it fails, correct the DOCX, export a new PDF, and run it again. Do not submit a failed report.** When automated checks pass, the command creates `report/selected_mixture_decision_report.review.json`. Inspect every rendered page and the five grading questions; revise weak sections and repeat the export and check. Mark each area `pass: true` with a brief evidence note only after checking it, and confirm the three final-file review fields. Rerun the command. Completion requires its final `PASS` for the exact DOCX/PDF hashes; any later change requires a new review.

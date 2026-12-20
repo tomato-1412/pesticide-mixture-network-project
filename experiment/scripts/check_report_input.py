@@ -36,7 +36,7 @@ def check():
     image_ids = {r["figure_id"] for r in figures}
     table_ids = {r["table_id"] for r in tables}
     assert len(fids) == len(findings) and len(image_ids) == len(figures) and len(table_ids) == len(tables)
-    assert set(manifest["required_core_finding_ids"]) == {r["finding_id"] for r in findings if r["priority"] == "core"}
+    assert set(manifest["priority_finding_ids"]) == {r["finding_id"] for r in findings if r["priority"] == "core"}
     assert set(manifest["required_question_ids"]) <= {r["question_id"] for r in findings}
     assert set(manifest["recommended_figure_ids"]) <= image_ids
     dois = {r["doi"].lower() for r in references}

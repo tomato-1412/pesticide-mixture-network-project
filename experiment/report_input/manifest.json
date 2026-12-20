@@ -14,7 +14,7 @@
     "human_context",
     "individual_difference"
   ],
-  "required_core_finding_ids": [
+  "priority_finding_ids": [
     "F01A",
     "F01B",
     "F02A",

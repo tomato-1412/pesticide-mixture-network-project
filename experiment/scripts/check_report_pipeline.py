@@ -26,13 +26,52 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def review_template(docx_hash, pdf_hash):
+    return {
+        "docx_sha256": docx_hash,
+        "pdf_sha256": pdf_hash,
+        "rendered_pages_inspected": False,
+        "source_claims_checked": False,
+        "pdf_exported_from_final_docx": False,
+        "rubric": {key: {"question": question, "pass": False, "evidence": ""}
+                   for key, question in RUBRIC_REVIEW.items()},
+    }
+
+
+def check_review(path, docx_hash, pdf_hash):
+    if not path.is_file():
+        path.write_text(
+            json.dumps(review_template(docx_hash, pdf_hash), indent=2) + "\n",
+            encoding="utf-8",
+        )
+        return False, [f"Fill the generated review file: {path}"]
+    try:
+        review = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        return False, [f"Review file cannot be read: {error}"]
+    problems = []
+    if review.get("docx_sha256") != docx_hash or review.get("pdf_sha256") != pdf_hash:
+        problems.append("Review hashes are stale; inspect the revised DOCX/PDF and update the review file")
+    for field in ("rendered_pages_inspected", "source_claims_checked", "pdf_exported_from_final_docx"):
+        if review.get(field) is not True:
+            problems.append(f"Confirm {field} after checking the final files")
+    rubric = review.get("rubric", {})
+    for key in RUBRIC_REVIEW:
+        item = rubric.get(key, {})
+        if item.get("pass") is not True or not str(item.get("evidence", "")).strip():
+            problems.append(f"Review {key} and record brief evidence; if it fails, revise the report")
+    return not problems, problems
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("docx", type=Path)
     parser.add_argument("pdf", type=Path)
     parser.add_argument("--qa", type=Path, help="Output JSON; defaults beside DOCX")
+    parser.add_argument("--review", type=Path, help="Rubric review JSON; defaults beside DOCX")
     args = parser.parse_args()
     qa_path = args.qa or args.docx.with_suffix(".validation.json")
+    review_path = args.review or args.docx.with_suffix(".review.json")
     checks = {}
     expected_docx = ROOT / "report/selected_mixture_decision_report.docx"
     expected_pdf = ROOT / "report/selected_mixture_decision_report.pdf"
@@ -62,23 +101,40 @@ def main():
     else:
         checks["page_limit"] = {"pass": False, "actual": "PDF missing"}
     auto_pass = all(v["pass"] for v in checks.values())
-    result = {"schema_version": "1.1", "docx": str(args.docx.resolve()),
-              "docx_sha256": sha(args.docx) if args.docx.is_file() else None,
+    docx_hash = sha(args.docx) if args.docx.is_file() else None
+    pdf_hash = sha(args.pdf) if args.pdf.is_file() else None
+    review_pass, review_problems = (
+        check_review(review_path, docx_hash, pdf_hash)
+        if auto_pass else (False, ["Fix all automated failures, export PDF again, then complete rubric review"])
+    )
+    overall = "PASS" if auto_pass and review_pass else ("REVIEW_REQUIRED" if auto_pass else "FAIL")
+    result = {"schema_version": "1.2", "docx": str(args.docx.resolve()),
+              "docx_sha256": docx_hash,
               "pdf": str(args.pdf.resolve()),
-              "pdf_sha256": sha(args.pdf) if args.pdf.is_file() else None,
+              "pdf_sha256": pdf_hash,
               "checks": checks,
-              "overall": "AUTO_PASS_REVIEW_REQUIRED" if auto_pass else "FAIL",
-              "rubric_review": {key: {"status": "REVIEW_REQUIRED", "question": question}
+              "overall": overall,
+              "review_file": str(review_path.resolve()),
+              "review_problems": review_problems,
+              "rubric_review": {key: {"status": "PASS" if review_pass else "REVIEW_REQUIRED", "question": question}
                                 for key, question in RUBRIC_REVIEW.items()},
               "manual_review": "Inspect every rendered page, verify pivotal claims and citations, and confirm the PDF came from the final DOCX."}
     qa_path.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{result['overall']}: {qa_path}")
     for name, value in checks.items():
         print(f"{name}: {'PASS' if value['pass'] else 'FAIL'}")
-    print("Five grading areas requiring final review:")
-    for name, question in RUBRIC_REVIEW.items():
-        print(f"REVIEW {name}: {question}")
-    return 0 if auto_pass else 1
+        if not value["pass"] and value.get("output"):
+            print(value["output"])
+    if not auto_pass:
+        print("NEXT: Correct the listed failures in the DOCX or source inputs, export a new PDF from the corrected DOCX, and rerun this command. Do not submit.")
+    else:
+        for problem in review_problems:
+            print("REVIEW:", problem)
+        if not review_pass:
+            print("NEXT: Inspect every PDF page and the five grading areas, revise any weak section, export again, then update the review JSON with brief evidence and rerun. Do not submit yet.")
+    if overall == "PASS":
+        print("PASS: automated checks and documented final review completed for these exact DOCX/PDF hashes.")
+    return 0 if overall == "PASS" else 1
 
 
 if __name__ == "__main__":
