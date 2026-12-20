@@ -17,3 +17,7 @@ The earlier 32-page, zero-figure DOCX supplied outside the repository is a faile
 ## 2026-12-20 input refinement
 
 The rebuilt package contains 26 findings, eight figure options, five table options and five institutional source records alongside 24 verified papers. `build_report_input.py` and `check_report_input.py` passed. A technical Markdown fixture confirmed that the renderer makes a distinct title page and resolves EPA and ChEMBL citations; `check_report_content.py` found no cover failure and correctly reported the fixture's absent scientific content. A new Solar-authored final report has not been generated in this refinement.
+
+## Automatic finalization check
+
+`finalize_solar_report.py` passed a technical fixture through rendering, content, visual, input and page-limit checks, then published its DOCX/PDF and validation records to a temporary output directory. The 2026-12-20 Solar draft was also tested: direct rendering made 23 pages, and the new finalizer correctly stops before replacing final files because the draft contains placeholder database IDs and a duplicated manual reference section. Solar must revise that draft and rerun the finalizer; this technical fixture is not a final scientific report.

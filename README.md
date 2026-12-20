@@ -29,13 +29,10 @@ python experiment/scripts/check_data_integrity.py
 python experiment/scripts/check_report_input.py
 ```
 
-After Solar Pro4 authors the English Markdown, assemble it without altering its prose:
+Solar Pro4 writes `report_draft.md` in the repository root and then runs the complete rendering and validation step itself:
 
 ```powershell
-python experiment/scripts/render_solar_report.py path/to/solar-authored.md --output report/selected_mixture_decision_report.docx --pdf report/selected_mixture_decision_report.pdf
-python experiment/scripts/check_report_content.py report/selected_mixture_decision_report.docx
-python experiment/scripts/check_report_visuals.py report/selected_mixture_decision_report.docx --rendered-pdf report/selected_mixture_decision_report.pdf
-python experiment/scripts/check_report_pipeline.py report/selected_mixture_decision_report.docx report/selected_mixture_decision_report.pdf
+python experiment/scripts/finalize_solar_report.py report_draft.md
 ```
 
-The renderer writes a `.qa.json` assembly record beside the DOCX; the last command writes a separate `.validation.json` with pass/fail evidence. No current report is certified by this pipeline until Solar Pro4 supplies new prose and the rendered pages are inspected. The source-linked analyses remain in `data/` and `experiment/analysis/`.
+The command writes `.qa.json` and `.validation.json` records beside the DOCX after the checks pass. If a check fails, Solar revises and reruns the draft; the existing final files are retained. No current report is certified by this pipeline until Solar Pro4 supplies new prose and the rendered pages are inspected. The source-linked analyses remain in `data/` and `experiment/analysis/`.
